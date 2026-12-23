@@ -11,6 +11,23 @@ export function dailyKey(date: Date = new Date(), timeZone: string = GAME_TIME_Z
   }).format(date);
 }
 
+/**
+ * Seconds until the next daily puzzle (midnight in the game's time zone).
+ * Read from the wall clock there, so it can be an hour off on the two
+ * daylight-saving changeover days: callers caching on it should cap it.
+ */
+export function secondsUntilNextDay(date: Date = new Date(), timeZone: string = GAME_TIME_ZONE) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
+  return 86_400 - (get("hour") * 3600 + get("minute") * 60 + get("second"));
+}
+
 export function isDailyKey(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const parsed = new Date(`${value}T00:00:00Z`);

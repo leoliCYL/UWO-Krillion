@@ -58,11 +58,19 @@ export interface Standing {
 export function standingOf(score: number, scores: readonly number[]): Standing {
   const above = scores.filter((s) => s > score).length;
   const below = scores.filter((s) => s < score).length;
-  const others = Math.max(0, scores.length - 1);
+  return standingFromCounts(above, below, scores.length);
+}
+
+/**
+ * The same standing from counts alone, so a database can answer with three
+ * indexed counts instead of shipping every score: players above you, players
+ * below you, and players in total (including you).
+ */
+export function standingFromCounts(above: number, below: number, total: number): Standing {
+  const others = Math.max(0, total - 1);
   return {
     rank: above + 1,
     beatPercent: others === 0 ? 100 : Math.round((below / others) * 100),
-    topPercent:
-      scores.length === 0 ? 100 : Math.max(1, Math.ceil(((above + 1) / scores.length) * 100)),
+    topPercent: total === 0 ? 100 : Math.max(1, Math.ceil(((above + 1) / total) * 100)),
   };
 }

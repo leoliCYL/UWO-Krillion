@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { standingOf, summarizeScores } from "./stats";
+import { standingFromCounts, standingOf, summarizeScores } from "./stats";
 
 describe("summarizeScores", () => {
   it("bins, averages and finds the median", () => {
@@ -36,5 +36,16 @@ describe("standingOf", () => {
 
   it("treats a lone player as top", () => {
     expect(standingOf(50, [50])).toEqual({ rank: 1, beatPercent: 100, topPercent: 100 });
+  });
+});
+
+describe("standingFromCounts", () => {
+  it("matches standingOf", () => {
+    const scores = [50, 120, 120, 300, 500];
+    for (const s of scores) {
+      const above = scores.filter((x) => x > s).length;
+      const below = scores.filter((x) => x < s).length;
+      expect(standingFromCounts(above, below, scores.length)).toEqual(standingOf(s, scores));
+    }
   });
 });

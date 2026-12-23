@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   dailyKey,
+  secondsUntilNextDay,
   dayNumber,
   gameDayNumber,
   GAME_EPOCH,
@@ -76,5 +77,14 @@ describe("seededShuffle", () => {
   it("is a permutation", () => {
     const items = [1, 2, 3, 4, 5, 6];
     expect(seededShuffle(items, 42).sort()).toEqual(items);
+  });
+});
+
+describe("secondsUntilNextDay", () => {
+  it("counts down to midnight in Toronto", () => {
+    // 23:59:30 EST on 2026-12-22 is 04:59:30 UTC on 2026-12-23.
+    expect(secondsUntilNextDay(new Date("2026-12-23T04:59:30Z"))).toBe(30);
+    // Just after midnight there is (almost) a whole day left.
+    expect(secondsUntilNextDay(new Date("2026-12-23T05:00:01Z"))).toBe(86_399);
   });
 });
