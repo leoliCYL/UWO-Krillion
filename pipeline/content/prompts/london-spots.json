@@ -5,7 +5,11 @@
   "rarity": "manual",
   "answers": [
     { "display": "Richmond Row", "aliases": ["Richmond"], "tier": "gaggle" },
-    { "display": "Masonville Place", "aliases": ["Masonville", "Masonville Mall"], "tier": "gaggle" },
+    {
+      "display": "Masonville Place",
+      "aliases": ["Masonville", "Masonville Mall"],
+      "tier": "gaggle"
+    },
     { "display": "Downtown London", "aliases": ["Downtown"], "tier": "waddle" },
     { "display": "Thames River", "aliases": ["Thames", "The Thames"], "tier": "waddle" },
     {

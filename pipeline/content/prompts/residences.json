@@ -4,7 +4,11 @@
   "category": "Residence",
   "rarity": "manual",
   "answers": [
-    { "display": "Saugeen-Maitland Hall", "aliases": ["Saugeen", "Sauga", "SMH"], "tier": "gaggle" },
+    {
+      "display": "Saugeen-Maitland Hall",
+      "aliases": ["Saugeen", "Sauga", "SMH"],
+      "tier": "gaggle"
+    },
     { "display": "Delaware Hall", "aliases": ["Delaware"], "tier": "gaggle" },
     {
       "display": "Medway-Sydenham Hall",

@@ -40,7 +40,7 @@ npm run db:seed
 | `pipeline/`                       | Offline content pipeline: validate prompts, compute tiers, seed Postgres     |
 | `pipeline/content/prompts/*.json` | **The prompts and answers.** Edit these to change the game                   |
 | `apps/web`                        | Next.js app (Vercel): pages and the `/api/daily`, `/api/guess` routes        |
-| `workers/chase`                | Cloudflare Worker + Durable Objects for live rooms                           |
+| `workers/chase`                   | Cloudflare Worker + Durable Objects for live rooms                           |
 | `db/migrations`                   | Postgres schema                                                              |
 | `docs/ARCHITECTURE.md`            | How matching, rarity scoring, and multiplayer work                           |
 

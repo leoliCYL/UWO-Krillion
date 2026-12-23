@@ -95,8 +95,7 @@ export function joinRoom(state: RoomState, playerId: string, rawName: string, no
     existing.connected = true;
     existing.name = cleanName(rawName);
   } else {
-    if (Object.keys(state.players).length >= CHASE_MAX_PLAYERS)
-      return fail("This room is full.");
+    if (Object.keys(state.players).length >= CHASE_MAX_PLAYERS) return fail("This room is full.");
     state.players[playerId] = {
       id: playerId,
       name: cleanName(rawName),
