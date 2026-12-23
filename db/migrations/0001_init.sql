@@ -44,7 +44,8 @@ CREATE TABLE players (
   created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- Every submitted answer. Feeds scores, stats and tier recalibration.
+-- One final result per player per prompt: the answer they locked in, or a
+-- timeout (answer_id NULL). Feeds scores, stats and tier recalibration.
 CREATE TABLE guesses (
   id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   player_id  UUID REFERENCES players (id) ON DELETE SET NULL,
@@ -61,7 +62,7 @@ CREATE TABLE guesses (
   CHECK (mode <> 'daily' OR day IS NOT NULL)
 );
 
--- One daily answer per player per prompt: replaying the same prompt is refused.
+-- One daily result per player per prompt: replaying the same prompt is refused.
 CREATE UNIQUE INDEX guesses_one_daily_answer
   ON guesses (player_id, day, prompt_id)
   WHERE mode = 'daily' AND player_id IS NOT NULL;
@@ -75,3 +76,13 @@ SELECT day, player_id, sum(points)::int AS score, count(*)::int AS answered
 FROM guesses
 WHERE mode = 'daily' AND player_id IS NOT NULL
 GROUP BY day, player_id;
+
+-- Wrong guesses, aggregated. The most common ones usually point at a missing
+-- answer or alias; review them when curating content.
+CREATE TABLE missed_inputs (
+  prompt_id  TEXT NOT NULL REFERENCES prompts (id) ON DELETE CASCADE,
+  normalized TEXT NOT NULL CHECK (char_length(normalized) <= 200),
+  attempts   INTEGER NOT NULL DEFAULT 1,
+  last_seen  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (prompt_id, normalized)
+);
