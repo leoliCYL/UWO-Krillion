@@ -1,0 +1,153 @@
+{
+  "id": "something-purple",
+  "prompt": "Name something purple",
+  "category": "School spirit",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "Grape",
+      "aliases": ["Grapes"],
+      "tier": "common"
+    },
+    {
+      "display": "Eggplant",
+      "aliases": ["Aubergine"],
+      "tier": "common"
+    },
+    {
+      "display": "Western",
+      "aliases": ["Western University", "Western Mustangs", "Mustangs", "UWO"],
+      "tier": "common"
+    },
+    {
+      "display": "Plum",
+      "aliases": ["Plums"],
+      "tier": "common"
+    },
+    {
+      "display": "Lavender",
+      "aliases": [],
+      "tier": "common"
+    },
+    {
+      "display": "Violet",
+      "aliases": ["Violets"],
+      "tier": "common"
+    },
+    {
+      "display": "Barney",
+      "aliases": ["Barney the Dinosaur"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Amethyst",
+      "aliases": [],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Grimace",
+      "aliases": [],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Lilac",
+      "aliases": ["Lilacs"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Purple Rain",
+      "aliases": ["Prince"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Thanos",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Cadbury Dairy Milk",
+      "aliases": ["Cadbury", "Dairy Milk"],
+      "tier": "rare"
+    },
+    {
+      "display": "Crown Royal bag",
+      "aliases": ["Crown Royal"],
+      "tier": "rare"
+    },
+    {
+      "display": "Tinky Winky",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Ube",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Purple Heart",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Twitch",
+      "aliases": ["Twitch logo"],
+      "tier": "rare"
+    },
+    {
+      "display": "Lakers jersey",
+      "aliases": ["Lakers", "Los Angeles Lakers"],
+      "tier": "epic"
+    },
+    {
+      "display": "Baltimore Ravens",
+      "aliases": ["Ravens"],
+      "tier": "epic"
+    },
+    {
+      "display": "Minnesota Vikings",
+      "aliases": ["Vikings"],
+      "tier": "epic"
+    },
+    {
+      "display": "Daphne from Scooby-Doo",
+      "aliases": ["Daphne"],
+      "tier": "epic"
+    },
+    {
+      "display": "The Joker's suit",
+      "aliases": ["Joker", "The Joker"],
+      "tier": "epic"
+    },
+    {
+      "display": "Hulk's shorts",
+      "aliases": ["Hulk", "The Hulk"],
+      "tier": "epic"
+    },
+    {
+      "display": "Milka",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Wisteria",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Jacaranda",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Yahoo logo",
+      "aliases": ["Yahoo"],
+      "tier": "epic"
+    },
+    {
+      "display": "Tyrian purple",
+      "aliases": ["Tyrian"],
+      "tier": "legendary"
+    }
+  ]
+}

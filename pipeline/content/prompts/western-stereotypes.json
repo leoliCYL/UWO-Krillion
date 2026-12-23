@@ -7,13 +7,13 @@
     {
       "display": "Partying",
       "aliases": ["Party school", "Parties", "Party", "Partiers"],
-      "tier": "gaggle"
+      "tier": "common"
     },
-    { "display": "Homecoming", "aliases": ["HoCo"], "tier": "gaggle" },
+    { "display": "Homecoming", "aliases": ["HoCo"], "tier": "common" },
     {
       "display": "Drinking",
       "aliases": ["Alcohol", "Booze", "Beer", "Getting drunk"],
-      "tier": "waddle"
+      "tier": "uncommon"
     },
     {
       "display": "Rich parents",
@@ -25,54 +25,54 @@
         "Wealthy students",
         "Money"
       ],
-      "tier": "waddle"
+      "tier": "uncommon"
     },
     {
       "display": "Canada Goose jackets",
       "aliases": ["Canada Goose", "Canada Goose jacket", "Canada Goose coats"],
-      "tier": "waddle"
+      "tier": "uncommon"
     },
-    { "display": "FoCo", "aliases": ["Fake Homecoming", "Fake HoCo"], "tier": "honk" },
-    { "display": "Broughdale", "aliases": ["Broughdale Avenue", "Broughdale Ave"], "tier": "honk" },
+    { "display": "FoCo", "aliases": ["Fake Homecoming", "Fake HoCo"], "tier": "rare" },
+    { "display": "Broughdale", "aliases": ["Broughdale Avenue", "Broughdale Ave"], "tier": "rare" },
     {
       "display": "Lululemon",
       "aliases": ["Lulu", "Lululemons", "Leggings", "Lulu leggings"],
-      "tier": "honk"
+      "tier": "rare"
     },
     {
       "display": "Snobbiness",
       "aliases": ["Snobby", "Snobs", "Elitism", "Elitist", "Stuck up"],
-      "tier": "honk"
+      "tier": "rare"
     },
     {
       "display": "Ivey",
       "aliases": ["Ivey Business School", "Business school", "HBA", "Business kids"],
-      "tier": "honk"
+      "tier": "rare"
     },
-    { "display": "Western girl", "aliases": ["Western girls"], "tier": "honk" },
-    { "display": "O-Week", "aliases": ["Orientation Week", "Frosh", "Frosh week"], "tier": "honk" },
+    { "display": "Western girl", "aliases": ["Western girls"], "tier": "rare" },
+    { "display": "O-Week", "aliases": ["Orientation Week", "Frosh", "Frosh week"], "tier": "rare" },
     {
       "display": "The Western Bubble",
       "aliases": ["Western Bubble", "The Bubble", "Bubble"],
-      "tier": "wingspan"
+      "tier": "epic"
     },
-    { "display": "Richmond Row", "aliases": ["Rich Row", "Bars on Richmond"], "tier": "wingspan" },
+    { "display": "Richmond Row", "aliases": ["Rich Row", "Bars on Richmond"], "tier": "epic" },
     {
       "display": "Purple everything",
       "aliases": ["Purple", "Purple pride", "Wearing purple"],
-      "tier": "wingspan"
+      "tier": "epic"
     },
-    { "display": "Purple Fest", "aliases": ["Purplefest"], "tier": "wingspan" },
+    { "display": "Purple Fest", "aliases": ["Purplefest"], "tier": "epic" },
     {
       "display": "Geese",
       "aliases": ["Goose", "Goose attacks", "Geese attacks"],
-      "tier": "wingspan"
+      "tier": "epic"
     },
     {
       "display": "Pretty campus",
       "aliases": ["Beautiful campus", "Nice campus", "Gothic buildings"],
-      "tier": "wingspan"
+      "tier": "epic"
     },
-    { "display": "Wuck Festern", "aliases": ["Wuck Festern chant"], "tier": "golden" }
+    { "display": "Wuck Festern", "aliases": ["Wuck Festern chant"], "tier": "legendary" }
   ]
 }

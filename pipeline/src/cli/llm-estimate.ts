@@ -19,7 +19,7 @@ const sources = await loadPrompts();
 const compiled = compileContent({
   prompts: sources.map((p) => ({
     ...p,
-    answers: p.answers.map((a) => ({ ...a, tier: a.tier ?? "honk" })),
+    answers: p.answers.map((a) => ({ ...a, tier: a.tier ?? "rare" })),
   })),
 }).prompts;
 

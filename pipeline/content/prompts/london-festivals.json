@@ -1,0 +1,63 @@
+{
+  "id": "london-festivals",
+  "prompt": "Name a festival or big yearly event in London, Ontario",
+  "category": "London",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "Sunfest",
+      "aliases": ["TD Sunfest"],
+      "tier": "common"
+    },
+    {
+      "display": "Western Fair",
+      "aliases": ["The Western Fair"],
+      "tier": "common"
+    },
+    {
+      "display": "Ribfest",
+      "aliases": ["Rib Fest", "London Ribfest"],
+      "tier": "common"
+    },
+    {
+      "display": "Homecoming",
+      "aliases": ["HoCo", "Western Homecoming"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Rock the Park",
+      "aliases": [],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Pride London Festival",
+      "aliases": ["Pride London", "Pride"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Home County Music & Art Festival",
+      "aliases": ["Home County", "Home County Folk Festival"],
+      "tier": "rare"
+    },
+    {
+      "display": "London Fringe Festival",
+      "aliases": ["Fringe", "London Fringe"],
+      "tier": "rare"
+    },
+    {
+      "display": "Santa Claus Parade",
+      "aliases": ["Christmas Parade", "Santa Parade"],
+      "tier": "rare"
+    },
+    {
+      "display": "Nuit Blanche London",
+      "aliases": ["Nuit Blanche"],
+      "tier": "epic"
+    },
+    {
+      "display": "Forest City Film Festival",
+      "aliases": ["FCFF"],
+      "tier": "legendary"
+    }
+  ]
+}

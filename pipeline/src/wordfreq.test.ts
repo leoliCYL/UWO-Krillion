@@ -26,12 +26,12 @@ describe("tiersFromZipf", () => {
       terms.map((t, i) => `${t}\t${(7 - i * 0.25).toFixed(2)}`).join("\n"),
     );
     const tiers = tiersFromZipf(terms, table)!;
-    expect(tiers.filter((t) => t === "gaggle")).toHaveLength(2); // top 10%
-    expect(tiers.filter((t) => t === "waddle")).toHaveLength(4);
-    expect(tiers.filter((t) => t === "honk")).toHaveLength(6);
-    expect(tiers.filter((t) => t === "wingspan")).toHaveLength(5);
-    expect(tiers.filter((t) => t === "golden")).toHaveLength(3);
-    expect(tiers[0]).toBe("gaggle");
-    expect(tiers[19]).toBe("golden");
+    expect(tiers.filter((t) => t === "common")).toHaveLength(2); // top 10%
+    expect(tiers.filter((t) => t === "uncommon")).toHaveLength(4);
+    expect(tiers.filter((t) => t === "rare")).toHaveLength(6);
+    expect(tiers.filter((t) => t === "epic")).toHaveLength(5);
+    expect(tiers.filter((t) => t === "legendary")).toHaveLength(3);
+    expect(tiers[0]).toBe("common");
+    expect(tiers[19]).toBe("legendary");
   });
 });

@@ -1,0 +1,233 @@
+{
+  "id": "canadian-universities",
+  "prompt": "Name a Canadian university that isn't Western",
+  "category": "Universities",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "University of Toronto",
+      "aliases": ["U of T", "UofT", "Toronto"],
+      "tier": "common"
+    },
+    {
+      "display": "McGill",
+      "aliases": ["McGill University"],
+      "tier": "common"
+    },
+    {
+      "display": "University of British Columbia",
+      "aliases": ["UBC"],
+      "tier": "common"
+    },
+    {
+      "display": "Queen's",
+      "aliases": ["Queens", "Queen's University"],
+      "tier": "common"
+    },
+    {
+      "display": "McMaster",
+      "aliases": ["Mac", "McMaster University"],
+      "tier": "common"
+    },
+    {
+      "display": "Waterloo",
+      "aliases": ["UW", "University of Waterloo", "UWaterloo"],
+      "tier": "common"
+    },
+    {
+      "display": "York",
+      "aliases": ["York University"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Wilfrid Laurier",
+      "aliases": ["Laurier", "WLU", "Wilfrid Laurier University"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "University of Ottawa",
+      "aliases": ["uOttawa", "Ottawa", "U of O"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Guelph",
+      "aliases": ["University of Guelph"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Toronto Metropolitan University",
+      "aliases": ["TMU", "Ryerson", "Toronto Metropolitan"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Carleton",
+      "aliases": ["Carleton University"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "University of Alberta",
+      "aliases": ["U of A", "UAlberta", "Alberta"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Dalhousie",
+      "aliases": ["Dal", "Dalhousie University"],
+      "tier": "rare"
+    },
+    {
+      "display": "University of Calgary",
+      "aliases": ["U of C", "UCalgary", "Calgary"],
+      "tier": "rare"
+    },
+    {
+      "display": "Concordia",
+      "aliases": ["Concordia University"],
+      "tier": "rare"
+    },
+    {
+      "display": "Simon Fraser",
+      "aliases": ["SFU", "Simon Fraser University"],
+      "tier": "rare"
+    },
+    {
+      "display": "Brock",
+      "aliases": ["Brock University"],
+      "tier": "rare"
+    },
+    {
+      "display": "University of Windsor",
+      "aliases": ["Windsor", "UWindsor"],
+      "tier": "rare"
+    },
+    {
+      "display": "Université de Montréal",
+      "aliases": ["UdeM", "Universite de Montreal", "University of Montreal"],
+      "tier": "rare"
+    },
+    {
+      "display": "Université Laval",
+      "aliases": ["Laval", "Universite Laval"],
+      "tier": "rare"
+    },
+    {
+      "display": "University of Saskatchewan",
+      "aliases": ["USask", "U of S", "Saskatchewan"],
+      "tier": "rare"
+    },
+    {
+      "display": "University of Manitoba",
+      "aliases": ["U of M", "UManitoba", "Manitoba"],
+      "tier": "rare"
+    },
+    {
+      "display": "University of Victoria",
+      "aliases": ["UVic", "Victoria"],
+      "tier": "rare"
+    },
+    {
+      "display": "Memorial University",
+      "aliases": ["MUN", "Memorial", "Memorial University of Newfoundland"],
+      "tier": "epic"
+    },
+    {
+      "display": "University of New Brunswick",
+      "aliases": ["UNB"],
+      "tier": "epic"
+    },
+    {
+      "display": "Trent",
+      "aliases": ["Trent University"],
+      "tier": "epic"
+    },
+    {
+      "display": "Lakehead",
+      "aliases": ["Lakehead University"],
+      "tier": "epic"
+    },
+    {
+      "display": "Laurentian",
+      "aliases": ["Laurentian University"],
+      "tier": "epic"
+    },
+    {
+      "display": "Acadia",
+      "aliases": ["Acadia University"],
+      "tier": "epic"
+    },
+    {
+      "display": "St. Francis Xavier",
+      "aliases": ["StFX", "St FX", "Saint Francis Xavier"],
+      "tier": "epic"
+    },
+    {
+      "display": "Mount Allison",
+      "aliases": ["Mount A", "Mount Allison University"],
+      "tier": "epic"
+    },
+    {
+      "display": "Bishop's",
+      "aliases": ["Bishops", "Bishop's University"],
+      "tier": "epic"
+    },
+    {
+      "display": "Ontario Tech",
+      "aliases": ["Ontario Tech University", "UOIT"],
+      "tier": "epic"
+    },
+    {
+      "display": "Nipissing",
+      "aliases": ["Nipissing University"],
+      "tier": "epic"
+    },
+    {
+      "display": "University of Regina",
+      "aliases": ["U of R", "URegina", "Regina"],
+      "tier": "epic"
+    },
+    {
+      "display": "University of Lethbridge",
+      "aliases": ["ULethbridge", "Lethbridge"],
+      "tier": "epic"
+    },
+    {
+      "display": "University of Prince Edward Island",
+      "aliases": ["UPEI"],
+      "tier": "epic"
+    },
+    {
+      "display": "Saint Mary's",
+      "aliases": ["Saint Mary's University", "SMU", "St. Mary's"],
+      "tier": "epic"
+    },
+    {
+      "display": "Université de Sherbrooke",
+      "aliases": ["Sherbrooke", "Universite de Sherbrooke"],
+      "tier": "epic"
+    },
+    {
+      "display": "UQAM",
+      "aliases": ["Université du Québec à Montréal", "Universite du Quebec a Montreal"],
+      "tier": "epic"
+    },
+    {
+      "display": "Mount Royal",
+      "aliases": ["Mount Royal University", "MRU"],
+      "tier": "epic"
+    },
+    {
+      "display": "University of Winnipeg",
+      "aliases": ["UWinnipeg", "Winnipeg"],
+      "tier": "epic"
+    },
+    {
+      "display": "Cape Breton University",
+      "aliases": ["CBU", "Cape Breton"],
+      "tier": "epic"
+    },
+    {
+      "display": "Université Sainte-Anne",
+      "aliases": ["Universite Sainte-Anne", "Sainte-Anne"],
+      "tier": "legendary"
+    }
+  ]
+}

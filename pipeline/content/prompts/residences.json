@@ -2,24 +2,73 @@
   "id": "residences",
   "prompt": "Name a residence on Western's main campus",
   "category": "Residence",
-  "rarity": "manual",
+  "rarity": "popularity",
+  "popularitySource": "Beds per residence, residence.uwo.ca comparison table 2024-25. University Drive opened later and is not in the table (0).",
   "answers": [
     {
       "display": "Saugeen-Maitland Hall",
       "aliases": ["Saugeen", "Sauga", "SMH"],
-      "tier": "gaggle"
+      "popularity": 1252
     },
-    { "display": "Delaware Hall", "aliases": ["Delaware"], "tier": "gaggle" },
+    {
+      "display": "Delaware Hall",
+      "aliases": ["Delaware"],
+      "popularity": 457
+    },
     {
       "display": "Medway-Sydenham Hall",
       "aliases": ["Med-Syd", "Medsyd", "Medway", "Sydenham", "MSH"],
-      "tier": "waddle"
+      "popularity": 613
     },
-    { "display": "Ontario Hall", "aliases": ["Ontario"], "tier": "waddle" },
-    { "display": "Essex Hall", "aliases": ["Essex"], "tier": "waddle" },
-    { "display": "Elgin Hall", "aliases": ["Elgin"], "tier": "honk" },
-    { "display": "Perth Hall", "aliases": ["Perth"], "tier": "honk" },
-    { "display": "London Hall", "aliases": ["London"], "tier": "honk" },
-    { "display": "Alumni House", "aliases": ["Alumni"], "tier": "wingspan" }
+    {
+      "display": "Ontario Hall",
+      "aliases": ["Ontario"],
+      "popularity": 988
+    },
+    {
+      "display": "Essex Hall",
+      "aliases": ["Essex"],
+      "popularity": 508
+    },
+    {
+      "display": "Elgin Hall",
+      "aliases": ["Elgin"],
+      "popularity": 407
+    },
+    {
+      "display": "Perth Hall",
+      "aliases": ["Perth"],
+      "popularity": 445
+    },
+    {
+      "display": "London Hall",
+      "aliases": ["London"],
+      "popularity": 415
+    },
+    {
+      "display": "Lambton Hall",
+      "aliases": ["Lambton"],
+      "popularity": 282
+    },
+    {
+      "display": "Clare Hall",
+      "aliases": ["Clare"],
+      "popularity": 300
+    },
+    {
+      "display": "Bayfield Hall",
+      "aliases": ["Bayfield"],
+      "popularity": 330
+    },
+    {
+      "display": "Alumni House",
+      "aliases": ["Alumni"],
+      "popularity": 223
+    },
+    {
+      "display": "University Drive Residence",
+      "aliases": ["University Drive", "UDR", "University Drive Res"],
+      "popularity": 0
+    }
   ]
 }

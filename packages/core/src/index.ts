@@ -7,3 +7,5 @@ export * from "./share";
 export * from "./chase";
 export * from "./tiers";
 export * from "./types";
+export * from "./names";
+export * from "./stats";

@@ -10,6 +10,7 @@ import {
   CHASE_REVEAL_SECONDS,
   CHASE_ROUNDS,
   CHASE_UNIQUE_BONUS,
+  checkDisplayName,
   TIERS,
   pointsFor,
   seededShuffle,
@@ -72,8 +73,8 @@ export function createRoom(code: string, now: number): RoomState {
 }
 
 export function cleanName(raw: string): string {
-  const name = raw.replace(/\s+/g, " ").trim().slice(0, CHASE_NAME_MAX).trim();
-  return name || "Player";
+  const checked = checkDisplayName(raw);
+  return checked.ok ? checked.name.slice(0, CHASE_NAME_MAX) : "Goose";
 }
 
 function connectedPlayers(state: RoomState): PlayerState[] {

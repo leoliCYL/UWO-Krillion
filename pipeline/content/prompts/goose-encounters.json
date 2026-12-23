@@ -4,67 +4,95 @@
   "category": "Geese",
   "rarity": "manual",
   "answers": [
-    { "display": "Hisses at you", "aliases": ["Hiss", "Hisses", "Hissing"], "tier": "gaggle" },
-    { "display": "Chases you", "aliases": ["Chase", "Chases", "Chasing"], "tier": "gaggle" },
-    { "display": "Honks at you", "aliases": ["Honk", "Honks", "Honking"], "tier": "gaggle" },
-    { "display": "Attacks you", "aliases": ["Attack", "Attacks", "Attacking"], "tier": "waddle" },
+    {
+      "display": "Hisses at you",
+      "aliases": ["Hiss", "Hisses", "Hissing"],
+      "tier": "common"
+    },
+    {
+      "display": "Chases you",
+      "aliases": ["Chase", "Chases", "Chasing"],
+      "tier": "common"
+    },
+    {
+      "display": "Honks at you",
+      "aliases": ["Honk", "Honks", "Honking"],
+      "tier": "common"
+    },
+    {
+      "display": "Attacks you",
+      "aliases": ["Attack", "Attacks", "Attacking"],
+      "tier": "uncommon"
+    },
     {
       "display": "Bites you",
       "aliases": ["Bite", "Bites", "Biting", "Nips you", "Pecks you", "Peck"],
-      "tier": "waddle"
+      "tier": "uncommon"
     },
     {
       "display": "Poops everywhere",
       "aliases": ["Poop", "Poops", "Goose poop", "Droppings"],
-      "tier": "waddle"
+      "tier": "uncommon"
     },
     {
       "display": "Stares you down",
       "aliases": ["Stare", "Stares", "Staring", "Death stare"],
-      "tier": "honk"
+      "tier": "rare"
     },
     {
       "display": "Blocks the path",
       "aliases": ["Blocks your path", "Blocks the sidewalk", "Blocks the way", "Blocks you"],
-      "tier": "honk"
+      "tier": "rare"
     },
     {
       "display": "Flaps its wings",
       "aliases": ["Flaps", "Flapping", "Spreads its wings", "Wing flap"],
-      "tier": "honk"
+      "tier": "rare"
     },
     {
       "display": "Charges at you",
       "aliases": ["Charge", "Charging", "Runs at you"],
-      "tier": "honk"
+      "tier": "rare"
     },
     {
       "display": "Guards its nest",
       "aliases": ["Protects its nest", "Guards the nest", "Nesting"],
-      "tier": "wingspan"
+      "tier": "epic"
     },
-    { "display": "Follows you", "aliases": ["Follows", "Stalks you"], "tier": "wingspan" },
+    {
+      "display": "Follows you",
+      "aliases": ["Follows", "Stalks you"],
+      "tier": "epic"
+    },
     {
       "display": "Steals your food",
       "aliases": ["Steals food", "Takes your food", "Eats your lunch"],
-      "tier": "wingspan"
+      "tier": "epic"
     },
     {
       "display": "Makes you late for class",
       "aliases": ["Makes you late", "Late for class"],
-      "tier": "golden"
+      "tier": "epic"
     },
     {
       "display": "Makes you take the long way",
       "aliases": ["Detour", "Long way around", "Makes you detour"],
-      "tier": "golden"
+      "tier": "epic"
     },
     {
       "display": "Lowers its head",
       "aliases": ["Head down", "Stretches its neck", "Neck out"],
-      "tier": "golden"
+      "tier": "epic"
     },
-    { "display": "Ignores you", "aliases": ["Ignores"], "tier": "golden" },
-    { "display": "Wakes you up", "aliases": ["Wakes you", "Honks at 6am"], "tier": "golden" }
+    {
+      "display": "Ignores you",
+      "aliases": ["Ignores"],
+      "tier": "legendary"
+    },
+    {
+      "display": "Wakes you up",
+      "aliases": ["Wakes you", "Honks at 6am"],
+      "tier": "epic"
+    }
   ]
 }

@@ -1,0 +1,58 @@
+{
+  "id": "western-libraries",
+  "prompt": "Name a library at Western or its affiliated colleges",
+  "category": "Campus",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "D.B. Weldon Library",
+      "aliases": ["Weldon", "Weldon Library", "DB Weldon"],
+      "tier": "common"
+    },
+    {
+      "display": "Allyn & Betty Taylor Library",
+      "aliases": ["Taylor", "Taylor Library"],
+      "tier": "common"
+    },
+    {
+      "display": "John & Dotsa Bitove Family Law Library",
+      "aliases": ["Law Library", "Bitove Law Library"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Music Library",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "C.B. \"Bud\" Johnston Library",
+      "aliases": ["Bud Johnston Library", "Ivey Library", "Business Library"],
+      "tier": "rare"
+    },
+    {
+      "display": "Education Library",
+      "aliases": ["Education Resource Centre"],
+      "tier": "rare"
+    },
+    {
+      "display": "Cardinal Carter Library",
+      "aliases": ["King's Library", "Kings Library"],
+      "tier": "rare"
+    },
+    {
+      "display": "Beryl Ivey Library",
+      "aliases": ["Brescia Library"],
+      "tier": "epic"
+    },
+    {
+      "display": "Archives and Research Collections Centre",
+      "aliases": ["ARCC", "Western Archives"],
+      "tier": "epic"
+    },
+    {
+      "display": "Map and Data Centre",
+      "aliases": ["Map Library"],
+      "tier": "legendary"
+    }
+  ]
+}

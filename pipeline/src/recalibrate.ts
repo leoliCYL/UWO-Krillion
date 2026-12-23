@@ -1,4 +1,4 @@
-import { getTier, tierFromShare, type TierId } from "@goose/core";
+import { getTier, tierFromShare, withOneLegendary, type TierId } from "@goose/core";
 
 /**
  * Pseudo-guesses given to the prior tier. With 30, an answer needs real play
@@ -14,11 +14,38 @@ export const MIN_GUESSES = 100;
  * Blend observed share with the prior tier's typical share:
  *   share = (picks + K * prior) / (total + K)
  */
-export function recalibratedTier(priorTier: TierId, picks: number, total: number): TierId {
+export function blendedShare(priorTier: TierId, picks: number, total: number): number {
   if (picks < 0 || total < 0 || picks > total) {
     throw new Error(`Invalid counts: picks=${picks}, total=${total}`);
   }
   const prior = getTier(priorTier).typicalShare;
-  const share = (picks + PRIOR_WEIGHT * prior) / (total + PRIOR_WEIGHT);
-  return tierFromShare(share);
+  return (picks + PRIOR_WEIGHT * prior) / (total + PRIOR_WEIGHT);
+}
+
+export function recalibratedTier(priorTier: TierId, picks: number, total: number): TierId {
+  return tierFromShare(blendedShare(priorTier, picks, total));
+}
+
+export interface AnswerStats {
+  id: string;
+  priorTier: TierId;
+  tier: TierId;
+  locked: boolean;
+  picks: number;
+}
+
+/**
+ * New tiers for one prompt's answers from play data. Locked answers keep their
+ * tier. Exactly one answer ends up Legendary: the least-named one (or a locked
+ * Legendary), so "one in a Westernillion" stays true as the data comes in.
+ */
+export function recalibratePrompt(answers: readonly AnswerStats[], total: number): TierId[] {
+  const shares = answers.map((a) => (a.locked ? 1 : blendedShare(a.priorTier, a.picks, total)));
+  return withOneLegendary(
+    answers.map((a, i) => ({
+      tier: a.locked ? a.tier : tierFromShare(shares[i]!),
+      score: shares[i]!,
+      locked: a.locked,
+    })),
+  );
 }

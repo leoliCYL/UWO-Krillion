@@ -5,6 +5,8 @@ import {
   findKeyCollisions,
   normalize,
   tierFromShare,
+  withOneLegendary,
+  TIER_IDS,
   type Answer,
   type AnswerSet,
   type CompiledBundle,
@@ -14,7 +16,7 @@ import type { EstimateFile, SourcePrompt } from "./schema";
 import { slugify } from "./slug";
 import { tiersFromZipf, type ZipfTable } from "./wordfreq";
 
-export type TierSource = "locked" | "wordfreq" | "author" | "llm";
+export type TierSource = "locked" | "wordfreq" | "popularity" | "author" | "llm";
 
 export interface CompiledAnswer extends Answer {
   locked: boolean;
@@ -90,7 +92,7 @@ export function compileContent({ prompts, zipf, estimates }: CompileInput): Comp
         id,
         display: a.display.trim(),
         aliases,
-        tier: a.tier ?? "honk",
+        tier: a.tier ?? "rare",
         locked: a.locked,
         tierSource: "author",
       });
@@ -142,6 +144,10 @@ export function compileContent({ prompts, zipf, estimates }: CompileInput): Comp
       );
     }
     const estimate = estimates?.get(source.id);
+    const totalPopularity = source.answers.reduce((sum, a) => sum + (a.popularity ?? 0), 0);
+    if (source.rarity === "popularity" && totalPopularity <= 0) {
+      problems.push(`${where}: popularity numbers add up to 0`);
+    }
 
     answers.forEach((answer, i) => {
       const src = sourceById.get(answer.id)!;
@@ -150,6 +156,9 @@ export function compileContent({ prompts, zipf, estimates }: CompileInput): Comp
       if (src.locked) {
         tier = src.tier;
         tierSource = "locked";
+      } else if (source.rarity === "popularity" && totalPopularity > 0) {
+        tier = tierFromShare((src.popularity ?? 0) / totalPopularity);
+        tierSource = "popularity";
       } else if (wordfreqTiers) {
         tier = wordfreqTiers[i];
         tierSource = "wordfreq";
@@ -165,9 +174,38 @@ export function compileContent({ prompts, zipf, estimates }: CompileInput): Comp
         );
         tierSource = "author";
       }
-      answer.tier = tier ?? "honk";
+      answer.tier = tier ?? "rare";
       answer.tierSource = tierSource;
     });
+
+    // 4. Exactly one Legendary. Authors pick it by hand; data-driven tiers get the rarest answer.
+    if (source.rarity === "manual") {
+      // The author's Legendary wins; estimated answers top out at Epic beside it.
+      if (answers.some((a) => a.tier === "legendary" && a.tierSource !== "llm")) {
+        for (const a of answers)
+          if (a.tierSource === "llm" && a.tier === "legendary") a.tier = "epic";
+      }
+      const legendaries = answers.filter((a) => a.tier === "legendary");
+      if (legendaries.length !== 1) {
+        problems.push(
+          `${where}: needs exactly one Legendary answer, has ${legendaries.length}` +
+            (legendaries.length > 1 ? ` (${legendaries.map((a) => a.display).join(", ")})` : ""),
+        );
+      }
+    } else {
+      const fixed = withOneLegendary(
+        answers.map((a, i) => ({
+          tier: a.tier,
+          locked: a.locked,
+          // Rarer = lower. Popularity is direct; otherwise rank by tier, later answers rarer.
+          score:
+            source.rarity === "popularity"
+              ? (source.answers[i]!.popularity ?? 0)
+              : (TIER_IDS.length - TIER_IDS.indexOf(a.tier)) * 10_000 - i,
+        })),
+      );
+      answers.forEach((a, i) => (a.tier = fixed[i]!));
+    }
 
     compiled.push({ ...authoredSet, active: source.active, answers });
   }

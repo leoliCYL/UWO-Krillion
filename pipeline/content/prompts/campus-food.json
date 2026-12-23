@@ -7,36 +7,137 @@
     {
       "display": "Tim Hortons",
       "aliases": ["Tims", "Timmies", "Tim Horton's", "Timmys"],
-      "tier": "gaggle"
+      "tier": "common"
     },
-    { "display": "Starbucks", "aliases": ["Starbies"], "tier": "gaggle" },
-    { "display": "Subway", "aliases": [], "tier": "waddle" },
-    { "display": "The Spoke", "aliases": ["Spoke"], "tier": "waddle" },
-    { "display": "The Wave", "aliases": ["Wave"], "tier": "waddle" },
+    {
+      "display": "Starbucks",
+      "aliases": ["Starbies"],
+      "tier": "common"
+    },
+    {
+      "display": "Subway",
+      "aliases": [],
+      "tier": "common"
+    },
+    {
+      "display": "The Spoke",
+      "aliases": ["Spoke"],
+      "tier": "common"
+    },
+    {
+      "display": "The Wave",
+      "aliases": ["Wave"],
+      "tier": "common"
+    },
     {
       "display": "UCC Food Hub",
       "aliases": ["Food Hub", "UCC Food Court", "UCC"],
-      "tier": "waddle"
+      "tier": "common"
     },
-    { "display": "Chatime", "aliases": ["Cha Time"], "tier": "honk" },
-    { "display": "Jugo Juice", "aliases": ["Jugo"], "tier": "honk" },
-    { "display": "Bento Sushi", "aliases": ["Bento"], "tier": "honk" },
-    { "display": "Manchu Wok", "aliases": [], "tier": "honk" },
-    { "display": "The Grad Club", "aliases": ["Grad Club"], "tier": "wingspan" },
-    { "display": "Angry Goose", "aliases": [], "tier": "wingspan" },
-    { "display": "Paramount", "aliases": ["Paramount Fine Foods"], "tier": "wingspan" },
-    { "display": "Einstein's Café", "aliases": ["Einsteins", "Einstein's"], "tier": "wingspan" },
-    { "display": "Purples Café", "aliases": ["Purples"], "tier": "wingspan" },
-    { "display": "Ivey Eatery", "aliases": [], "tier": "wingspan" },
-    { "display": "Casa Burrito", "aliases": [], "tier": "wingspan" },
-    { "display": "Lucy's Grab & Go", "aliases": ["Lucy's", "Lucys"], "tier": "wingspan" },
-    { "display": "Kaiju Ramen", "aliases": ["Kaiju"], "tier": "golden" },
-    { "display": "Green Leaf Café", "aliases": ["Green Leaf"], "tier": "golden" },
-    { "display": "Founders Café", "aliases": ["Founders"], "tier": "golden" },
-    { "display": "Café Social", "aliases": [], "tier": "golden" },
-    { "display": "Chambers Café", "aliases": ["Chambers"], "tier": "golden" },
-    { "display": "DaVinci's Café", "aliases": ["DaVinci's", "Da Vinci's"], "tier": "golden" },
-    { "display": "Talbot Eatery", "aliases": [], "tier": "golden" },
-    { "display": "The Cove", "aliases": [], "tier": "golden" }
+    {
+      "display": "Chatime",
+      "aliases": ["Cha Time"],
+      "tier": "rare"
+    },
+    {
+      "display": "Jugo Juice",
+      "aliases": ["Jugo"],
+      "tier": "rare"
+    },
+    {
+      "display": "Bento Sushi",
+      "aliases": ["Bento"],
+      "tier": "rare"
+    },
+    {
+      "display": "Manchu Wok",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "The Grad Club",
+      "aliases": ["Grad Club"],
+      "tier": "epic"
+    },
+    {
+      "display": "Angry Goose",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Paramount",
+      "aliases": ["Paramount Fine Foods"],
+      "tier": "epic"
+    },
+    {
+      "display": "Einstein's Café",
+      "aliases": ["Einsteins", "Einstein's"],
+      "tier": "epic"
+    },
+    {
+      "display": "Purples Café",
+      "aliases": ["Purples"],
+      "tier": "epic"
+    },
+    {
+      "display": "Ivey Eatery",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Casa Burrito",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Lucy's Grab & Go",
+      "aliases": ["Lucy's", "Lucys"],
+      "tier": "epic"
+    },
+    {
+      "display": "Kaiju Ramen",
+      "aliases": ["Kaiju"],
+      "tier": "epic"
+    },
+    {
+      "display": "Green Leaf Café",
+      "aliases": ["Green Leaf"],
+      "tier": "epic"
+    },
+    {
+      "display": "Founders Café",
+      "aliases": ["Founders"],
+      "tier": "epic"
+    },
+    {
+      "display": "Café Social",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Chambers Café",
+      "aliases": ["Chambers"],
+      "tier": "legendary"
+    },
+    {
+      "display": "DaVinci's Café",
+      "aliases": ["DaVinci's", "Da Vinci's"],
+      "tier": "epic"
+    },
+    {
+      "display": "Talbot Eatery",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "The Cove",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Odd Burger",
+      "aliases": ["Odd Burgers"],
+      "tier": "rare"
+    }
   ]
 }

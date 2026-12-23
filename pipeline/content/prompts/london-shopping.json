@@ -1,0 +1,53 @@
+{
+  "id": "london-shopping",
+  "prompt": "Name a place to shop in London, Ontario",
+  "category": "London",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "Masonville Place",
+      "aliases": ["Masonville", "Masonville Mall", "CF Masonville Place"],
+      "tier": "common"
+    },
+    {
+      "display": "White Oaks Mall",
+      "aliases": ["White Oaks"],
+      "tier": "common"
+    },
+    {
+      "display": "Richmond Row",
+      "aliases": ["Richmond St", "Richmond Street"],
+      "tier": "common"
+    },
+    {
+      "display": "Covent Garden Market",
+      "aliases": ["Covent Garden", "The Market"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Western Fair District Market",
+      "aliases": ["Western Fair Market", "Western Fair"],
+      "tier": "rare"
+    },
+    {
+      "display": "Westmount Shopping Centre",
+      "aliases": ["Westmount Mall", "Westmount"],
+      "tier": "rare"
+    },
+    {
+      "display": "Argyle Mall",
+      "aliases": ["Argyle"],
+      "tier": "rare"
+    },
+    {
+      "display": "Wonderland Road",
+      "aliases": ["Wonderland", "Wonderland Rd"],
+      "tier": "epic"
+    },
+    {
+      "display": "Cherryhill Village Mall",
+      "aliases": ["Cherryhill", "Cherry Hill", "Cherryhill Mall"],
+      "tier": "legendary"
+    }
+  ]
+}

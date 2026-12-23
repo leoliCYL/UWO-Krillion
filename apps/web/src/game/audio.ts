@@ -62,7 +62,7 @@ function tone(
   const t0 = a.currentTime + start;
   const osc = a.createOscillator();
   const gain = a.createGain();
-  osc.type = options.type ?? "square";
+  osc.type = options.type ?? "triangle";
   osc.frequency.setValueAtTime(freq, t0);
   if (options.slideTo) osc.frequency.exponentialRampToValueAtTime(options.slideTo, t0 + duration);
   const peak = options.gain ?? 0.08;
@@ -72,6 +72,31 @@ function tone(
   osc.connect(gain).connect(a.destination);
   osc.start(t0);
   osc.stop(t0 + duration + 0.02);
+}
+
+/** Filtered noise: wind and wing beats. */
+function whoosh(duration: number, cutoff: number, peak: number) {
+  const a = audio();
+  if (!a) return;
+  const t0 = a.currentTime;
+  const length = Math.ceil(a.sampleRate * duration);
+  const buffer = a.createBuffer(1, length, a.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+  const src = a.createBufferSource();
+  src.buffer = buffer;
+  const filter = a.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.setValueAtTime(cutoff * 0.5, t0);
+  filter.frequency.exponentialRampToValueAtTime(cutoff, t0 + duration * 0.6);
+  filter.Q.value = 0.8;
+  const gain = a.createGain();
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(peak, t0 + duration * 0.25);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+  src.connect(filter).connect(gain).connect(a.destination);
+  src.start(t0);
+  src.stop(t0 + duration + 0.02);
 }
 
 export const sfx = {
@@ -100,33 +125,43 @@ export const sfx = {
     }
   },
   flap() {
-    for (let i = 0; i < 3; i++)
-      tone(180 + i * 40, i * 0.07, 0.05, { type: "triangle", gain: 0.05 });
+    whoosh(0.18, 700, 0.05);
+  },
+  /** Rushing air for a climb; longer climbs whoosh longer. */
+  climb(seconds: number) {
+    whoosh(Math.min(2.4, Math.max(0.3, seconds)), 1400, 0.09);
   },
   wrong() {
-    tone(140, 0, 0.12, { gain: 0.06, slideTo: 90 });
-    tone(110, 0.12, 0.16, { gain: 0.06, slideTo: 70 });
+    tone(220, 0, 0.12, { type: "sine", gain: 0.09, slideTo: 150 });
+    tone(165, 0.11, 0.2, { type: "sine", gain: 0.08, slideTo: 110 });
   },
   tick() {
-    tone(1200, 0, 0.03, { type: "square", gain: 0.025 });
+    tone(1500, 0, 0.04, { type: "sine", gain: 0.04 });
   },
   timeout() {
-    tone(392, 0, 0.18, { type: "triangle", gain: 0.07, slideTo: 196 });
-    tone(196, 0.18, 0.35, { type: "triangle", gain: 0.07, slideTo: 98 });
+    tone(440, 0, 0.2, { type: "sine", gain: 0.08, slideTo: 220 });
+    tone(220, 0.2, 0.45, { type: "sine", gain: 0.08, slideTo: 110 });
+  },
+  /** Overtaking another goose on the tower. */
+  pass() {
+    tone(880, 0, 0.08, { type: "sine", gain: 0.05 });
+    tone(1320, 0.07, 0.12, { type: "sine", gain: 0.05 });
   },
   land(tier: TierId) {
     const ladders: Record<TierId, number[]> = {
-      gaggle: [392],
-      waddle: [392, 523],
-      honk: [392, 523, 659],
-      wingspan: [392, 523, 659, 784],
-      golden: [523, 659, 784, 1047, 1319],
+      common: [523],
+      uncommon: [523, 659],
+      rare: [523, 659, 784],
+      epic: [523, 659, 784, 988],
+      legendary: [523, 659, 784, 1047, 1319],
     };
-    ladders[tier].forEach((f, i) => tone(f, i * 0.08, 0.14, { gain: 0.06 }));
-    if (tier === "golden") {
-      [1047, 1319, 1568].forEach((f, i) =>
-        tone(f, 0.45 + i * 0.1, 0.3, { type: "triangle", gain: 0.06 }),
-      );
+    ladders[tier].forEach((f, i) => {
+      tone(f, i * 0.075, 0.22, { type: "sine", gain: 0.07 });
+      tone(f * 2, i * 0.075, 0.12, { type: "triangle", gain: 0.02 });
+    });
+    if (tier === "epic" || tier === "legendary") {
+      const shimmer = tier === "legendary" ? [1568, 1976, 2349, 2637] : [1319, 1568];
+      shimmer.forEach((f, i) => tone(f, 0.4 + i * 0.07, 0.35, { type: "sine", gain: 0.04 }));
     }
   },
   click() {

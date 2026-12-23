@@ -3,7 +3,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import type { TierId } from "@goose/core";
 import { sfx } from "./audio";
-import { GooseScene, type ClimberInput, type SceneEvent } from "./scene";
+import { GooseScene, type ClimberInput, type MarkerInput, type SceneEvent } from "./scene";
 
 export interface GameSceneHandle {
   climb(id: string, toM: number, tier: TierId | null): void;
@@ -16,53 +16,60 @@ export interface GameSceneHandle {
 
 interface Props {
   climbers: ClimberInput[];
+  /** Leaderboard flags and the average line drawn on the tower. */
+  markers?: MarkerInput[];
   /** Camera drifts up and down the tower (title screen). */
   attract?: boolean;
-  /** Play landing jingles and flaps. */
+  /** Play climb whooshes and landing chimes. */
   sound?: boolean;
   /** Ground line height at the lowest camera (fraction from the bottom). Raise it when UI covers the bottom. */
   groundFraction?: number;
   /** Where the followed goose sits on screen (fraction from the bottom). */
   focusFraction?: number;
+  /** Your goose climbed past a marker. */
+  onPass?: (label: string) => void;
   className?: string;
 }
 
-/** The pixel-art world as a React component. Imperative effects go through the ref. */
+/** The illustrated world as a React component. Imperative effects go through the ref. */
 export const GameScene = forwardRef<GameSceneHandle, Props>(function GameScene(
   {
     climbers,
+    markers,
     attract = false,
     sound = true,
     groundFraction = 0.15,
     focusFraction = 0.45,
+    onPass,
     className,
   },
   ref,
 ) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<GooseScene | null>(null);
   const soundRef = useRef(sound);
+  const onPassRef = useRef(onPass);
 
   useEffect(() => {
     soundRef.current = sound;
-  }, [sound]);
+    onPassRef.current = onPass;
+  }, [sound, onPass]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const overlay = overlayRef.current;
-    if (!canvas || !overlay) return;
+    if (!canvas) return;
     const onEvent = (event: SceneEvent) => {
+      if (event.type === "pass") {
+        onPassRef.current?.(event.label);
+        if (soundRef.current) sfx.pass();
+        return;
+      }
       if (!soundRef.current) return;
       if (event.type === "flap") sfx.flap();
+      else if (event.type === "climb") sfx.climb(event.seconds);
       else if (event.tier) sfx.land(event.tier);
     };
-    const scene = new GooseScene(canvas, overlay, {
-      onEvent,
-      attract,
-      groundFraction,
-      focusFraction,
-    });
+    const scene = new GooseScene(canvas, { onEvent, attract, groundFraction, focusFraction });
     sceneRef.current = scene;
     const observer = new ResizeObserver(([entry]) => {
       if (entry) scene.resize(entry.contentRect.width, entry.contentRect.height);
@@ -89,6 +96,10 @@ export const GameScene = forwardRef<GameSceneHandle, Props>(function GameScene(
     sceneRef.current?.setClimbers(climbers);
   }, [climbers]);
 
+  useEffect(() => {
+    sceneRef.current?.setMarkers(markers ?? []);
+  }, [markers]);
+
   useImperativeHandle(
     ref,
     () => ({
@@ -96,7 +107,7 @@ export const GameScene = forwardRef<GameSceneHandle, Props>(function GameScene(
       confused: (id, text) => sceneRef.current?.confused(id, text),
       sad: (id, text) => sceneRef.current?.sad(id, text),
       cheer: (id, text) => sceneRef.current?.cheer(id, text),
-      say: (id, text, ms = 1200) => sceneRef.current?.say(id, text, ms),
+      say: (id, text, ms = 1300) => sceneRef.current?.say(id, text, ms),
       focus: (id) => sceneRef.current?.focus(id),
     }),
     [],
@@ -105,7 +116,6 @@ export const GameScene = forwardRef<GameSceneHandle, Props>(function GameScene(
   return (
     <div className={`scene ${className ?? ""}`}>
       <canvas ref={canvasRef} className="scene-canvas" aria-hidden />
-      <div ref={overlayRef} className="scene-overlay" aria-hidden />
     </div>
   );
 });

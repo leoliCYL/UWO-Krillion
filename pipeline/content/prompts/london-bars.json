@@ -1,0 +1,63 @@
+{
+  "id": "london-bars",
+  "prompt": "Name a London bar Western students head to",
+  "category": "Nightlife",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "The Ceeps",
+      "aliases": ["Ceeps", "Barney's", "Barneys", "Barney's Lounge"],
+      "tier": "common"
+    },
+    {
+      "display": "Jack's",
+      "aliases": ["Jacks", "Jack's Bar"],
+      "tier": "common"
+    },
+    {
+      "display": "The Spoke",
+      "aliases": ["Spoke"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "The Wave",
+      "aliases": ["Wave"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Joe Kool's",
+      "aliases": ["Joe Kools", "Joe Cool's"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Molly Bloom's",
+      "aliases": ["Molly Blooms"],
+      "tier": "rare"
+    },
+    {
+      "display": "Burt's Bar",
+      "aliases": ["Burt's", "Burts"],
+      "tier": "rare"
+    },
+    {
+      "display": "McCabe's Irish Pub",
+      "aliases": ["McCabe's", "McCabes"],
+      "tier": "rare"
+    },
+    {
+      "display": "The Grad Club",
+      "aliases": ["Grad Club"],
+      "tier": "epic"
+    },
+    {
+      "display": "Toboggan Brewing Co.",
+      "aliases": ["Toboggan", "Toboggan Brewing"],
+      "tier": "epic"
+    },
+    {
+      "display": "Morrissey House",
+      "aliases": ["Morrissey's", "The Morrissey"],
+      "tier": "legendary"
+    }
+  ]
+}

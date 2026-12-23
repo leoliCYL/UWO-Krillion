@@ -1,51 +1,43 @@
 /**
- * The game world: a pixel-art Western campus with University College's tower
- * in the middle and geese (players) climbing it. Rendered at a low internal
- * resolution on a canvas and scaled up with crisp pixels. Name tags, height
- * markers and speech bubbles are DOM elements on an overlay so their text
- * stays sharp.
+ * The game world: a goose climbing UC Tower with Western's campus at its feet
+ * and London, Ontario opening up behind it as it rises. Drawn on a canvas at
+ * device resolution; React talks to it through GooseScene's methods.
  */
 import { TOWER_HEIGHT_M, getTier, type TierId } from "@goose/core";
-import {
-  CLOUD,
-  FLYING_GOOSE,
-  GOOSE_FRAMES,
-  GOOSE_PALETTE,
-  LAMP,
-  MINI_GOOSE,
-  SHIRTS,
-  TREE,
-  bakeSprite,
-  type GooseFrame,
-} from "./sprites";
-import {
-  PX_PER_M,
-  TOWER_BODY_W,
-  TOWER_CANVAS_H,
-  TOWER_CANVAS_W,
-  TOWER_TOP_PX,
-  WING_H,
-  WING_W,
-  bakeTower,
-  bakeWing,
-  type BakedTower,
-} from "./tower";
-
-export const INTERNAL_HEIGHT = 240;
-const BODY_X = (TOWER_CANVAS_W - TOWER_BODY_W) / 2;
+import { Campus } from "./campus";
+import { City } from "./city";
+import { Effects } from "./fx";
+import { SHIRT_COLORS, drawGoose, type GooseMood } from "./goose";
+import { Landmarks } from "./landmarks";
+import { drawMustang } from "./mustang";
+import { drawStickers } from "./stickers";
+import { Sky, skyAt } from "./sky";
+import { Tower } from "./tower";
+import { FONT, clamp, easeInOut, easeOutBack, rgba, roundRect, type View } from "./world";
 
 export interface ClimberInput {
   id: string;
   name?: string;
   heightM: number;
-  /** Index into SHIRTS. */
+  /** Index into SHIRT_COLORS. */
   shirt?: number;
   isYou?: boolean;
 }
 
-export type SceneEvent = { type: "flap" } | { type: "land"; id: string; tier: TierId | null };
+export interface MarkerInput {
+  id: string;
+  label: string;
+  heightM: number;
+  kind: "leader" | "average";
+  /** 1-based rank for leader flags (gold, silver, bronze). */
+  rank?: number;
+}
 
-type Mood = "idle" | "climb" | "cheer" | "sad";
+export type SceneEvent =
+  | { type: "flap" }
+  | { type: "climb"; seconds: number }
+  | { type: "land"; id: string; tier: TierId | null }
+  | { type: "pass"; id: string; label: string };
 
 interface Climber {
   id: string;
@@ -57,247 +49,109 @@ interface Climber {
   fromM: number;
   targetM: number;
   climbStart: number;
-  climbDuration: number;
+  climbDur: number;
+  climbing: boolean;
   pendingTier: TierId | null;
-  mood: Mood;
+  mood: GooseMood | null;
   moodUntil: number;
-  wobbleUntil: number;
-  frames: Record<GooseFrame, { left: HTMLCanvasElement; right: HTMLCanvasElement }>;
-  tag: HTMLDivElement | null;
-  bubble: HTMLDivElement | null;
-  bubbleUntil: number;
+  squash: number;
+  phase: number;
+  bubble: { text: string; start: number; until: number } | null;
 }
 
-interface Particle {
+const SLOTS = [0.2, -0.2, 0.45, -0.45, 0.7, -0.7, 0.95, -0.95, 0.08, -0.08, 0.33, -0.33];
+
+interface Flock {
+  x: number;
+  m: number;
+  dir: number;
+  speed: number;
+  /** Farther away: smaller, hazier, and hidden behind the tower. */
+  behind: boolean;
+}
+
+interface Leaf {
   x: number;
   y: number;
   vx: number;
   vy: number;
-  life: number;
-  maxLife: number;
+  rot: number;
   color: string;
-  size: number;
-  gravity: number;
-  twinkle: boolean;
 }
 
-interface MiniGoose {
-  x: number;
-  dir: 1 | -1;
-  speed: number;
-  pauseUntil: number;
-  y: number;
-}
-
-const SKY_KEYS: { at: number; top: string; bottom: string }[] = [
-  { at: 0, top: "#4aa8ff", bottom: "#c4ebff" },
-  { at: 150, top: "#3d7ee8", bottom: "#ffdcaa" },
-  { at: 250, top: "#4a3aa8", bottom: "#ff9f7a" },
-  { at: 330, top: "#2a1660", bottom: "#a2509a" },
-  { at: 450, top: "#0d0a26", bottom: "#3a1d6e" },
-];
-
-function hexToRgb(hex: string): [number, number, number] {
-  const n = Number.parseInt(hex.slice(1), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-
-function mix(a: string, b: string, t: number): string {
-  const [ar, ag, ab] = hexToRgb(a);
-  const [br, bg, bb] = hexToRgb(b);
-  const r = Math.round(ar + (br - ar) * t);
-  const g = Math.round(ag + (bg - ag) * t);
-  const bl = Math.round(ab + (bb - ab) * t);
-  return `rgb(${r},${g},${bl})`;
-}
-
-function skyAt(metres: number): { top: string; bottom: string } {
-  for (let i = SKY_KEYS.length - 1; i >= 0; i--) {
-    const key = SKY_KEYS[i]!;
-    if (metres >= key.at) {
-      const next = SKY_KEYS[i + 1];
-      if (!next) return { top: mix(key.top, key.top, 0), bottom: mix(key.bottom, key.bottom, 0) };
-      const t = (metres - key.at) / (next.at - key.at);
-      return { top: mix(key.top, next.top, t), bottom: mix(key.bottom, next.bottom, t) };
-    }
-  }
-  return { top: SKY_KEYS[0]!.top, bottom: SKY_KEYS[0]!.bottom };
-}
-
-const easeOutBack = (t: number) => {
-  const c1 = 1.2;
-  const c3 = c1 + 1;
-  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-};
-
-function seeded(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/** Far background: campus rooftops, a distant spire, and tree lines, in hazy tones. */
-function bakeSkyline(width: number): HTMLCanvasElement {
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = 70;
-  const ctx = canvas.getContext("2d")!;
-  const rand = seeded(42);
-  const H = 70;
-  // Back row of trees.
-  ctx.fillStyle = "#6b9bb8";
-  for (let x = 0; x < width; x += 6) {
-    const h = 10 + Math.floor(rand() * 8);
-    ctx.fillRect(x, H - h, 7, h);
-  }
-  // Buildings.
-  for (let x = 4; x < width;) {
-    const w = 18 + Math.floor(rand() * 26);
-    const h = 16 + Math.floor(rand() * 22);
-    ctx.fillStyle = "#5f86a6";
-    ctx.fillRect(x, H - h, w, h);
-    ctx.fillStyle = "#7aa3c2";
-    for (let wx = x + 3; wx < x + w - 3; wx += 5) {
-      for (let wy = H - h + 4; wy < H - 4; wy += 6) ctx.fillRect(wx, wy, 2, 3);
-    }
-    if (rand() > 0.7) {
-      // A gothic spire.
-      ctx.fillStyle = "#5f86a6";
-      const sx = x + Math.floor(w / 2) - 3;
-      ctx.fillRect(sx, H - h - 10, 6, 10);
-      for (let i = 0; i < 6; i++)
-        ctx.fillRect(sx + Math.floor(i / 2), H - h - 10 - i * 2, 6 - i, 2);
-    }
-    x += w + 6 + Math.floor(rand() * 18);
-  }
-  return canvas;
-}
+const scaleFor = (H: number) => clamp(H / 85, 6.5, 12.5);
+const towerWidthFor = (W: number) => clamp(W * 0.36, 130, 240);
 
 export class GooseScene {
   private ctx: CanvasRenderingContext2D;
-  private width = 180;
-  private height = INTERNAL_HEIGHT;
-  private cssScale = 1;
-  /** object-fit: cover crops the canvas on very narrow/wide screens; overlay elements follow. */
-  private cssOffsetX = 0;
-  private cssOffsetY = 0;
-  private raf = 0;
+  private onEvent: (e: SceneEvent) => void;
+  private attract: boolean;
+  private groundFraction: number;
+  private focusFraction: number;
+  private dpr = 1;
+  private W = 0;
+  private H = 0;
+  private t = 0;
   private last = 0;
-  private time = 0;
-  private camY = -40;
-  /** Where the ground line sits at the lowest camera, as a fraction of the height from the bottom. */
-  private groundFraction = 0.15;
-  /** Where the followed goose sits, as a fraction of the height from the bottom. */
-  private focusFraction = 0.45;
+  private raf = 0;
+  private cam = 0;
+  private camReady = false;
   private climbers = new Map<string, Climber>();
+  private markers: MarkerInput[] = [];
   private focusId: string | null = null;
-  private particles: Particle[] = [];
-  private shake = 0;
-  private flash = 0;
-  private attract = false;
-  private tower: BakedTower;
-  private wing: BakedTower;
-  private wingFlipped: HTMLCanvasElement;
-  private skyline: HTMLCanvasElement;
-  private cloud: HTMLCanvasElement;
-  private tree: HTMLCanvasElement;
-  private lamp: HTMLCanvasElement;
-  private miniGoose: { left: HTMLCanvasElement; right: HTMLCanvasElement };
-  private flyer: HTMLCanvasElement[];
-  private clouds: { x: number; y: number; speed: number; scale: number }[] = [];
-  private stars: { x: number; y: number; phase: number }[] = [];
-  private lawnGeese: MiniGoose[] = [];
-  private markers: HTMLDivElement[] = [];
-  private onEvent: (event: SceneEvent) => void;
+  private sky = new Sky();
+  private city = new City();
+  private campus = new Campus();
+  private tower = new Tower();
+  private landmarks = new Landmarks();
+  /** JW the Mustang pops in to cheer Epic and Legendary answers. */
+  private jw: { start: number; text: string } | null = null;
+  private fx = new Effects();
+  private flocks: Flock[] = [];
+  private nextFlock = 3;
+  private plane = { x: -0.2, next: 12 };
+  private leaves: Leaf[];
 
   constructor(
     private canvas: HTMLCanvasElement,
-    private overlay: HTMLDivElement,
-    options: {
-      onEvent?: (event: SceneEvent) => void;
+    opts: {
+      onEvent?: (e: SceneEvent) => void;
       attract?: boolean;
       groundFraction?: number;
       focusFraction?: number;
     } = {},
   ) {
-    this.groundFraction = options.groundFraction ?? this.groundFraction;
-    this.focusFraction = options.focusFraction ?? this.focusFraction;
-    this.ctx = canvas.getContext("2d")!;
-    this.onEvent = options.onEvent ?? (() => {});
-    this.attract = options.attract ?? false;
-    this.tower = bakeTower();
-    this.wing = bakeWing();
-    this.wingFlipped = document.createElement("canvas");
-    this.wingFlipped.width = this.wing.canvas.width;
-    this.wingFlipped.height = this.wing.canvas.height;
-    const fctx = this.wingFlipped.getContext("2d")!;
-    fctx.translate(this.wing.canvas.width, 0);
-    fctx.scale(-1, 1);
-    fctx.drawImage(this.wing.canvas, 0, 0);
-    this.skyline = bakeSkyline(720);
-    this.cloud = bakeSprite(CLOUD.rows, CLOUD.palette);
-    this.tree = bakeSprite(TREE.rows, TREE.palette);
-    this.lamp = bakeSprite(LAMP.rows, LAMP.palette);
-    this.miniGoose = {
-      left: bakeSprite(MINI_GOOSE.rows, MINI_GOOSE.palette),
-      right: bakeSprite(MINI_GOOSE.rows, MINI_GOOSE.palette, { flip: true }),
-    };
-    this.flyer = FLYING_GOOSE.map((f) => bakeSprite(f.rows, f.palette));
-
-    const rand = seeded(7);
-    for (let i = 0; i < 16; i++) {
-      this.clouds.push({
-        x: rand() * 720,
-        y: 110 + i * 55 + rand() * 30,
-        speed: 2 + rand() * 4,
-        scale: rand() > 0.6 ? 2 : 1,
-      });
-    }
-    for (let i = 0; i < 90; i++)
-      this.stars.push({ x: rand(), y: rand(), phase: rand() * Math.PI * 2 });
-    for (let i = 0; i < 4; i++) {
-      this.lawnGeese.push({
-        x: rand(),
-        dir: rand() > 0.5 ? 1 : -1,
-        speed: 4 + rand() * 5,
-        pauseUntil: 0,
-        y: -6 - Math.floor(rand() * 18),
-      });
-    }
-
-    for (let m = 50; m <= TOWER_HEIGHT_M; m += 50) {
-      const el = document.createElement("div");
-      el.className = "scene-marker";
-      el.textContent = m === TOWER_HEIGHT_M ? `${m}m TOP` : `${m}m`;
-      overlay.appendChild(el);
-      this.markers.push(el);
-    }
-
-    this.ctx.imageSmoothingEnabled = false;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas 2D is not supported");
+    this.ctx = ctx;
+    this.onEvent = opts.onEvent ?? (() => {});
+    this.attract = opts.attract ?? false;
+    this.groundFraction = opts.groundFraction ?? 0.15;
+    this.focusFraction = opts.focusFraction ?? 0.5;
+    const leafColors = ["#e08a2e", "#c95a2b", "#e8b83c", "#9bbf3f"];
+    this.leaves = Array.from({ length: 9 }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      vx: 0.02 + Math.random() * 0.03,
+      vy: 0.03 + Math.random() * 0.03,
+      rot: Math.random() * 6,
+      color: leafColors[i % leafColors.length]!,
+    }));
+    this.last = performance.now();
     this.raf = requestAnimationFrame(this.frame);
   }
 
   destroy() {
     cancelAnimationFrame(this.raf);
-    this.overlay.replaceChildren();
   }
 
-  /** Match the canvas to its CSS box: fixed internal height, width from the aspect ratio. */
   resize(cssWidth: number, cssHeight: number) {
     if (cssWidth <= 0 || cssHeight <= 0) return;
-    this.height = INTERNAL_HEIGHT;
-    this.width = Math.max(140, Math.min(640, Math.round((INTERNAL_HEIGHT * cssWidth) / cssHeight)));
-    this.canvas.width = this.width;
-    this.canvas.height = this.height;
-    this.cssScale = Math.max(cssWidth / this.width, cssHeight / this.height);
-    this.cssOffsetX = (cssWidth - this.width * this.cssScale) / 2;
-    this.cssOffsetY = (cssHeight - this.height * this.cssScale) / 2;
-    this.ctx.imageSmoothingEnabled = false;
+    this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.W = cssWidth;
+    this.H = cssHeight;
+    this.canvas.width = Math.round(cssWidth * this.dpr);
+    this.canvas.height = Math.round(cssHeight * this.dpr);
   }
 
   setAttract(on: boolean) {
@@ -309,68 +163,50 @@ export class GooseScene {
     if (layout.focusFraction !== undefined) this.focusFraction = layout.focusFraction;
   }
 
-  private get groundShow(): number {
-    return Math.round(this.height * this.groundFraction);
+  setMarkers(list: readonly MarkerInput[]) {
+    this.markers = [...list];
   }
 
-  /** Add, update or remove climbers. Heights snap instantly; use climb() to animate. */
   setClimbers(list: readonly ClimberInput[]) {
-    const keep = new Set(list.map((c) => c.id));
-    for (const [id, climber] of this.climbers) {
-      if (!keep.has(id)) {
-        climber.tag?.remove();
-        climber.bubble?.remove();
-        this.climbers.delete(id);
-      }
-    }
-    list.forEach((input, index) => {
-      let climber = this.climbers.get(input.id);
-      const shirt = (input.shirt ?? index) % SHIRTS.length;
-      if (!climber) {
-        climber = {
+    const seen = new Set<string>();
+    list.forEach((input, i) => {
+      seen.add(input.id);
+      let c = this.climbers.get(input.id);
+      if (!c) {
+        c = {
           id: input.id,
           name: input.name ?? "",
-          shirt,
+          shirt: input.shirt ?? 0,
           isYou: input.isYou ?? false,
-          slot: index,
+          slot: i,
           displayM: input.heightM,
           fromM: input.heightM,
           targetM: input.heightM,
           climbStart: 0,
-          climbDuration: 0,
+          climbDur: 0,
+          climbing: false,
           pendingTier: null,
-          mood: "idle",
+          mood: null,
           moodUntil: 0,
-          wobbleUntil: 0,
-          frames: this.bakeGoose(shirt),
-          tag: null,
+          squash: 0,
+          phase: Math.random() * 10,
           bubble: null,
-          bubbleUntil: 0,
         };
-        this.climbers.set(input.id, climber);
-      } else if (climber.shirt !== shirt) {
-        climber.shirt = shirt;
-        climber.frames = this.bakeGoose(shirt);
+        this.climbers.set(input.id, c);
       }
-      climber.slot = index;
-      climber.isYou = input.isYou ?? false;
-      climber.name = input.name ?? "";
-      if (climber.mood !== "climb" && climber.targetM !== input.heightM) {
-        climber.displayM = climber.fromM = climber.targetM = input.heightM;
-      }
-      if (climber.name && !climber.tag) {
-        climber.tag = document.createElement("div");
-        climber.tag.className = "scene-tag";
-        this.overlay.appendChild(climber.tag);
-      }
-      if (climber.tag) {
-        climber.tag.textContent = climber.name;
-        climber.tag.classList.toggle("is-you", climber.isYou);
+      c.name = input.name ?? "";
+      c.shirt = input.shirt ?? c.shirt;
+      c.isYou = input.isYou ?? false;
+      c.slot = i;
+      // Snap to the new height unless an animation is taking it there.
+      if (!c.climbing) {
+        c.displayM = input.heightM;
+        c.targetM = input.heightM;
       }
     });
+    for (const id of [...this.climbers.keys()]) if (!seen.has(id)) this.climbers.delete(id);
     if (!this.focusId || !this.climbers.has(this.focusId)) {
-      const you = list.find((c) => c.isYou) ?? list[0];
-      this.focusId = you?.id ?? null;
+      this.focusId = list.find((c) => c.isYou)?.id ?? list[0]?.id ?? null;
     }
   }
 
@@ -378,515 +214,539 @@ export class GooseScene {
     if (this.climbers.has(id)) this.focusId = id;
   }
 
-  /** How long a climb of this many metres takes, in ms. */
+  /** Milliseconds a climb of this many metres takes. Bigger climbs fly longer. */
   static climbDuration(deltaM: number): number {
     if (deltaM <= 0) return 0;
-    return 500 + 1700 * Math.min(1, deltaM / 100);
+    return 650 + 2000 * Math.min(1, deltaM / 100);
   }
 
-  /** Animate a climber up to a new height, with effects for the tier on landing. */
   climb(id: string, toM: number, tier: TierId | null) {
     const c = this.climbers.get(id);
     if (!c) return;
-    const delta = toM - c.displayM;
     c.fromM = c.displayM;
     c.targetM = toM;
     c.pendingTier = tier;
+    const delta = toM - c.displayM;
     if (delta <= 0) {
       this.land(c);
       return;
     }
-    c.climbStart = this.time;
-    c.climbDuration = GooseScene.climbDuration(delta);
-    c.mood = "climb";
+    c.climbing = true;
+    c.climbStart = this.t;
+    c.climbDur = GooseScene.climbDuration(delta) / 1000;
+    this.fx.puff(this.climberX(c), c.displayM, "#ffffff", 6);
     this.onEvent({ type: "flap" });
+    if (c.isYou || this.climbers.size === 1) this.onEvent({ type: "climb", seconds: c.climbDur });
   }
 
-  /** Little head-shake and a speech bubble (wrong guess). */
   confused(id: string, text = "?") {
     const c = this.climbers.get(id);
     if (!c) return;
-    c.wobbleUntil = this.time + 350;
-    this.say(c, text, 900);
+    c.mood = "confused";
+    c.moodUntil = this.t + 0.6;
+    this.say(id, text, 1100);
   }
 
-  /** Slump (timed out). */
   sad(id: string, text = "...") {
     const c = this.climbers.get(id);
     if (!c) return;
     c.mood = "sad";
-    c.moodUntil = this.time + 1800;
-    this.say(c, text, 1400);
-    this.puff(c, "#ffffff", 6);
+    c.moodUntil = this.t + 2;
+    this.fx.puff(this.climberX(c), c.displayM, "#d8d4e6", 6);
+    this.say(id, text, 1600);
   }
 
   cheer(id: string, text?: string) {
     const c = this.climbers.get(id);
     if (!c) return;
     c.mood = "cheer";
-    c.moodUntil = this.time + 1200;
-    if (text) this.say(c, text, 1200);
+    c.moodUntil = this.t + 1.6;
+    this.fx.sparkles(this.climberX(c), c.displayM + 2, "#ffd84a", 10);
+    if (text) this.say(id, text, 1600);
   }
 
-  say(idOrClimber: string | Climber, text: string, ms: number) {
-    const c = typeof idOrClimber === "string" ? this.climbers.get(idOrClimber) : idOrClimber;
+  say(id: string, text: string, ms: number) {
+    const c = this.climbers.get(id);
     if (!c) return;
-    if (!c.bubble) {
-      // The outer element is positioned; the inner one pops (scaling the outer
-      // would also scale its translate and fling it toward the corner).
-      c.bubble = document.createElement("div");
-      c.bubble.className = "scene-bubble-wrap";
-      c.bubble.appendChild(document.createElement("div")).className = "scene-bubble";
-      this.overlay.appendChild(c.bubble);
-    }
-    const inner = c.bubble.firstElementChild as HTMLElement;
-    inner.textContent = text;
-    inner.classList.remove("pop");
-    void inner.offsetWidth; // restart the pop animation
-    inner.classList.add("pop");
-    c.bubbleUntil = this.time + ms;
+    c.bubble = { text, start: this.t, until: this.t + ms / 1000 };
   }
 
-  private bakeGoose(shirt: number) {
-    const overrides = SHIRTS[shirt % SHIRTS.length]!;
-    const out = {} as Climber["frames"];
-    for (const key of Object.keys(GOOSE_FRAMES) as GooseFrame[]) {
-      const rows = GOOSE_FRAMES[key];
-      out[key] = {
-        left: bakeSprite(rows, GOOSE_PALETTE, { overrides }),
-        right: bakeSprite(rows, GOOSE_PALETTE, { overrides, flip: true }),
-      };
-    }
-    return out;
+  // ---------- internals ----------
+
+  private view(): View {
+    const W = this.W;
+    const H = this.H;
+    const k = scaleFor(H);
+    const focusY = H * (1 - this.focusFraction);
+    const cam = this.cam;
+    const sky = skyAt(cam);
+    return {
+      W,
+      H,
+      k,
+      cam,
+      focusY,
+      t: this.t,
+      y: (m: number) => focusY - (m - cam) * k,
+      horizonY: H * (0.43 - 0.13 * clamp(cam / 500, 0, 1)),
+      dark: sky.dark,
+      warm: sky.warm,
+      skyTop: sky.top,
+      skyBottom: sky.bottom,
+      towerX: W / 2,
+      towerW: towerWidthFor(W),
+    };
+  }
+
+  private climberX(c: Climber): number {
+    const off = SLOTS[c.slot % SLOTS.length]!;
+    return this.W / 2 + off * towerWidthFor(this.W);
   }
 
   private land(c: Climber) {
+    c.climbing = false;
     c.displayM = c.targetM;
+    c.squash = 1;
     const tier = c.pendingTier;
     c.pendingTier = null;
+    const x = this.climberX(c);
+    const m = c.displayM;
+    const gain = Math.round(c.targetM - c.fromM);
     this.onEvent({ type: "land", id: c.id, tier });
-    if (!tier) {
-      c.mood = "idle";
-      return;
+    if (!tier) return;
+    const info = getTier(tier);
+    const big = c.isYou || this.climbers.size === 1;
+    const scale = big ? 1 : 0.5;
+    this.fx.popup(x, m, `+${gain} m`, info.color, info.label.toUpperCase());
+    this.fx.puff(x, m, "#ffffff", 8);
+    this.fx.sparkles(x, m + 2, info.color, Math.round((tier === "common" ? 4 : 12) * scale));
+    if (tier === "rare" || tier === "epic" || tier === "legendary") {
+      this.fx.ring(x, m + 2, info.color, tier === "rare" ? 0.8 : 1.3);
+      this.fx.confetti(
+        x,
+        m + 2,
+        [info.color, "#ffffff", "#ffd84a"],
+        Math.round((tier === "rare" ? 24 : 70) * scale),
+      );
     }
-    const index = ["gaggle", "waddle", "honk", "wingspan", "golden"].indexOf(tier);
-    const color = getTier(tier).color;
-    c.mood = index >= 2 ? "cheer" : "idle";
-    c.moodUntil = this.time + 1100;
-    this.sparkle(c, color, 6 + index * 8);
-    if (index >= 3) this.confetti(c, index === 4 ? 90 : 40);
-    if (index === 4) {
-      this.flash = 0.75;
-      this.shake = 7;
-    } else if (index === 3) {
-      this.shake = 4;
-    } else if (index === 2) {
-      this.shake = 1.5;
+    if (big && (tier === "epic" || tier === "legendary")) {
+      this.jw = {
+        start: this.t,
+        text: tier === "legendary" ? "One in a Westernillion!" : "Go Stangs!",
+      };
+      this.fx.flash = tier === "legendary" ? 0.9 : 0.45;
+      this.fx.flashColor = info.color;
+      this.fx.shake = tier === "legendary" ? 0.9 : 0.45;
     }
-  }
-
-  // --- geometry -------------------------------------------------------------
-
-  private towerLeft(): number {
-    return Math.round(this.width / 2 - TOWER_CANVAS_W / 2);
-  }
-
-  /** World position (feet) of a climber, plus which way it faces. */
-  private climberPos(c: Climber): { x: number; y: number; flip: boolean; flying: boolean } {
-    const towerLeft = this.towerLeft();
-    const side = c.slot % 2 === 0 ? 1 : -1; // even slots on the right face, odd on the left
-    const ring = Math.floor(c.slot / 2);
-    const y = c.displayM * PX_PER_M;
-    if (c.displayM > TOWER_HEIGHT_M + 4) {
-      // Above the tower: fly, bobbing, spread out.
-      const spread = (c.slot - (this.climbers.size - 1) / 2) * 14;
-      const x = this.width / 2 - 8 + spread + Math.sin(this.time / 700 + c.slot) * 4;
-      return { x, y: y + Math.sin(this.time / 300 + c.slot) * 2, flip: side < 0, flying: true };
-    }
-    if (c.displayM <= 0.5) {
-      // On the lawn in front of the tower.
-      const x = side > 0 ? towerLeft + TOWER_CANVAS_W - 2 + ring * 14 : towerLeft - 14 - ring * 14;
-      return { x, y: 0, flip: side < 0, flying: false };
-    }
-    if (c.displayM >= TOWER_HEIGHT_M - 2) {
-      // Standing on the battlements.
-      const x = this.width / 2 - 8 + (side > 0 ? 6 : -6) + ring * 8 * side;
-      return { x, y: TOWER_TOP_PX + 6, flip: side < 0, flying: false };
-    }
-    const wallRight = towerLeft + BODY_X + TOWER_BODY_W - 5;
-    const wallLeft = towerLeft + BODY_X - 11;
-    const x = side > 0 ? wallRight + ring * 9 : wallLeft - ring * 9;
-    return { x, y, flip: side < 0, flying: false };
-  }
-
-  private toScreenY(worldY: number, parallax = 1): number {
-    return Math.round(this.height - (worldY - this.camY * parallax));
-  }
-
-  // --- effects --------------------------------------------------------------
-
-  private sparkle(c: Climber, color: string, count: number) {
-    const pos = this.climberPos(c);
-    for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2;
-      const speed = 25 + Math.random() * 45;
-      this.particles.push({
-        x: pos.x + 8,
-        y: pos.y + 10,
-        vx: Math.cos(a) * speed,
-        vy: Math.sin(a) * speed,
-        life: 0,
-        maxLife: 0.6 + Math.random() * 0.5,
-        color,
-        size: Math.random() > 0.7 ? 2 : 1,
-        gravity: 30,
-        twinkle: true,
-      });
+    if (tier === "legendary") {
+      this.fx.lightRays(x, m + 2, "#ffd84a", 2.6);
+      this.fx.ring(x, m + 2, "#ffffff", 1.8);
+      this.fx.confetti(
+        x,
+        m + 6,
+        ["#ffc531", "#ffffff", "#b65cff", "#3fa9ff"],
+        Math.round(140 * scale),
+        1.6,
+      );
     }
   }
-
-  private confetti(c: Climber, count: number) {
-    const colors = ["#ffd23f", "#8a5ad6", "#ffffff", "#5b2c99", "#ff7ab6", "#46a6ff"];
-    const pos = this.climberPos(c);
-    for (let i = 0; i < count; i++) {
-      this.particles.push({
-        x: pos.x + 8 + (Math.random() - 0.5) * 30,
-        y: pos.y + 20,
-        vx: (Math.random() - 0.5) * 110,
-        vy: 60 + Math.random() * 110,
-        life: 0,
-        maxLife: 1.6 + Math.random() * 1.2,
-        color: colors[i % colors.length]!,
-        size: Math.random() > 0.5 ? 2 : 1,
-        gravity: 110,
-        twinkle: false,
-      });
-    }
-  }
-
-  private puff(c: Climber, color: string, count: number) {
-    const pos = this.climberPos(c);
-    for (let i = 0; i < count; i++) {
-      this.particles.push({
-        x: pos.x + 4 + Math.random() * 8,
-        y: pos.y + 4 + Math.random() * 6,
-        vx: (Math.random() - 0.5) * 20,
-        vy: 10 + Math.random() * 15,
-        life: 0,
-        maxLife: 0.7,
-        color,
-        size: 1,
-        gravity: -5,
-        twinkle: false,
-      });
-    }
-  }
-
-  private feather(c: Climber) {
-    const pos = this.climberPos(c);
-    this.particles.push({
-      x: pos.x + 4 + Math.random() * 8,
-      y: pos.y + 4,
-      vx: (Math.random() - 0.5) * 18,
-      vy: -8 - Math.random() * 10,
-      life: 0,
-      maxLife: 1.2,
-      color: Math.random() > 0.5 ? "#f4f1ea" : "#8a7b6b",
-      size: 1,
-      gravity: 8,
-      twinkle: false,
-    });
-  }
-
-  // --- frame ----------------------------------------------------------------
 
   private frame = (now: number) => {
-    const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0;
-    this.last = now;
-    this.time = now;
-    this.update(dt);
-    this.draw();
     this.raf = requestAnimationFrame(this.frame);
+    const dt = Math.min(0.05, (now - this.last) / 1000);
+    this.last = now;
+    this.t += dt;
+    if (this.W === 0 || this.H === 0) return;
+    this.update(dt);
+    this.render();
   };
 
   private update(dt: number) {
     for (const c of this.climbers.values()) {
-      if (c.mood === "climb") {
-        const t = Math.min(1, (this.time - c.climbStart) / c.climbDuration);
-        c.displayM = c.fromM + (c.targetM - c.fromM) * easeOutBack(t);
-        if (Math.random() < dt * 14) this.feather(c);
-        if (t >= 1) this.land(c);
-      } else if ((c.mood === "cheer" || c.mood === "sad") && this.time > c.moodUntil) {
-        c.mood = "idle";
+      if (c.climbing) {
+        const p = clamp((this.t - c.climbStart) / c.climbDur, 0, 1);
+        const prev = c.displayM;
+        c.displayM = c.fromM + (c.targetM - c.fromM) * easeInOut(p);
+        if (Math.random() < 0.7) this.fx.streak(this.climberX(c), c.displayM);
+        if (Math.random() < 0.06) this.fx.feathers(this.climberX(c), c.displayM, 1);
+        if (c.isYou || this.climbers.size === 1) {
+          for (const mk of this.markers) {
+            if (prev < mk.heightM && c.displayM >= mk.heightM) {
+              this.onEvent({ type: "pass", id: mk.id, label: mk.label });
+              this.fx.sparkles(this.climberX(c), mk.heightM, "#ffffff", 8, 30);
+            }
+          }
+        }
+        if (p >= 1) this.land(c);
       }
+      c.squash = Math.max(0, c.squash - dt * 3.5);
+      if (c.mood && this.t > c.moodUntil) c.mood = null;
+      if (c.bubble && this.t > c.bubble.until) c.bubble = null;
     }
 
     // Camera.
-    let targetCam: number;
-    const focus = this.focusId ? this.climbers.get(this.focusId) : undefined;
-    if (this.attract || !focus) {
-      const span = TOWER_TOP_PX + 40 - this.height + this.groundShow;
-      const phase = (Math.sin(this.time / 9000 - Math.PI / 2) + 1) / 2;
-      targetCam = -this.groundShow + phase * span;
+    const k = scaleFor(this.H);
+    const camMin = (this.H * (this.focusFraction - this.groundFraction)) / k;
+    let target = camMin;
+    if (this.attract) {
+      target = 20 + ((1 - Math.cos(this.t * 0.1)) / 2) * 460;
     } else {
-      targetCam = focus.displayM * PX_PER_M - this.height * this.focusFraction;
+      const f = this.focusId ? this.climbers.get(this.focusId) : undefined;
+      if (f) target = f.displayM + (f.climbing ? (f.targetM - f.displayM) * 0.18 : 0);
     }
-    targetCam = Math.max(-this.groundShow, targetCam);
-    this.camY += (targetCam - this.camY) * Math.min(1, dt * (this.attract ? 1.5 : 5));
-
-    // Clouds drift.
-    for (const cloud of this.clouds) {
-      cloud.x += cloud.speed * dt;
-      if (cloud.x > 760) cloud.x = -60;
+    target = Math.max(target, camMin);
+    if (!this.camReady) {
+      this.cam = target;
+      this.camReady = true;
+    } else {
+      const climbing = [...this.climbers.values()].some((c) => c.climbing);
+      const rate = climbing ? 9 : this.attract ? 2 : 4;
+      this.cam += (target - this.cam) * (1 - Math.exp(-dt * rate));
     }
 
-    // Lawn geese wander.
-    for (const g of this.lawnGeese) {
-      if (this.time < g.pauseUntil) continue;
-      g.x += (g.dir * g.speed * dt) / Math.max(1, this.width);
-      if (g.x < 0.02 || g.x > 0.98 || Math.random() < dt * 0.3) {
-        g.dir = g.dir === 1 ? -1 : 1;
-        g.pauseUntil = this.time + 600 + Math.random() * 2200;
-        g.x = Math.min(0.98, Math.max(0.02, g.x));
+    // Ambient flocks and planes.
+    this.nextFlock -= dt;
+    if (this.nextFlock <= 0) {
+      this.nextFlock = 9 + Math.random() * 12;
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      this.flocks.push({
+        x: dir > 0 ? -0.25 : 1.25,
+        m: this.cam + 10 + Math.random() * 45,
+        dir,
+        speed: 0.05 + Math.random() * 0.04,
+        behind: Math.random() < 0.6,
+      });
+    }
+    for (const f of this.flocks) f.x += f.dir * f.speed * dt;
+    this.flocks = this.flocks.filter((f) => f.x > -0.4 && f.x < 1.4);
+    this.plane.next -= dt;
+    if (this.plane.next <= 0 && this.plane.x > 1.2) {
+      this.plane.x = -0.2;
+      this.plane.next = 25 + Math.random() * 20;
+    }
+    if (this.plane.x <= 1.2) this.plane.x += dt * 0.035;
+    for (const l of this.leaves) {
+      l.x += (l.vx + Math.sin(this.t + l.rot) * 0.02) * dt;
+      l.y += l.vy * dt;
+      l.rot += dt * 2;
+      if (l.y > 1.05 || l.x > 1.05) {
+        l.y = -0.05;
+        l.x = Math.random() * 0.8;
       }
     }
-
-    // Particles.
-    this.particles = this.particles.filter((p) => {
-      p.life += dt;
-      p.vy -= p.gravity * dt;
-      p.vx *= 1 - dt * 0.8;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      return p.life < p.maxLife;
-    });
-
-    this.shake = Math.max(0, this.shake - dt * 14);
-    this.flash = Math.max(0, this.flash - dt * 1.6);
+    this.fx.update(dt);
   }
 
-  private draw() {
-    const { ctx, width: W, height: H } = this;
-    const shakeX = this.shake > 0 ? Math.round((Math.random() - 0.5) * this.shake * 2) : 0;
-    const shakeY = this.shake > 0 ? Math.round((Math.random() - 0.5) * this.shake * 2) : 0;
-    ctx.setTransform(1, 0, 0, 1, shakeX, shakeY);
+  private render() {
+    const ctx = this.ctx;
+    const v = this.view();
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.save();
+    if (this.fx.shake > 0) {
+      const s = this.fx.shake * 7;
+      ctx.translate((Math.random() - 0.5) * s, (Math.random() - 0.5) * s);
+    }
+    this.sky.drawBackdrop(ctx, v);
+    this.sky.drawClouds(ctx, v, false);
+    this.drawPlane(ctx, v);
+    if (v.horizonY < v.H) this.city.draw(ctx, v);
+    const stone = this.tower.stone(ctx, v.k, this.dpr);
+    this.campus.drawTrees(ctx, v);
+    this.landmarks.draw(ctx, v, stone);
+    this.campus.drawBack(ctx, v, stone);
+    this.drawFlocks(ctx, v, true);
+    this.tower.draw(ctx, v, this.dpr);
+    drawStickers(ctx, v);
+    this.campus.drawGround(ctx, v);
+    this.drawLawnMustang(ctx, v);
+    this.drawFlocks(ctx, v, false);
+    this.drawMarkers(ctx, v);
+    this.fx.drawBehind(ctx, v);
+    this.drawClimbers(ctx, v);
+    this.fx.drawFront(ctx, v);
+    this.sky.drawClouds(ctx, v, true);
+    this.drawLeaves(ctx, v);
+    ctx.restore();
+    this.drawMustangCheer(ctx, v);
+    this.fx.drawScreen(ctx, v);
+    // Soft vignette keeps the eye on the goose.
+    const r0 = Math.min(v.W, v.H) * 0.45;
+    const r1 = Math.max(v.W, v.H) * 0.85;
+    const vg = ctx.createRadialGradient(v.W / 2, v.H * 0.45, r0, v.W / 2, v.H * 0.45, r1);
+    vg.addColorStop(0, "rgba(10, 5, 30, 0)");
+    vg.addColorStop(1, "rgba(10, 5, 30, 0.28)");
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, v.W, v.H);
+  }
 
-    const viewM = Math.max(0, (this.camY + H / 2) / PX_PER_M);
-    const darkness = Math.min(1, Math.max(0, (viewM - 260) / 160));
+  private drawClimbers(ctx: CanvasRenderingContext2D, v: View) {
+    const size = clamp(v.k * 4.8, 38, 60);
+    const ordered = [...this.climbers.values()].sort((a, b) => Number(a.isYou) - Number(b.isYou));
+    const many = this.climbers.size > 1;
+    for (const c of ordered) {
+      const x = this.climberX(c);
+      const off = SLOTS[c.slot % SLOTS.length]!;
+      const onGround = c.displayM <= 0.5 && !c.climbing;
+      const onTop = Math.abs(c.displayM - TOWER_HEIGHT_M) < 0.5 && !c.climbing;
+      const flying = c.climbing || c.displayM > TOWER_HEIGHT_M + 0.5;
+      let mood: GooseMood = c.mood ?? (flying ? "fly" : onGround || onTop ? "idle" : "cling");
+      if (c.climbing) mood = "fly";
+      let y = v.y(c.displayM);
+      if (flying && !c.climbing) y += Math.sin(this.t * 2 + c.phase) * 4;
+      if (y < -size * 2 || y > v.H + size) continue;
 
-    // Sky.
-    const sky = skyAt(viewM);
-    const gradient = ctx.createLinearGradient(0, 0, 0, H);
-    gradient.addColorStop(0, sky.top);
-    gradient.addColorStop(1, sky.bottom);
-    ctx.fillStyle = gradient;
-    ctx.fillRect(-8, -8, W + 16, H + 16);
+      if (onGround) {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+        ctx.beginPath();
+        ctx.ellipse(x, y + 1, size * 0.4, size * 0.08, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (c.isYou && many) {
+        const glow = ctx.createRadialGradient(x, y - size * 0.4, 0, x, y - size * 0.4, size * 0.9);
+        glow.addColorStop(0, "rgba(255, 216, 74, 0.45)");
+        glow.addColorStop(1, "rgba(255, 216, 74, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(x - size, y - size * 1.4, size * 2, size * 2);
+      }
+      drawGoose(ctx, x, y, size, {
+        mood,
+        t: this.t,
+        phase: c.phase,
+        flip: off > 0,
+        shirt: SHIRT_COLORS[c.shirt % SHIRT_COLORS.length],
+        squash: c.squash * Math.sin(c.squash * Math.PI * 3),
+        flapRate: c.climbing ? 1.3 : 0.55,
+      });
 
-    // Stars.
-    if (darkness > 0) {
-      for (const s of this.stars) {
-        const tw = (Math.sin(this.time / 500 + s.phase) + 1) / 2;
-        ctx.globalAlpha = darkness * (0.35 + tw * 0.65);
+      // Name tag.
+      let tagY = y - size * 1.12;
+      if (many || (c.name && !c.isYou)) {
+        const label = c.isYou ? "You" : c.name;
+        ctx.font = `600 12px ${FONT}`;
+        const tw = ctx.measureText(label).width + 14;
+        ctx.fillStyle = c.isYou ? "#ffd84a" : "rgba(24, 14, 46, 0.78)";
+        roundRect(ctx, x - tw / 2, tagY - 10, tw, 20, 10);
+        ctx.fill();
+        ctx.fillStyle = c.isYou ? "#2a1650" : "#ffffff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, x, tagY + 0.5);
+        tagY -= 24;
+      }
+
+      // Speech bubble.
+      if (c.bubble) {
+        const age = this.t - c.bubble.start;
+        const pop = easeOutBack(clamp(age / 0.22, 0, 1));
+        ctx.save();
+        ctx.translate(x, tagY + 4);
+        ctx.scale(pop, pop);
+        ctx.font = `700 16px ${FONT}`;
+        const tw = Math.max(34, ctx.measureText(c.bubble.text).width + 22);
         ctx.fillStyle = "#ffffff";
-        ctx.fillRect(Math.floor(s.x * W), Math.floor(s.y * H * 0.85), 1, 1);
+        ctx.shadowColor = "rgba(0, 0, 0, 0.25)";
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 3;
+        roundRect(ctx, -tw / 2, -32, tw, 30, 15);
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.beginPath();
+        ctx.moveTo(-6, -3);
+        ctx.lineTo(6, -3);
+        ctx.lineTo(0, 6);
+        ctx.fill();
+        ctx.fillStyle = "#2a1650";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(c.bubble.text, 0, -16.5);
+        ctx.restore();
+      }
+    }
+  }
+
+  private drawMarkers(ctx: CanvasRenderingContext2D, v: View) {
+    if (this.markers.length === 0) return;
+    const left = v.towerX - v.towerW / 2;
+    const right = v.towerX + v.towerW / 2;
+    const colors = ["#ffc531", "#d7dde6", "#e0995a"];
+    const sorted = [...this.markers].sort((a, b) => b.heightM - a.heightM);
+    let lastLabelY = -Infinity;
+    ctx.font = `600 12px ${FONT}`;
+    ctx.textBaseline = "middle";
+    for (const mk of sorted) {
+      const y = v.y(mk.heightM);
+      if (y < -30 || y > v.H + 30) continue;
+      const color = mk.kind === "average" ? "#ffffff" : (colors[(mk.rank ?? 4) - 1] ?? "#c79bff");
+      ctx.save();
+      ctx.setLineDash(mk.kind === "average" ? [6, 5] : [10, 4]);
+      ctx.strokeStyle = rgba(color, 0.85);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(left - 10, y);
+      ctx.lineTo(right + 10, y);
+      ctx.stroke();
+      ctx.restore();
+      // Pennant to the left of the tower.
+      const labelY = Math.max(y, lastLabelY + 24);
+      lastLabelY = labelY;
+      const tw = ctx.measureText(mk.label).width + 22;
+      const px = Math.max(4, left - 14 - tw);
+      ctx.fillStyle = mk.kind === "average" ? "rgba(24, 14, 46, 0.8)" : color;
+      ctx.beginPath();
+      ctx.moveTo(px + tw + 10, labelY);
+      ctx.lineTo(px + tw, labelY - 11);
+      ctx.lineTo(px + 6, labelY - 11);
+      ctx.arcTo(px, labelY - 11, px, labelY, 6);
+      ctx.arcTo(px, labelY + 11, px + 6, labelY + 11, 6);
+      ctx.lineTo(px + tw, labelY + 11);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = mk.kind === "average" ? "#ffffff" : "#2a1650";
+      ctx.textAlign = "left";
+      ctx.fillText(mk.label, px + 9, labelY + 0.5);
+    }
+  }
+
+  /** JW on UC Hill, left of the path, waving at passers-by. */
+  private drawLawnMustang(ctx: CanvasRenderingContext2D, v: View) {
+    const yBase = v.y(0);
+    if (yBase > v.H + 10 || yBase < -200) return;
+    const size = clamp(v.k * 9, 60, 110);
+    const x = v.towerX - v.towerW * 0.95;
+    const y = Math.min(v.H - 6, yBase + size * 0.42);
+    const cheering = this.jw && this.t - this.jw.start < 3;
+    drawMustang(ctx, x, y, size, {
+      t: this.t,
+      mood: cheering ? "cheer" : Math.sin(this.t * 0.4) > 0.6 ? "wave" : "idle",
+    });
+  }
+
+  /** JW slides in from the corner to celebrate a big answer. */
+  private drawMustangCheer(ctx: CanvasRenderingContext2D, v: View) {
+    if (!this.jw) return;
+    const age = this.t - this.jw.start;
+    const total = 2.8;
+    if (age > total) {
+      this.jw = null;
+      return;
+    }
+    const slide =
+      age < 0.35
+        ? 1 - (age / 0.35) ** 2
+        : age > total - 0.35
+          ? ((age - (total - 0.35)) / 0.35) ** 2
+          : 0;
+    // On tall screens the answer card covers the bottom, so JW leans in from
+    // the left edge up top instead of standing at the bottom corner.
+    const portrait = v.W < v.H * 0.85;
+    const size = portrait ? clamp(v.W * 0.34, 100, 150) : clamp(v.H * 0.24, 110, 190);
+    const x = portrait ? size * 0.32 - slide * size : size * 0.55 - slide * size * 1.2;
+    const y = portrait ? clamp(v.H * 0.33, size * 1.45, v.H * 0.5) : v.H + size * 0.08;
+    if (portrait) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(0.28);
+      drawMustang(ctx, 0, 0, size, { t: this.t, mood: "cheer" });
+      ctx.restore();
+    } else {
+      drawMustang(ctx, x, y, size, { t: this.t, mood: "cheer" });
+    }
+    // Speech bubble.
+    if (slide < 0.5) {
+      ctx.save();
+      ctx.globalAlpha = 1 - slide * 2;
+      ctx.font = `700 ${Math.round(size * 0.12)}px ${FONT}`;
+      const text = this.jw.text;
+      const tw = ctx.measureText(text).width + size * 0.16;
+      const bx = x + size * 0.25;
+      const by = y - size * 1.22;
+      const bh = size * 0.22;
+      ctx.fillStyle = "#ffffff";
+      roundRect(ctx, bx, by, tw, bh, bh / 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(bx + size * 0.08, by + bh - 1);
+      ctx.lineTo(bx + size * 0.02, by + bh + size * 0.08);
+      ctx.lineTo(bx + size * 0.2, by + bh - 1);
+      ctx.fill();
+      ctx.fillStyle = "#5b2a9a";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, bx + size * 0.08, by + bh / 2 + 1);
+      ctx.restore();
+    }
+  }
+
+  private drawFlocks(ctx: CanvasRenderingContext2D, v: View, behind: boolean) {
+    for (const f of this.flocks) {
+      if (f.behind !== behind) continue;
+      const depth = behind ? 0.72 : 1;
+      const baseY = v.focusY - (f.m - v.cam) * v.k * 0.9;
+      if (baseY < -60 || baseY > v.H + 60) continue;
+      if (behind) ctx.globalAlpha = 0.85;
+      for (let i = 0; i < 7; i++) {
+        const row = Math.ceil(i / 2);
+        const side = i % 2 ? 1 : -1;
+        drawGoose(
+          ctx,
+          f.x * v.W - f.dir * row * 16 * depth,
+          baseY + side * row * 9 * depth,
+          15 * depth,
+          {
+            mood: "fly",
+            t: this.t,
+            phase: i * 0.7,
+            flip: f.dir < 0,
+            dressed: false,
+            flapRate: 0.5,
+          },
+        );
       }
       ctx.globalAlpha = 1;
     }
-
-    // Far skyline (slow parallax).
-    const skyY = this.toScreenY(68, 0.35);
-    if (skyY > -70) {
-      const offset = Math.floor((this.skyline.width - W) / 2);
-      ctx.drawImage(this.skyline, offset, 0, W, 70, 0, skyY, W, 70);
-    }
-
-    // Clouds.
-    for (const cloud of this.clouds) {
-      const y = this.toScreenY(cloud.y, 0.75);
-      if (y < -20 || y > H + 10) continue;
-      const w = this.cloud.width * cloud.scale;
-      const h = this.cloud.height * cloud.scale;
-      ctx.globalAlpha = 0.92;
-      ctx.drawImage(this.cloud, Math.round(cloud.x - (760 - W) / 2), y, w, h);
-    }
-    ctx.globalAlpha = 1;
-
-    // A V of geese, high above campus.
-    const vY = this.toScreenY(780, 0.9);
-    if (vY > -20 && vY < H + 20) {
-      const vx = ((this.time / 40) % (W + 120)) - 60;
-      const frame = this.flyer[Math.floor(this.time / 180) % 2]!;
-      for (let i = 0; i < 7; i++) {
-        const row = Math.ceil(i / 2);
-        const side = i % 2 === 0 ? 1 : -1;
-        ctx.drawImage(frame, Math.round(vx - row * 9), vY + row * 5 * side * (i === 0 ? 0 : 1));
-      }
-    }
-
-    // Trees behind the building.
-    const groundY = this.toScreenY(0);
-    const towerLeft = this.towerLeft();
-    for (const [x, s] of [
-      [-30, 1],
-      [10, 2],
-      [W * 0.18, 1],
-      [W * 0.8, 2],
-      [W - 20, 1],
-      [W + 10, 2],
-    ] as const) {
-      const tw = this.tree.width * s;
-      const th = this.tree.height * s;
-      ctx.drawImage(this.tree, Math.round(x - tw / 2), groundY - th - 2, tw, th);
-    }
-
-    // Building wings.
-    const wingY = groundY - (WING_H + 8);
-    ctx.drawImage(this.wing.canvas, towerLeft + TOWER_CANVAS_W - 6, wingY);
-    ctx.drawImage(this.wingFlipped, towerLeft - WING_W + 6, wingY);
-
-    // Lawn.
-    if (groundY < H + 2) {
-      ctx.fillStyle = "#4e9a3b";
-      ctx.fillRect(-8, groundY, W + 16, H - groundY + 8);
-      ctx.fillStyle = "#5fb049";
-      ctx.fillRect(-8, groundY, W + 16, 2);
-      ctx.fillStyle = "#468a34";
-      for (let x = (Math.floor(this.time / 1000) % 2) * 2; x < W; x += 7) {
-        for (let y = groundY + 5; y < H; y += 6) ctx.fillRect(x + ((y >> 1) % 5), y, 1, 1);
-      }
-      // Path to the door.
-      ctx.fillStyle = "#cdbf9c";
-      const pathX = towerLeft + TOWER_CANVAS_W / 2 - 9;
-      ctx.beginPath();
-      ctx.moveTo(pathX, groundY);
-      ctx.lineTo(pathX + 18, groundY);
-      ctx.lineTo(pathX + 34, H + 8);
-      ctx.lineTo(pathX - 16, H + 8);
-      ctx.closePath();
-      ctx.fill();
-      // Lamps with purple banners.
-      for (const lx of [towerLeft - 40, towerLeft + TOWER_CANVAS_W + 34]) {
-        ctx.drawImage(this.lamp, lx, groundY - this.lamp.height + 1);
-      }
-    }
-
-    // Tower.
-    const towerTopScreen = this.toScreenY(TOWER_CANVAS_H);
-    ctx.drawImage(this.tower.canvas, towerLeft, towerTopScreen);
-
-    // Night lights in windows.
-    if (darkness > 0.05) {
-      ctx.fillStyle = `rgba(255, 206, 110, ${0.85 * darkness})`;
-      for (const w of this.tower.windows) {
-        ctx.fillRect(towerLeft + w.x, this.toScreenY(w.y + w.h), w.w, w.h);
-      }
-      for (const w of this.wing.windows) {
-        const y = wingY + (WING_H + 8) - w.y - w.h;
-        ctx.fillRect(towerLeft + TOWER_CANVAS_W - 6 + w.x, y, w.w, w.h);
-        ctx.fillRect(towerLeft - WING_W + 6 + (WING_W - w.x - w.w), y, w.w, w.h);
-      }
-    }
-
-    // Height ticks on the tower's left edge.
-    ctx.fillStyle = "rgba(43, 18, 71, 0.65)";
-    for (let m = 50; m <= TOWER_HEIGHT_M; m += 50) {
-      const y = this.toScreenY(m * PX_PER_M);
-      ctx.fillRect(towerLeft + BODY_X - 6, y, 5, 1);
-    }
-
-    // Flag on top.
-    const poleX = towerLeft + TOWER_CANVAS_W / 2;
-    const poleBase = this.toScreenY(TOWER_TOP_PX + 6);
-    ctx.fillStyle = "#3a3340";
-    ctx.fillRect(poleX, poleBase - 30, 1, 30);
-    ctx.fillStyle = "#ffd23f";
-    ctx.fillRect(poleX, poleBase - 31, 1, 1);
-    for (let i = 0; i < 13; i++) {
-      const wave = Math.round(Math.sin(this.time / 160 - i * 0.6) * 1.2);
-      ctx.fillStyle = i % 4 === 3 ? "#8a5ad6" : "#5b2c99";
-      ctx.fillRect(poleX + 1 + i, poleBase - 29 + wave, 1, 8);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(poleX + 1 + i, poleBase - 26 + wave, 1, 1);
-    }
-
-    // Lawn geese.
-    for (const g of this.lawnGeese) {
-      const sprite = g.dir === 1 ? this.miniGoose.right : this.miniGoose.left;
-      const bob = this.time < g.pauseUntil ? 0 : Math.floor(this.time / 160) % 2;
-      ctx.drawImage(sprite, Math.round(g.x * W), groundY - g.y - sprite.height - bob + 2);
-    }
-
-    // Climbers.
-    const ordered = [...this.climbers.values()].sort((a, b) => Number(a.isYou) - Number(b.isYou));
-    for (const c of ordered) {
-      const pos = this.climberPos(c);
-      let frame: GooseFrame = "idle";
-      if (c.mood === "climb" || pos.flying)
-        frame = Math.floor(this.time / 90) % 2 ? "flapUp" : "flapDown";
-      else if (c.mood === "cheer") frame = Math.floor(this.time / 220) % 2 ? "cheer" : "flapUp";
-      else if (c.mood === "sad") frame = "sad";
-      else if (Math.floor(this.time / 1400 + c.slot) % 5 === 0) frame = "flapDown";
-      const wobble = this.time < c.wobbleUntil ? Math.round(Math.sin(this.time / 30) * 2) : 0;
-      const sprite = pos.flip ? c.frames[frame].right : c.frames[frame].left;
-      const sx = Math.round(pos.x + wobble);
-      const sy = this.toScreenY(pos.y) - 16;
-      if (c.isYou && this.climbers.size > 1) {
-        ctx.fillStyle = "rgba(255, 210, 63, 0.35)";
-        ctx.fillRect(sx + 2, sy + 15, 12, 2);
-      }
-      ctx.drawImage(sprite, sx, sy);
-      this.place(c.tag, sx + 8, sy - 3);
-      if (c.bubble) {
-        if (this.time > c.bubbleUntil) {
-          c.bubble.remove();
-          c.bubble = null;
-        } else {
-          this.place(c.bubble, sx + 8, sy - (c.tag ? 14 : 3));
-        }
-      }
-    }
-
-    // Particles.
-    for (const p of this.particles) {
-      const alpha = 1 - p.life / p.maxLife;
-      ctx.globalAlpha = p.twinkle ? alpha * (0.5 + 0.5 * Math.sin(p.life * 40)) : alpha;
-      ctx.fillStyle = p.color;
-      const y = this.toScreenY(p.y);
-      ctx.fillRect(Math.round(p.x), y, p.size, p.size);
-      if (p.twinkle && p.size > 1) {
-        ctx.fillRect(Math.round(p.x) - 1, y + 1, 4, 0.5);
-      }
-    }
-    ctx.globalAlpha = 1;
-
-    // Markers (DOM).
-    this.markers.forEach((el, i) => {
-      const m = (i + 1) * 50;
-      this.place(el, towerLeft + BODY_X - 8, this.toScreenY(m * PX_PER_M) - 1, "right");
-    });
-
-    // Flash.
-    if (this.flash > 0) {
-      ctx.fillStyle = `rgba(255, 240, 190, ${this.flash})`;
-      ctx.fillRect(-8, -8, W + 16, H + 16);
-    }
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
   }
 
-  /** Position a DOM overlay element at an internal-pixel point. */
-  private place(
-    el: HTMLElement | null,
-    x: number,
-    y: number,
-    anchor: "center" | "right" = "center",
-  ) {
-    if (!el) return;
-    if (y < -20 || y > this.height + 20) {
-      el.style.visibility = "hidden";
-      return;
+  private drawPlane(ctx: CanvasRenderingContext2D, v: View) {
+    if (this.plane.x > 1.2) return;
+    const y = v.focusY - (560 - v.cam) * v.k * 0.35;
+    if (y < 0 || y > v.horizonY) return;
+    const x = this.plane.x * v.W;
+    ctx.fillStyle = rgba("#e9ecf3", 0.9);
+    ctx.beginPath();
+    ctx.ellipse(x, y, 13, 2.6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(x - 2, y);
+    ctx.lineTo(x - 7, y + 8);
+    ctx.lineTo(x - 3, y + 8);
+    ctx.lineTo(x + 3, y);
+    ctx.fill();
+    ctx.fillRect(x - 13, y - 5, 2.5, 5);
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x - 14, y);
+    ctx.lineTo(x - 120, y + 1);
+    ctx.stroke();
+    if (Math.sin(this.t * 6) > 0.6) {
+      ctx.fillStyle = "#ff4b4b";
+      ctx.beginPath();
+      ctx.arc(x + 1, y - 2.5, 1.6, 0, Math.PI * 2);
+      ctx.fill();
     }
-    el.style.visibility = "visible";
-    const shift = anchor === "center" ? "-50%" : "-100%";
-    el.style.transform = `translate(${x * this.cssScale + this.cssOffsetX}px, ${y * this.cssScale + this.cssOffsetY}px) translate(${shift}, -100%)`;
+  }
+
+  private drawLeaves(ctx: CanvasRenderingContext2D, v: View) {
+    for (const l of this.leaves) {
+      ctx.save();
+      ctx.translate(l.x * v.W, l.y * v.H);
+      ctx.rotate(l.rot);
+      ctx.scale(1, Math.cos(l.rot * 1.3));
+      ctx.fillStyle = rgba(l.color, 0.85);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 6, 3.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
   }
 }
