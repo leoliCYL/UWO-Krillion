@@ -19,7 +19,7 @@ Prompts live in `pipeline/content/prompts/<id>.json`:
   "category": "Residence",
   "rarity": "manual",
   "answers": [
-    { "display": "Saugeen-Maitland Hall", "aliases": ["Saugeen", "Sauga"], "tier": "gaggle" }
+    { "display": "Saugeen-Maitland Hall", "aliases": ["Saugeen", "Sauga"], "tier": "common" }
   ]
 }
 ```
@@ -30,7 +30,7 @@ Prompts live in `pipeline/content/prompts/<id>.json`:
   "the", "&"/"and" and "center"/"centre" are handled automatically, and typos are forgiven by
   the matcher, so don't add misspellings.
 - **An alias must not match two answers.** `content:compile` rejects that.
-- **Tiers** (`gaggle`, `waddle`, `honk`, `wingspan`, `golden`) are your best guess at how
+- **Tiers** (`common`, `uncommon`, `rare`, `epic`, `legendary`) are your best guess at how
   many players would say it. Real play data adjusts them later (`db:recalibrate`). Set
   `"locked": true` only when an answer's tier must never change automatically.
 - **People:** don't add private individuals. For prompts about professors or staff, use only

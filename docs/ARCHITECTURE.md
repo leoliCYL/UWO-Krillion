@@ -107,23 +107,24 @@ skew doesn't matter. Other players' answers are only included during `reveal`.
 
 Tiers come from the share of players expected to give an answer:
 
-| Tier         | Climb (points) | Share of players |
-| ------------ | -------------: | ---------------- |
-| Gaggle       |            4 m | ≥ 15%            |
-| Waddle       |           10 m | 6–15%            |
-| Honk         |           25 m | 2–6%             |
-| Wingspan     |           50 m | 0.5–2%           |
-| Golden Goose |          100 m | < 0.5%           |
+| Tier      | Climb (points) | Share of players |
+| --------- | -------------: | ---------------- |
+| Common    |           10 m | ≥ 15%            |
+| Uncommon  |           25 m | 6–15%            |
+| Rare      |           50 m | 2–6%             |
+| Epic      |           75 m | 0.5–2%           |
+| Legendary |          100 m | < 0.5%           |
 
-The steep curve is deliberate: common answers barely lift the goose, and reaching the top of
-UC Tower (250 m) in five prompts takes at least a couple of Wingspan or Golden Goose answers.
+Five prompts give 50–500 m. Reaching the top of UC Tower (250 m) takes mostly Rare answers or
+better. Migration `0002_rarity_tiers.sql` renames the old enum values (gaggle, waddle, honk,
+wingspan, golden) in place, so stored guesses keep their tier.
 
 `content:compile` picks each answer's tier from the strongest available signal:
 
 1. **`locked`**: an author-pinned tier. Never changes.
 2. **Word frequency** (`"rarity": "wordfreq"`): answers ranked by Zipf frequency from the open
    [`wordfreq`](https://github.com/rspeer/wordfreq) dataset, then bucketed by rank (top 10%
-   Gaggle, next 20% Waddle, 30% Honk, 25% Wingspan, last 15% Golden Goose). This is good for
+   Common, next 20% Uncommon, 30% Rare, 25% Epic, last 15% Legendary). This is good for
    everyday-vocabulary prompts and bad for campus-specific ones, so the seed prompts don't use it.
 3. **Author tier**: the curator's estimate in the prompt file.
 4. **LLM estimate**: `llm:estimate` asks Claude (`claude-opus-5-5`, structured JSON output,
@@ -153,27 +154,48 @@ are only a starting point.
   `/api/guess` includes the reveal only in final responses.
 - The daily timer is enforced by the client (and its deadline survives refresh). A determined
   player can script around it. Server-side round tokens would close that gap.
-- One-result-per-prompt is enforced per guest cookie. Clearing cookies allows a replay, which
-  matters once there are leaderboards; add sign-in (e.g. Firebase) and rate limiting (e.g.
-  Cloudflare Turnstile) before launching leaderboards.
+- One-result-per-prompt is enforced per guest cookie. Clearing cookies allows a replay under a
+  new name, so the leaderboards are only as honest as the players. Add sign-in and rate limiting
+  (e.g. Cloudflare Turnstile) before a public launch.
+- Display names go through `checkDisplayName` (`packages/core/src/names.ts`): normalized, 2–20
+  characters from a small allowed set, and checked against a blocklist that also catches
+  spacing and leetspeak. It is a filter, not moderation.
 - Chase has no per-socket rate limit yet; a 12-player cap and an 80-character answer limit
   bound the cost.
 
+## Names, leaderboard and stats
+
+- **`/api/player`** reads and sets the guest's display name (cookie-identified, stored in
+  `players.display_name`). The client asks for a name before the first daily prompt.
+- **`/api/leaderboard?scope=today|all`** returns the top 25 plus your own row. `today` counts
+  only finished runs (an answer for every prompt), so half-played runs don't crowd the board.
+  `all` sums every daily metre you've climbed and shows days played.
+- **`/api/stats`** summarizes today's finished runs: players, average, median, best, a
+  histogram in 50 m bins (`summarizeScores`), and your rank and the share of players you beat
+  (`standingOf`). Both helpers live in `packages/core/src/stats.ts` with tests.
+- All of it lives in `apps/web/src/lib/server/store.ts`. With no `DATABASE_URL`, the same
+  functions keep state in memory (`globalThis`), which resets when the dev server restarts.
+
 ## Game client
 
-The UI is a game screen, not a web page: a full-viewport pixel-art scene with HUD and panels
-layered on top (`apps/web/src/game`).
+The UI is a game screen, not a web page: a full-viewport illustrated scene with HUD and panels
+layered on top (`apps/web/src/game`). Everything is drawn as vectors on one canvas at the
+device pixel ratio, in world metres (`world.ts` holds the shared view maths).
 
-- **`scene.ts`** (`GooseScene`) draws at a fixed internal height of 240 px and scales the canvas
-  up with `image-rendering: pixelated`. The camera follows your goose up UC Tower; the sky shifts
-  from day to sunset to night with altitude. Above 250 m geese fly over the tower.
-- **`sprites.ts` / `tower.ts`** hold the art as character grids and bake them to off-screen
-  canvases once: the goose frames (12 shirt colours for multiplayer), the Collegiate Gothic
-  tower with its belfry and battlements, the wings, trees, lamps and clouds.
-- **Text stays crisp:** name tags, speech bubbles and height markers are DOM elements on an
-  overlay, positioned from scene coordinates each frame.
+- **`scene.ts`** (`GooseScene`) owns the camera, the climbers, tower markers (today's leaders
+  and the average), ambient flocks and planes, and per-tier landing effects. Epic and Legendary
+  answers flash and shake the screen; Legendary adds light rays and confetti. It emits `pass`
+  events when your goose climbs past a marker.
+- **`sky.ts`** shifts from day to sunset to night with altitude, with parallax clouds.
+- **`city.ts`** draws London, Ontario as a perspective ground plane: both branches of the
+  Thames, the main roads, houses, trees and the downtown skyline. The horizon rises as the
+  camera climbs, and labels fade in above the tower.
+- **`tower.ts`** draws the Collegiate Gothic UC Tower: buttresses, the great window, belfry,
+  battlements, pinnacles, flag and height plaques every 25 m. **`campus.ts`** draws the UC wings,
+  the lawn, lamps, students and grazing geese. **`goose.ts`** draws the goose in its t-shirt
+  (12 shirt colours for multiplayer). **`fx.ts`** holds the particle and screen effects.
 - **`GameScene.tsx`** wraps the scene for React. Effects go through a ref (`climb`, `confused`,
   `sad`, `cheer`, `say`). Call `climb()` _before_ the new height reaches the `climbers` prop;
   otherwise the scene snaps the goose into place instead of animating.
-- **`audio.ts`** synthesizes honks, flaps, ticks and tier jingles with WebAudio (no audio
-  files). Mute is stored in `localStorage`.
+- **`audio.ts`** synthesizes honks, wing whooshes, ticks and tier jingles with WebAudio (no
+  audio files). Mute is stored in `localStorage`.

@@ -1,21 +1,26 @@
 # Goose Climb: Western trivia
 
-A pixel-art rarity trivia game about Western University. Your goose, in a Western-purple
-t-shirt, climbs University College tower. Each prompt, like _"Name a building on Western's
-main campus"_, has many correct answers. The fewer players who would think of yours, the
-higher you climb: **Gaggle** answers move you 4 m, a **Golden Goose** flies you 100 m.
+A rarity trivia game about Western University. Your goose, in a Western-purple t-shirt,
+climbs University College tower and then flies up over London, Ontario. Each prompt, like
+_"Name a building on Western's main campus"_, has many correct answers. The fewer players who
+would think of yours, the higher you climb: a **Common** answer moves you 10 m, a
+**Legendary** one (one in a Westernillion) flies you 100 m.
 
-| Tier         | Climb | Share of players |
-| ------------ | ----: | ---------------- |
-| Gaggle       |   4 m | ≥ 15%            |
-| Waddle       |  10 m | 6–15%            |
-| Honk         |  25 m | 2–6%             |
-| Wingspan     |  50 m | 0.5–2%           |
-| Golden Goose | 100 m | < 0.5%           |
+| Tier      | Climb | Share of players |
+| --------- | ----: | ---------------- |
+| Common    |  10 m | ≥ 15%            |
+| Uncommon  |  25 m | 6–15%            |
+| Rare      |  50 m | 2–6%             |
+| Epic      |  75 m | 0.5–2%           |
+| Legendary | 100 m | < 0.5%           |
 
 - **Daily climb:** 5 prompts a day, the same for everyone, 25 seconds each. Wrong guesses
-  only cost time; your first correct answer locks in. UC Tower is 250 m in game metres, so
-  topping it takes mostly rare answers. Share your climb as an emoji grid.
+  only cost time; your first correct answer locks in. UC Tower is 250 m in game metres; above
+  it the camera rises over campus, the Thames and downtown London. Enter a name to play.
+  Afterwards you see your rank, the share of players you beat, and a bar chart of everyone's
+  totals with the average marked. Share your climb as an emoji grid.
+- **Leaderboard:** today's finished runs and an all-time total of every metre climbed. Today's
+  leaders and the average also appear as flags on the tower while you play.
 - **Goose Chase:** live rooms for up to 12 friends. Every player is a goose on the tower;
   the whole room climbs at once when a round is revealed, with +10 m for an answer nobody
   else in the room gave.
