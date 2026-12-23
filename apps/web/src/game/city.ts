@@ -258,6 +258,7 @@ export class City {
     for (const road of this.roads)
       this.drawLine(ctx, road.pts, road.width, roadColor, dMin, px, py, fx);
     this.drawCars(ctx, v, dMin, px, py, fx);
+    this.drawStadium(ctx, v, dMin, px, py);
 
     // Houses: roof rectangles, a few lit windows at dusk.
     for (const h of this.houses) {
@@ -293,6 +294,65 @@ export class City {
     ctx.fillRect(0, horizonY - 4, W, H * 0.22 + 4);
 
     this.drawLabels(ctx, v, dMin, px, py, fy, eye);
+  }
+
+  /** Western Alumni Stadium's field, seen from above: purple end zones, a W at centre. */
+  private drawStadium(
+    ctx: CanvasRenderingContext2D,
+    v: View,
+    dMin: number,
+    px: (p: Pt) => number,
+    py: (p: Pt) => number,
+  ) {
+    const X0 = 330;
+    const X1 = 440;
+    const D0 = 300;
+    const D1 = 360;
+    if (D0 < dMin) return;
+    const night = v.dark;
+    const quad = (x0: number, x1: number, d0: number, d1: number, color: string) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(px({ X: x0, D: d0 }), py({ X: x0, D: d0 }));
+      ctx.lineTo(px({ X: x1, D: d0 }), py({ X: x1, D: d0 }));
+      ctx.lineTo(px({ X: x1, D: d1 }), py({ X: x1, D: d1 }));
+      ctx.lineTo(px({ X: x0, D: d1 }), py({ X: x0, D: d1 }));
+      ctx.closePath();
+      ctx.fill();
+    };
+    // Stands on both long sides, then the turf.
+    quad(X0 - 8, X1 + 8, D0 - 14, D0 - 2, mix("#9aa0aa", "#262a35", night * 0.7));
+    quad(X0 - 8, X1 + 8, D1 + 2, D1 + 14, mix("#9aa0aa", "#262a35", night * 0.7));
+    quad(X0, X1, D0, D1, mix("#3f9a4a", "#173322", night * 0.6));
+    quad(X0, X0 + 10, D0, D1, mix("#5b2a9a", "#2a1450", night * 0.5));
+    quad(X1 - 10, X1, D0, D1, mix("#5b2a9a", "#2a1450", night * 0.5));
+    ctx.strokeStyle = rgba("#ffffff", 0.75 - night * 0.3);
+    ctx.lineWidth = 0.8;
+    for (let x = X0 + 10; x <= X1 - 10; x += 10) {
+      ctx.beginPath();
+      ctx.moveTo(px({ X: x, D: D0 }), py({ X: x, D: D0 }));
+      ctx.lineTo(px({ X: x, D: D1 }), py({ X: x, D: D1 }));
+      ctx.stroke();
+    }
+    const cx = px({ X: (X0 + X1) / 2, D: (D0 + D1) / 2 });
+    const cy = py({ X: (X0 + X1) / 2, D: (D0 + D1) / 2 });
+    const size = Math.max(5, (v.W * 1.05 * 14) / ((D0 + D1) / 2));
+    ctx.fillStyle = rgba("#ffffff", 0.85);
+    ctx.font = `700 ${size}px ${FONT}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(1, 0.45);
+    ctx.fillText("W", 0, 0);
+    ctx.restore();
+    if (night > 0.3) {
+      const glow = ctx.createRadialGradient(cx, cy, 2, cx, cy, size * 5);
+      glow.addColorStop(0, `rgba(255, 246, 214, ${night * 0.35})`);
+      glow.addColorStop(1, "rgba(255, 246, 214, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(cx - size * 5, cy - size * 5, size * 10, size * 10);
+    }
   }
 
   private drawRibbon(

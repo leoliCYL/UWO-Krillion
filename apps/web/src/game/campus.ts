@@ -81,7 +81,8 @@ export class Campus {
   }
 
   /** Trees behind the building and the two wings. Call before drawing the tower. */
-  drawBack(ctx: CanvasRenderingContext2D, v: View, stone: CanvasPattern | null) {
+  /** Trees behind the wings. Call first; the rest of campus stands in front of them. */
+  drawTrees(ctx: CanvasRenderingContext2D, v: View) {
     const yBase = v.y(0);
     if (v.y(36) > v.H + 20) return;
     for (const tree of this.backTrees) {
@@ -89,6 +90,12 @@ export class Campus {
       if (x < -120 || x > v.W + 120) continue;
       this.tree(ctx, v, x, yBase, tree.height, tree.color, tree.phase);
     }
+  }
+
+  /** University College's two wings. Call before drawing the tower. */
+  drawBack(ctx: CanvasRenderingContext2D, v: View, stone: CanvasPattern | null) {
+    const yBase = v.y(0);
+    if (v.y(36) > v.H + 20) return;
     // Wings either side of the tower.
     const top = v.y(WING_TOP_M);
     for (const side of [-1, 1]) {

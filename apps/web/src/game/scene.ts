@@ -8,6 +8,9 @@ import { Campus } from "./campus";
 import { City } from "./city";
 import { Effects } from "./fx";
 import { SHIRT_COLORS, drawGoose, type GooseMood } from "./goose";
+import { Landmarks } from "./landmarks";
+import { drawMustang } from "./mustang";
+import { drawStickers } from "./stickers";
 import { Sky, skyAt } from "./sky";
 import { Tower } from "./tower";
 import { FONT, clamp, easeInOut, easeOutBack, rgba, roundRect, type View } from "./world";
@@ -63,6 +66,8 @@ interface Flock {
   m: number;
   dir: number;
   speed: number;
+  /** Farther away: smaller, hazier, and hidden behind the tower. */
+  behind: boolean;
 }
 
 interface Leaf {
@@ -98,6 +103,9 @@ export class GooseScene {
   private city = new City();
   private campus = new Campus();
   private tower = new Tower();
+  private landmarks = new Landmarks();
+  /** JW the Mustang pops in to cheer Epic and Legendary answers. */
+  private jw: { start: number; text: string } | null = null;
   private fx = new Effects();
   private flocks: Flock[] = [];
   private nextFlock = 3;
@@ -322,6 +330,10 @@ export class GooseScene {
       );
     }
     if (big && (tier === "epic" || tier === "legendary")) {
+      this.jw = {
+        start: this.t,
+        text: tier === "legendary" ? "One in a Westernillion!" : "Go Stangs!",
+      };
       this.fx.flash = tier === "legendary" ? 0.9 : 0.45;
       this.fx.flashColor = info.color;
       this.fx.shake = tier === "legendary" ? 0.9 : 0.45;
@@ -402,6 +414,7 @@ export class GooseScene {
         m: this.cam + 10 + Math.random() * 45,
         dir,
         speed: 0.05 + Math.random() * 0.04,
+        behind: Math.random() < 0.6,
       });
     }
     for (const f of this.flocks) f.x += f.dir * f.speed * dt;
@@ -437,10 +450,16 @@ export class GooseScene {
     this.sky.drawClouds(ctx, v, false);
     this.drawPlane(ctx, v);
     if (v.horizonY < v.H) this.city.draw(ctx, v);
-    this.campus.drawBack(ctx, v, this.tower.stone(ctx, v.k, this.dpr));
+    const stone = this.tower.stone(ctx, v.k, this.dpr);
+    this.campus.drawTrees(ctx, v);
+    this.landmarks.draw(ctx, v, stone);
+    this.campus.drawBack(ctx, v, stone);
+    this.drawFlocks(ctx, v, true);
     this.tower.draw(ctx, v, this.dpr);
+    drawStickers(ctx, v);
     this.campus.drawGround(ctx, v);
-    this.drawFlocks(ctx, v);
+    this.drawLawnMustang(ctx, v);
+    this.drawFlocks(ctx, v, false);
     this.drawMarkers(ctx, v);
     this.fx.drawBehind(ctx, v);
     this.drawClimbers(ctx, v);
@@ -448,6 +467,7 @@ export class GooseScene {
     this.sky.drawClouds(ctx, v, true);
     this.drawLeaves(ctx, v);
     ctx.restore();
+    this.drawMustangCheer(ctx, v);
     this.fx.drawScreen(ctx, v);
     // Soft vignette keeps the eye on the goose.
     const r0 = Math.min(v.W, v.H) * 0.45;
@@ -587,22 +607,102 @@ export class GooseScene {
     }
   }
 
-  private drawFlocks(ctx: CanvasRenderingContext2D, v: View) {
+  /** JW on UC Hill, left of the path, waving at passers-by. */
+  private drawLawnMustang(ctx: CanvasRenderingContext2D, v: View) {
+    const yBase = v.y(0);
+    if (yBase > v.H + 10 || yBase < -200) return;
+    const size = clamp(v.k * 9, 60, 110);
+    const x = v.towerX - v.towerW * 0.95;
+    const y = Math.min(v.H - 6, yBase + size * 0.42);
+    const cheering = this.jw && this.t - this.jw.start < 3;
+    drawMustang(ctx, x, y, size, {
+      t: this.t,
+      mood: cheering ? "cheer" : Math.sin(this.t * 0.4) > 0.6 ? "wave" : "idle",
+    });
+  }
+
+  /** JW slides in from the corner to celebrate a big answer. */
+  private drawMustangCheer(ctx: CanvasRenderingContext2D, v: View) {
+    if (!this.jw) return;
+    const age = this.t - this.jw.start;
+    const total = 2.8;
+    if (age > total) {
+      this.jw = null;
+      return;
+    }
+    const slide =
+      age < 0.35
+        ? 1 - (age / 0.35) ** 2
+        : age > total - 0.35
+          ? ((age - (total - 0.35)) / 0.35) ** 2
+          : 0;
+    // On tall screens the answer card covers the bottom, so JW leans in from
+    // the left edge up top instead of standing at the bottom corner.
+    const portrait = v.W < v.H * 0.85;
+    const size = portrait ? clamp(v.W * 0.34, 100, 150) : clamp(v.H * 0.24, 110, 190);
+    const x = portrait ? size * 0.32 - slide * size : size * 0.55 - slide * size * 1.2;
+    const y = portrait ? clamp(v.H * 0.33, size * 1.45, v.H * 0.5) : v.H + size * 0.08;
+    if (portrait) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(0.28);
+      drawMustang(ctx, 0, 0, size, { t: this.t, mood: "cheer" });
+      ctx.restore();
+    } else {
+      drawMustang(ctx, x, y, size, { t: this.t, mood: "cheer" });
+    }
+    // Speech bubble.
+    if (slide < 0.5) {
+      ctx.save();
+      ctx.globalAlpha = 1 - slide * 2;
+      ctx.font = `700 ${Math.round(size * 0.12)}px ${FONT}`;
+      const text = this.jw.text;
+      const tw = ctx.measureText(text).width + size * 0.16;
+      const bx = x + size * 0.25;
+      const by = y - size * 1.22;
+      const bh = size * 0.22;
+      ctx.fillStyle = "#ffffff";
+      roundRect(ctx, bx, by, tw, bh, bh / 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(bx + size * 0.08, by + bh - 1);
+      ctx.lineTo(bx + size * 0.02, by + bh + size * 0.08);
+      ctx.lineTo(bx + size * 0.2, by + bh - 1);
+      ctx.fill();
+      ctx.fillStyle = "#5b2a9a";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, bx + size * 0.08, by + bh / 2 + 1);
+      ctx.restore();
+    }
+  }
+
+  private drawFlocks(ctx: CanvasRenderingContext2D, v: View, behind: boolean) {
     for (const f of this.flocks) {
+      if (f.behind !== behind) continue;
+      const depth = behind ? 0.72 : 1;
       const baseY = v.focusY - (f.m - v.cam) * v.k * 0.9;
       if (baseY < -60 || baseY > v.H + 60) continue;
+      if (behind) ctx.globalAlpha = 0.85;
       for (let i = 0; i < 7; i++) {
         const row = Math.ceil(i / 2);
         const side = i % 2 ? 1 : -1;
-        drawGoose(ctx, f.x * v.W - f.dir * row * 16, baseY + side * row * 9, 15, {
-          mood: "fly",
-          t: this.t,
-          phase: i * 0.7,
-          flip: f.dir < 0,
-          dressed: false,
-          flapRate: 0.5,
-        });
+        drawGoose(
+          ctx,
+          f.x * v.W - f.dir * row * 16 * depth,
+          baseY + side * row * 9 * depth,
+          15 * depth,
+          {
+            mood: "fly",
+            t: this.t,
+            phase: i * 0.7,
+            flip: f.dir < 0,
+            dressed: false,
+            flapRate: 0.5,
+          },
+        );
       }
+      ctx.globalAlpha = 1;
     }
   }
 
