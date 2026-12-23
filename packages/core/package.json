@@ -1,0 +1,14 @@
+{
+  "name": "@darkhorse/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared game logic: answer normalization, fuzzy matching, rarity tiers, daily schedule.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./bundle": "./src/bundle.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
