@@ -1,0 +1,42 @@
+{
+  "id": "campus-food",
+  "prompt": "Name a place to grab food on Western's campus",
+  "category": "Campus food",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "Tim Hortons",
+      "aliases": ["Tims", "Timmies", "Tim Horton's", "Timmys"],
+      "tier": "gaggle"
+    },
+    { "display": "Starbucks", "aliases": ["Starbies"], "tier": "gaggle" },
+    { "display": "Subway", "aliases": [], "tier": "waddle" },
+    { "display": "The Spoke", "aliases": ["Spoke"], "tier": "waddle" },
+    { "display": "The Wave", "aliases": ["Wave"], "tier": "waddle" },
+    {
+      "display": "UCC Food Hub",
+      "aliases": ["Food Hub", "UCC Food Court", "UCC"],
+      "tier": "waddle"
+    },
+    { "display": "Chatime", "aliases": ["Cha Time"], "tier": "honk" },
+    { "display": "Jugo Juice", "aliases": ["Jugo"], "tier": "honk" },
+    { "display": "Bento Sushi", "aliases": ["Bento"], "tier": "honk" },
+    { "display": "Manchu Wok", "aliases": [], "tier": "honk" },
+    { "display": "The Grad Club", "aliases": ["Grad Club"], "tier": "wingspan" },
+    { "display": "Angry Goose", "aliases": [], "tier": "wingspan" },
+    { "display": "Paramount", "aliases": ["Paramount Fine Foods"], "tier": "wingspan" },
+    { "display": "Einstein's Café", "aliases": ["Einsteins", "Einstein's"], "tier": "wingspan" },
+    { "display": "Purples Café", "aliases": ["Purples"], "tier": "wingspan" },
+    { "display": "Ivey Eatery", "aliases": [], "tier": "wingspan" },
+    { "display": "Casa Burrito", "aliases": [], "tier": "wingspan" },
+    { "display": "Lucy's Grab & Go", "aliases": ["Lucy's", "Lucys"], "tier": "wingspan" },
+    { "display": "Kaiju Ramen", "aliases": ["Kaiju"], "tier": "golden" },
+    { "display": "Green Leaf Café", "aliases": ["Green Leaf"], "tier": "golden" },
+    { "display": "Founders Café", "aliases": ["Founders"], "tier": "golden" },
+    { "display": "Café Social", "aliases": [], "tier": "golden" },
+    { "display": "Chambers Café", "aliases": ["Chambers"], "tier": "golden" },
+    { "display": "DaVinci's Café", "aliases": ["DaVinci's", "Da Vinci's"], "tier": "golden" },
+    { "display": "Talbot Eatery", "aliases": [], "tier": "golden" },
+    { "display": "The Cove", "aliases": [], "tier": "golden" }
+  ]
+}

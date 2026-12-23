@@ -1,0 +1,75 @@
+{
+  "id": "faculties",
+  "prompt": "Name a faculty, school, or affiliated college at Western",
+  "category": "Academics",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "Faculty of Engineering",
+      "aliases": ["Engineering", "Eng", "Western Engineering"],
+      "tier": "gaggle"
+    },
+    { "display": "Faculty of Science", "aliases": ["Science"], "tier": "gaggle" },
+    {
+      "display": "Ivey Business School",
+      "aliases": ["Ivey", "Richard Ivey School of Business", "Business School"],
+      "tier": "gaggle"
+    },
+    {
+      "display": "Faculty of Social Science",
+      "aliases": ["Social Science", "SocSci", "Soc Sci"],
+      "tier": "waddle"
+    },
+    {
+      "display": "Faculty of Health Sciences",
+      "aliases": ["Health Sciences", "Health Sci", "FHS"],
+      "tier": "waddle"
+    },
+    {
+      "display": "Schulich School of Medicine & Dentistry",
+      "aliases": ["Schulich", "Medicine", "Dentistry", "Med School", "Schulich Medicine"],
+      "tier": "waddle"
+    },
+    {
+      "display": "Faculty of Arts and Humanities",
+      "aliases": ["Arts and Humanities", "Arts & Humanities"],
+      "tier": "waddle"
+    },
+    {
+      "display": "Faculty of Information and Media Studies",
+      "aliases": ["FIMS", "Information and Media Studies"],
+      "tier": "honk"
+    },
+    {
+      "display": "Faculty of Law",
+      "aliases": ["Law", "Western Law", "Law School"],
+      "tier": "honk"
+    },
+    {
+      "display": "Don Wright Faculty of Music",
+      "aliases": ["Music", "Faculty of Music", "Don Wright"],
+      "tier": "honk"
+    },
+    {
+      "display": "Huron University College",
+      "aliases": ["Huron", "Huron University", "Huron College"],
+      "tier": "honk"
+    },
+    {
+      "display": "King's University College",
+      "aliases": ["King's", "Kings", "King's College", "Kings College"],
+      "tier": "honk"
+    },
+    {
+      "display": "Faculty of Education",
+      "aliases": ["Education", "Western Education"],
+      "tier": "wingspan"
+    },
+    { "display": "Brescia University College", "aliases": ["Brescia"], "tier": "wingspan" },
+    {
+      "display": "School of Graduate and Postdoctoral Studies",
+      "aliases": ["SGPS", "Graduate School", "Grad School", "Graduate Studies"],
+      "tier": "golden"
+    }
+  ]
+}

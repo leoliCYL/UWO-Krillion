@@ -1,0 +1,33 @@
+{
+  "id": "mustangs-sports",
+  "prompt": "Name a sport the Western Mustangs compete in",
+  "category": "Athletics",
+  "rarity": "manual",
+  "answers": [
+    { "display": "Football", "aliases": ["Mustangs Football"], "tier": "gaggle" },
+    { "display": "Hockey", "aliases": ["Ice Hockey"], "tier": "gaggle" },
+    { "display": "Basketball", "aliases": [], "tier": "gaggle" },
+    { "display": "Soccer", "aliases": [], "tier": "waddle" },
+    { "display": "Volleyball", "aliases": [], "tier": "waddle" },
+    { "display": "Rugby", "aliases": [], "tier": "honk" },
+    { "display": "Rowing", "aliases": ["Crew"], "tier": "honk" },
+    { "display": "Swimming", "aliases": ["Swim"], "tier": "honk" },
+    {
+      "display": "Track and Field",
+      "aliases": ["Track", "Athletics", "Track & Field"],
+      "tier": "honk"
+    },
+    { "display": "Baseball", "aliases": [], "tier": "honk" },
+    { "display": "Cross Country", "aliases": ["XC", "Cross Country Running"], "tier": "wingspan" },
+    { "display": "Wrestling", "aliases": [], "tier": "wingspan" },
+    { "display": "Golf", "aliases": [], "tier": "wingspan" },
+    { "display": "Curling", "aliases": [], "tier": "wingspan" },
+    { "display": "Tennis", "aliases": [], "tier": "wingspan" },
+    { "display": "Badminton", "aliases": [], "tier": "wingspan" },
+    { "display": "Field Hockey", "aliases": [], "tier": "wingspan" },
+    { "display": "Fencing", "aliases": [], "tier": "golden" },
+    { "display": "Figure Skating", "aliases": [], "tier": "golden" },
+    { "display": "Water Polo", "aliases": [], "tier": "golden" },
+    { "display": "Lacrosse", "aliases": [], "tier": "golden" }
+  ]
+}

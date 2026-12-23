@@ -155,3 +155,16 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# --- Goose Climb project additions ---
+.wrangler/
+.dev.vars
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.venv/
+__pycache__/
+.DS_Store
+
+# LLM suggestion drafts: review, merge by hand, then delete
+pipeline/content/review/

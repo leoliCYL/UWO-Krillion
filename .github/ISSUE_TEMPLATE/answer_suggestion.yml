@@ -1,0 +1,27 @@
+name: Answer or prompt suggestion
+description: A correct answer was rejected, an answer is wrong, or you have a new prompt idea.
+labels: [content]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of suggestion?
+      options:
+        - A correct answer was rejected
+        - An accepted answer is wrong or outdated
+        - A tier looks wrong (too common / too rare)
+        - New prompt idea
+    validations:
+      required: true
+  - type: input
+    id: prompt
+    attributes:
+      label: Prompt
+      description: e.g. "Name a building on Western's main campus"
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: The answer, and a source if you have one (a western.ca page, a map, ...).
+    validations:
+      required: true

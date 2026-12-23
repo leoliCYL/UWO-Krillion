@@ -1,0 +1,52 @@
+{
+  "id": "london-spots",
+  "prompt": "Name a London, Ontario spot that Western students know",
+  "category": "London",
+  "rarity": "manual",
+  "answers": [
+    { "display": "Richmond Row", "aliases": ["Richmond"], "tier": "gaggle" },
+    {
+      "display": "Masonville Place",
+      "aliases": ["Masonville", "Masonville Mall"],
+      "tier": "gaggle"
+    },
+    { "display": "Downtown London", "aliases": ["Downtown"], "tier": "waddle" },
+    { "display": "Thames River", "aliases": ["Thames", "The Thames"], "tier": "waddle" },
+    {
+      "display": "Canada Life Place",
+      "aliases": ["Budweiser Gardens", "Bud Gardens", "John Labatt Centre", "JLC"],
+      "tier": "waddle"
+    },
+    { "display": "Victoria Park", "aliases": [], "tier": "waddle" },
+    { "display": "Gibbons Park", "aliases": ["Gibbons"], "tier": "honk" },
+    { "display": "Covent Garden Market", "aliases": ["Covent Garden"], "tier": "honk" },
+    { "display": "Springbank Park", "aliases": ["Springbank"], "tier": "honk" },
+    { "display": "Western Fair District", "aliases": ["Western Fair"], "tier": "honk" },
+    {
+      "display": "Broughdale",
+      "aliases": ["Broughdale Avenue", "Broughdale Ave"],
+      "tier": "honk"
+    },
+    { "display": "Dundas Place", "aliases": ["Dundas Street"], "tier": "honk" },
+    { "display": "White Oaks Mall", "aliases": ["White Oaks"], "tier": "wingspan" },
+    { "display": "Storybook Gardens", "aliases": ["Storybook"], "tier": "wingspan" },
+    { "display": "Old North", "aliases": [], "tier": "wingspan" },
+    { "display": "Old South", "aliases": [], "tier": "wingspan" },
+    { "display": "Wortley Village", "aliases": ["Wortley"], "tier": "wingspan" },
+    { "display": "Museum London", "aliases": [], "tier": "wingspan" },
+    { "display": "Grand Theatre", "aliases": ["The Grand"], "tier": "wingspan" },
+    { "display": "Labatt Brewery", "aliases": ["Labatt Brewery London"], "tier": "wingspan" },
+    {
+      "display": "Fanshawe Conservation Area",
+      "aliases": ["Fanshawe Lake", "Fanshawe Dam"],
+      "tier": "wingspan"
+    },
+    { "display": "Eldon House", "aliases": [], "tier": "golden" },
+    {
+      "display": "Banting House",
+      "aliases": ["Banting House National Historic Site"],
+      "tier": "golden"
+    },
+    { "display": "Boler Mountain", "aliases": ["Boler"], "tier": "golden" }
+  ]
+}

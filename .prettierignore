@@ -1,0 +1,10 @@
+node_modules
+.next
+.wrangler
+coverage
+package-lock.json
+packages/core/data/answer-sets.json
+pipeline/content/wordfreq.tsv
+
+# Generated
+apps/web/AGENTS.md

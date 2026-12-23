@@ -1,0 +1,78 @@
+{
+  "id": "western-stereotypes",
+  "prompt": "Name something Western students are stereotyped for",
+  "category": "Campus life",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "Partying",
+      "aliases": ["Party school", "Parties", "Party", "Partiers"],
+      "tier": "gaggle"
+    },
+    { "display": "Homecoming", "aliases": ["HoCo"], "tier": "gaggle" },
+    {
+      "display": "Drinking",
+      "aliases": ["Alcohol", "Booze", "Beer", "Getting drunk"],
+      "tier": "waddle"
+    },
+    {
+      "display": "Rich parents",
+      "aliases": [
+        "Rich kids",
+        "Parents' money",
+        "Daddy's money",
+        "Being rich",
+        "Wealthy students",
+        "Money"
+      ],
+      "tier": "waddle"
+    },
+    {
+      "display": "Canada Goose jackets",
+      "aliases": ["Canada Goose", "Canada Goose jacket", "Canada Goose coats"],
+      "tier": "waddle"
+    },
+    { "display": "FoCo", "aliases": ["Fake Homecoming", "Fake HoCo"], "tier": "honk" },
+    { "display": "Broughdale", "aliases": ["Broughdale Avenue", "Broughdale Ave"], "tier": "honk" },
+    {
+      "display": "Lululemon",
+      "aliases": ["Lulu", "Lululemons", "Leggings", "Lulu leggings"],
+      "tier": "honk"
+    },
+    {
+      "display": "Snobbiness",
+      "aliases": ["Snobby", "Snobs", "Elitism", "Elitist", "Stuck up"],
+      "tier": "honk"
+    },
+    {
+      "display": "Ivey",
+      "aliases": ["Ivey Business School", "Business school", "HBA", "Business kids"],
+      "tier": "honk"
+    },
+    { "display": "Western girl", "aliases": ["Western girls"], "tier": "honk" },
+    { "display": "O-Week", "aliases": ["Orientation Week", "Frosh", "Frosh week"], "tier": "honk" },
+    {
+      "display": "The Western Bubble",
+      "aliases": ["Western Bubble", "The Bubble", "Bubble"],
+      "tier": "wingspan"
+    },
+    { "display": "Richmond Row", "aliases": ["Rich Row", "Bars on Richmond"], "tier": "wingspan" },
+    {
+      "display": "Purple everything",
+      "aliases": ["Purple", "Purple pride", "Wearing purple"],
+      "tier": "wingspan"
+    },
+    { "display": "Purple Fest", "aliases": ["Purplefest"], "tier": "wingspan" },
+    {
+      "display": "Geese",
+      "aliases": ["Goose", "Goose attacks", "Geese attacks"],
+      "tier": "wingspan"
+    },
+    {
+      "display": "Pretty campus",
+      "aliases": ["Beautiful campus", "Nice campus", "Gothic buildings"],
+      "tier": "wingspan"
+    },
+    { "display": "Wuck Festern", "aliases": ["Wuck Festern chant"], "tier": "golden" }
+  ]
+}
