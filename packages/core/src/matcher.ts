@@ -19,6 +19,10 @@ export interface Matcher {
  * How many typos we forgive, by length of the (space-free) string.
  * Short answers must be exact: one edit turns "UC" into "MC".
  */
+function digitsOf(text: string): string {
+  return text.replace(/\D/g, "");
+}
+
 export function allowedEdits(length: number): number {
   if (length <= 3) return 0;
   if (length <= 5) return 1;
@@ -81,12 +85,15 @@ export function buildMatcher(set: AnswerSet): Matcher {
       const exactCompact = byCompact.get(query);
       if (exactCompact) return resolve(exactCompact);
 
-      // Fuzzy pass: best distance per answer.
+      // Fuzzy pass: best distance per answer. Digits are never forgiven: a typo in
+      // "2021" or "Route 13" is a different answer, not a misspelling.
       const queryBudget = allowedEdits(query.length);
+      const queryDigits = digitsOf(query);
       const best = new Map<number, number>();
       for (const [candidate, indices] of byCompact) {
         const budget = Math.min(queryBudget, allowedEdits(candidate.length));
         if (budget === 0) continue;
+        if (digitsOf(candidate) !== queryDigits) continue;
         if (Math.abs(candidate.length - query.length) > budget) continue;
         const distance = osaDistance(query, candidate, budget);
         if (distance > budget) continue;

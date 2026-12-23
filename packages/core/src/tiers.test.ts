@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TIERS, pointsFor, tierFromShare } from "./tiers";
+import { TIERS, pointsFor, tierFromShare, withOneLegendary, type TierId } from "./tiers";
 
 describe("tiers", () => {
   it("are ordered from most common to rarest with increasing points", () => {
@@ -37,5 +37,48 @@ describe("tiers", () => {
     expect(pointsFor("rare")).toBe(50);
     expect(pointsFor("epic")).toBe(75);
     expect(pointsFor("legendary")).toBe(100);
+  });
+});
+
+describe("withOneLegendary", () => {
+  const c = (tier: TierId, score: number, locked = false) => ({ tier, score, locked });
+
+  it("makes the lowest-scored answer the only Legendary", () => {
+    expect(withOneLegendary([c("common", 900), c("rare", 40), c("epic", 3)])).toEqual([
+      "common",
+      "rare",
+      "legendary",
+    ]);
+  });
+
+  it("demotes extra Legendaries to Epic", () => {
+    expect(withOneLegendary([c("legendary", 5), c("legendary", 2), c("common", 99)])).toEqual([
+      "epic",
+      "legendary",
+      "common",
+    ]);
+  });
+
+  it("prefers an existing Legendary on a tie", () => {
+    expect(withOneLegendary([c("epic", 1), c("legendary", 1), c("epic", 1)])).toEqual([
+      "epic",
+      "legendary",
+      "epic",
+    ]);
+  });
+
+  it("lets a locked Legendary keep the slot", () => {
+    expect(withOneLegendary([c("legendary", 50, true), c("epic", 1)])).toEqual([
+      "legendary",
+      "epic",
+    ]);
+  });
+
+  it("never moves a locked answer", () => {
+    expect(withOneLegendary([c("common", 0, true), c("rare", 9)])).toEqual(["common", "legendary"]);
+  });
+
+  it("handles an empty list", () => {
+    expect(withOneLegendary([])).toEqual([]);
   });
 });

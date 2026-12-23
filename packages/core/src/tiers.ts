@@ -101,3 +101,44 @@ export function tierFromShare(share: number): TierId {
   // Unreachable: the last tier has minShare 0.
   return "legendary";
 }
+
+export interface LegendaryCandidate {
+  tier: TierId;
+  /** Lower means rarer: a share of players, a review count, a population. */
+  score: number;
+  /** A locked tier never changes. A locked Legendary claims the slot. */
+  locked?: boolean;
+}
+
+/**
+ * Each prompt has exactly one Legendary answer ("one in a Westernillion"):
+ * a locked Legendary if there is one, otherwise the answer with the lowest
+ * score (ties go to an answer that is already Legendary, then the later one).
+ * Every other answer that would be Legendary becomes Epic.
+ */
+export function withOneLegendary(answers: readonly LegendaryCandidate[]): TierId[] {
+  if (answers.length === 0) return [];
+  const lockedLegendary = answers.findIndex((a) => a.locked && a.tier === "legendary");
+  let pick = lockedLegendary;
+  if (pick < 0) {
+    answers.forEach((a, i) => {
+      if (a.locked) return;
+      if (pick < 0) {
+        pick = i;
+        return;
+      }
+      const best = answers[pick]!;
+      if (a.score < best.score) pick = i;
+      else if (a.score === best.score) {
+        const aLegend = a.tier === "legendary";
+        const bestLegend = best.tier === "legendary";
+        if (aLegend || !bestLegend) pick = i;
+      }
+    });
+  }
+  return answers.map((a, i) => {
+    if (i === pick) return "legendary";
+    if (a.tier === "legendary") return a.locked ? "legendary" : "epic";
+    return a.tier;
+  });
+}

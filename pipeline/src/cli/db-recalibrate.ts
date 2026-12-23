@@ -6,7 +6,7 @@
  */
 import { isTierId, type TierId } from "@goose/core";
 import { connect } from "../db";
-import { MIN_GUESSES, recalibratedTier } from "../recalibrate";
+import { MIN_GUESSES, recalibratePrompt, type AnswerStats } from "../recalibrate";
 
 const dryRun = process.argv.includes("--dry-run");
 const sql = connect();
@@ -16,6 +16,7 @@ interface Row {
   id: string;
   prior_tier: string;
   tier: string;
+  locked: boolean;
   picks: number;
   total: number;
 }
@@ -31,21 +32,34 @@ try {
     totals AS (
       SELECT prompt_id, sum(picks)::int AS total FROM counts GROUP BY prompt_id
     )
-    SELECT a.prompt_id, a.id, a.prior_tier::text, a.tier::text,
+    SELECT a.prompt_id, a.id, a.prior_tier::text, a.tier::text, a.locked,
            coalesce(c.picks, 0) AS picks, t.total
     FROM answers a
     JOIN totals t ON t.prompt_id = a.prompt_id
     LEFT JOIN counts c ON c.prompt_id = a.prompt_id AND c.answer_id = a.id
-    WHERE a.active AND NOT a.locked AND t.total >= ${MIN_GUESSES}
+    WHERE a.active AND t.total >= ${MIN_GUESSES}
     ORDER BY a.prompt_id, a.id`;
 
   const changes: { prompt_id: string; id: string; from: TierId; to: TierId }[] = [];
+  const byPrompt = new Map<string, Row[]>();
   for (const row of rows) {
     if (!isTierId(row.prior_tier) || !isTierId(row.tier))
       throw new Error(`Bad tier on ${row.prompt_id}/${row.id}`);
-    const next = recalibratedTier(row.prior_tier, row.picks, row.total);
-    if (next !== row.tier)
-      changes.push({ prompt_id: row.prompt_id, id: row.id, from: row.tier, to: next });
+    byPrompt.set(row.prompt_id, [...(byPrompt.get(row.prompt_id) ?? []), row]);
+  }
+  for (const [promptId, group] of byPrompt) {
+    const stats: AnswerStats[] = group.map((r) => ({
+      id: r.id,
+      priorTier: r.prior_tier as TierId,
+      tier: r.tier as TierId,
+      locked: r.locked,
+      picks: r.picks,
+    }));
+    const next = recalibratePrompt(stats, group[0]!.total);
+    stats.forEach((a, i) => {
+      if (next[i] !== a.tier)
+        changes.push({ prompt_id: promptId, id: a.id, from: a.tier, to: next[i]! });
+    });
   }
 
   for (const c of changes) console.log(`${c.prompt_id}/${c.id}: ${c.from} -> ${c.to}`);

@@ -13,12 +13,60 @@ const prompt = (overrides: Partial<SourcePrompt> = {}): SourcePrompt =>
       { display: "Physics and Astronomy Building", aliases: ["P&A"], tier: "rare" },
       { display: "Western Student Recreation Centre", aliases: ["WSRC"], tier: "uncommon" },
       { display: "Middlesex College", aliases: ["MC"], tier: "common" },
-      { display: "Thames Hall", tier: "epic" },
+      { display: "Thames Hall", tier: "legendary" },
     ],
     ...overrides,
   });
 
 describe("compileContent", () => {
+  it("requires exactly one Legendary in a manual prompt", () => {
+    const none = prompt({
+      answers: prompt().answers.map((a) => ({
+        ...a,
+        tier: a.tier === "legendary" ? "epic" : a.tier,
+      })),
+    });
+    expect(() => compileContent({ prompts: [none] })).toThrow(/exactly one Legendary.*has 0/);
+    const two = prompt({
+      answers: prompt().answers.map((a) => ({ ...a, tier: "legendary" as const })),
+    });
+    expect(() => compileContent({ prompts: [two] })).toThrow(/exactly one Legendary.*has 5/);
+  });
+
+  it("grades a popularity prompt by share and keeps one Legendary", () => {
+    const p = SourcePromptSchema.parse({
+      id: "food",
+      prompt: "Name a place to eat",
+      category: "Food",
+      rarity: "popularity",
+      popularitySource: "Review counts",
+      answers: [
+        { display: "Tim Hortons", popularity: 900 },
+        { display: "Starbucks", popularity: 700 },
+        { display: "Subway", popularity: 300 },
+        { display: "Kaiju Ramen", popularity: 40 },
+        { display: "Founders Cafe", popularity: 2 },
+        { display: "Chambers Cafe", popularity: 1 },
+      ],
+    });
+    const tiers = compileContent({ prompts: [p] }).bundle.prompts[0]!.answers.map((a) => a.tier);
+    // 900/1943 = 46% common, 300/1943 = 15% common, 40/1943 = 2% rare, 2/1943 = 0.1% -> Epic.
+    expect(tiers).toEqual(["common", "common", "common", "rare", "epic", "legendary"]);
+  });
+
+  it("rejects a popularity prompt with missing numbers", () => {
+    expect(() =>
+      SourcePromptSchema.parse({
+        id: "x",
+        prompt: "x",
+        category: "x",
+        rarity: "popularity",
+        popularitySource: "x",
+        answers: ["a", "b", "c", "d", "e"].map((display) => ({ display })),
+      }),
+    ).toThrow(/popularity number/);
+  });
+
   it("slugs ids and keeps author tiers", () => {
     const { bundle } = compileContent({ prompts: [prompt()] });
     const answers = bundle.prompts[0]!.answers;
@@ -48,7 +96,7 @@ describe("compileContent", () => {
         { display: "Faculty of Music", aliases: ["Music"], tier: "rare", locked: false },
         { display: "A1", aliases: [], tier: "common", locked: false },
         { display: "B2", aliases: [], tier: "common", locked: false },
-        { display: "C3", aliases: [], tier: "common", locked: false },
+        { display: "C3", aliases: [], tier: "legendary", locked: false },
       ],
     });
     const { bundle } = compileContent({ prompts: [p] });
@@ -93,7 +141,8 @@ describe("compileContent", () => {
         ],
       ]),
     });
-    expect(prompts[0]!.answers[0]).toMatchObject({ tier: "legendary", tierSource: "llm" });
+    // 0.1% would be Legendary, but the author already picked Thames Hall for that slot.
+    expect(prompts[0]!.answers[0]).toMatchObject({ tier: "epic", tierSource: "llm" });
   });
 
   it("uses word frequency for wordfreq prompts but respects locks", () => {

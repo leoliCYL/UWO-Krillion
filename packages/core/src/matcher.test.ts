@@ -83,6 +83,34 @@ describe("buildMatcher", () => {
   });
 });
 
+describe("numbers", () => {
+  const years = buildMatcher({
+    id: "years",
+    prompt: "Name a year",
+    category: "test",
+    answers: [
+      { id: "y2021", display: "2021", aliases: [], tier: "common" },
+      { id: "y1994", display: "1994", aliases: [], tier: "rare" },
+      { id: "route-13", display: "Route 13", aliases: [], tier: "rare" },
+    ],
+  });
+  const kind = (input: string) => {
+    const r = years.match(input);
+    return r.kind === "exact" || r.kind === "fuzzy" ? r.answer.id : r.kind;
+  };
+
+  it("never forgives a wrong digit", () => {
+    expect(kind("2021")).toBe("y2021");
+    expect(kind("2027")).toBe("none");
+    expect(kind("1949")).toBe("none");
+    expect(kind("Route 31")).toBe("none");
+  });
+
+  it("still forgives letters around the digits", () => {
+    expect(kind("Rout 13")).toBe("route-13");
+  });
+});
+
 describe("allowedEdits", () => {
   it.each([
     [2, 0],

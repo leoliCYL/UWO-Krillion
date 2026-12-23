@@ -6,7 +6,7 @@ export const APP_TAGLINE = "Climb UC Tower with answers nobody else thinks of.";
 export const ROUND_SECONDS = 25;
 
 /** Prompts in one day's climb. */
-export const DAILY_PROMPT_COUNT = 5;
+export const DAILY_PROMPT_COUNT = 7;
 
 /** The daily puzzle flips at midnight in London, Ontario. */
 export const GAME_TIME_ZONE = "America/Toronto";
