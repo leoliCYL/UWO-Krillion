@@ -1,0 +1,54 @@
+{
+  "id": "oua-football",
+  "prompt": "Name a school the Mustangs face in OUA football",
+  "category": "Rivals",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "Queen's",
+      "aliases": ["Queen's University", "Queen's Gaels", "Gaels", "Queens U"],
+      "tier": "gaggle"
+    },
+    {
+      "display": "McMaster",
+      "aliases": ["Mac", "McMaster Marauders", "Marauders", "McMaster University"],
+      "tier": "gaggle"
+    },
+    {
+      "display": "Laurier",
+      "aliases": ["Wilfrid Laurier", "WLU", "Laurier Golden Hawks", "Golden Hawks"],
+      "tier": "waddle"
+    },
+    {
+      "display": "Waterloo",
+      "aliases": ["UWaterloo", "Waterloo Warriors", "Warriors", "University of Waterloo"],
+      "tier": "waddle"
+    },
+    {
+      "display": "Guelph",
+      "aliases": ["Guelph Gryphons", "Gryphons", "University of Guelph"],
+      "tier": "waddle"
+    },
+    {
+      "display": "Toronto",
+      "aliases": ["U of T", "UofT", "University of Toronto", "Varsity Blues"],
+      "tier": "honk"
+    },
+    {
+      "display": "Windsor",
+      "aliases": ["Windsor Lancers", "Lancers", "University of Windsor"],
+      "tier": "honk"
+    },
+    {
+      "display": "Ottawa",
+      "aliases": ["uOttawa", "Ottawa Gee-Gees", "Gee-Gees", "Gee Gees", "University of Ottawa"],
+      "tier": "wingspan"
+    },
+    { "display": "York", "aliases": ["York Lions", "York University"], "tier": "wingspan" },
+    {
+      "display": "Carleton",
+      "aliases": ["Carleton Ravens", "Ravens", "Carleton University"],
+      "tier": "wingspan"
+    }
+  ]
+}

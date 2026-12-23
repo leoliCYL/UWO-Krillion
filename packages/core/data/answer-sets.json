@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "contentHash": "c162b2afd58919225e75b7f8fec87c1ce7f39bd23ad6b66c19ba8a3bc867023f",
+  "contentHash": "8757633e1c6f978a91d27e98b7d127cff034bf0f23462537961ccc53db48c905",
   "prompts": [
     {
       "id": "campus-buildings",
@@ -63,6 +63,39 @@
       ]
     },
     {
+      "id": "campus-food",
+      "prompt": "Name a place to grab food on Western's campus",
+      "category": "Campus food",
+      "answers": [
+        {"id":"tim-hortons","display":"Tim Hortons","aliases":["Tims","Timmies","Timmys"],"tier":"gaggle"},
+        {"id":"starbucks","display":"Starbucks","aliases":["Starbies"],"tier":"gaggle"},
+        {"id":"subway","display":"Subway","aliases":[],"tier":"waddle"},
+        {"id":"spoke","display":"The Spoke","aliases":[],"tier":"waddle"},
+        {"id":"wave","display":"The Wave","aliases":[],"tier":"waddle"},
+        {"id":"ucc-food-hub","display":"UCC Food Hub","aliases":["Food Hub","UCC Food Court","UCC"],"tier":"waddle"},
+        {"id":"chatime","display":"Chatime","aliases":["Cha Time"],"tier":"honk"},
+        {"id":"jugo-juice","display":"Jugo Juice","aliases":["Jugo"],"tier":"honk"},
+        {"id":"bento-sushi","display":"Bento Sushi","aliases":["Bento"],"tier":"honk"},
+        {"id":"manchu-wok","display":"Manchu Wok","aliases":[],"tier":"honk"},
+        {"id":"grad-club","display":"The Grad Club","aliases":[],"tier":"wingspan"},
+        {"id":"angry-goose","display":"Angry Goose","aliases":[],"tier":"wingspan"},
+        {"id":"paramount","display":"Paramount","aliases":["Paramount Fine Foods"],"tier":"wingspan"},
+        {"id":"einsteins-cafe","display":"Einstein's Café","aliases":["Einsteins","Einstein's"],"tier":"wingspan"},
+        {"id":"purples-cafe","display":"Purples Café","aliases":["Purples"],"tier":"wingspan"},
+        {"id":"ivey-eatery","display":"Ivey Eatery","aliases":[],"tier":"wingspan"},
+        {"id":"casa-burrito","display":"Casa Burrito","aliases":[],"tier":"wingspan"},
+        {"id":"lucys-grab-and-go","display":"Lucy's Grab & Go","aliases":["Lucy's","Lucys"],"tier":"wingspan"},
+        {"id":"kaiju-ramen","display":"Kaiju Ramen","aliases":["Kaiju"],"tier":"golden"},
+        {"id":"green-leaf-cafe","display":"Green Leaf Café","aliases":["Green Leaf"],"tier":"golden"},
+        {"id":"founders-cafe","display":"Founders Café","aliases":["Founders"],"tier":"golden"},
+        {"id":"cafe-social","display":"Café Social","aliases":[],"tier":"golden"},
+        {"id":"chambers-cafe","display":"Chambers Café","aliases":["Chambers"],"tier":"golden"},
+        {"id":"davincis-cafe","display":"DaVinci's Café","aliases":["DaVinci's","Da Vinci's"],"tier":"golden"},
+        {"id":"talbot-eatery","display":"Talbot Eatery","aliases":[],"tier":"golden"},
+        {"id":"cove","display":"The Cove","aliases":[],"tier":"golden"}
+      ]
+    },
+    {
       "id": "faculties",
       "prompt": "Name a faculty, school, or affiliated college at Western",
       "category": "Academics",
@@ -82,6 +115,31 @@
         {"id":"faculty-of-education","display":"Faculty of Education","aliases":["Education","Western Education"],"tier":"wingspan"},
         {"id":"brescia-university-college","display":"Brescia University College","aliases":["Brescia"],"tier":"wingspan"},
         {"id":"school-of-graduate-and-postdoctoral-studies","display":"School of Graduate and Postdoctoral Studies","aliases":["SGPS","Graduate School","Grad School","Graduate Studies"],"tier":"golden"}
+      ]
+    },
+    {
+      "id": "goose-encounters",
+      "prompt": "Name something a campus goose does to you on your way to class",
+      "category": "Geese",
+      "answers": [
+        {"id":"hisses-at-you","display":"Hisses at you","aliases":["Hiss","Hisses","Hissing"],"tier":"gaggle"},
+        {"id":"chases-you","display":"Chases you","aliases":["Chase","Chases","Chasing"],"tier":"gaggle"},
+        {"id":"honks-at-you","display":"Honks at you","aliases":["Honk","Honks","Honking"],"tier":"gaggle"},
+        {"id":"attacks-you","display":"Attacks you","aliases":["Attack","Attacks","Attacking"],"tier":"waddle"},
+        {"id":"bites-you","display":"Bites you","aliases":["Bite","Bites","Biting","Nips you","Pecks you","Peck"],"tier":"waddle"},
+        {"id":"poops-everywhere","display":"Poops everywhere","aliases":["Poop","Poops","Goose poop","Droppings"],"tier":"waddle"},
+        {"id":"stares-you-down","display":"Stares you down","aliases":["Stare","Stares","Staring","Death stare"],"tier":"honk"},
+        {"id":"blocks-the-path","display":"Blocks the path","aliases":["Blocks your path","Blocks the sidewalk","Blocks the way","Blocks you"],"tier":"honk"},
+        {"id":"flaps-its-wings","display":"Flaps its wings","aliases":["Flaps","Flapping","Spreads its wings","Wing flap"],"tier":"honk"},
+        {"id":"charges-at-you","display":"Charges at you","aliases":["Charge","Charging","Runs at you"],"tier":"honk"},
+        {"id":"guards-its-nest","display":"Guards its nest","aliases":["Protects its nest","Guards the nest","Nesting"],"tier":"wingspan"},
+        {"id":"follows-you","display":"Follows you","aliases":["Follows","Stalks you"],"tier":"wingspan"},
+        {"id":"steals-your-food","display":"Steals your food","aliases":["Steals food","Takes your food","Eats your lunch"],"tier":"wingspan"},
+        {"id":"makes-you-late-for-class","display":"Makes you late for class","aliases":["Makes you late","Late for class"],"tier":"golden"},
+        {"id":"makes-you-take-the-long-way","display":"Makes you take the long way","aliases":["Detour","Long way around","Makes you detour"],"tier":"golden"},
+        {"id":"lowers-its-head","display":"Lowers its head","aliases":["Head down","Stretches its neck","Neck out"],"tier":"golden"},
+        {"id":"ignores-you","display":"Ignores you","aliases":["Ignores"],"tier":"golden"},
+        {"id":"wakes-you-up","display":"Wakes you up","aliases":["Wakes you","Honks at 6am"],"tier":"golden"}
       ]
     },
     {
@@ -200,6 +258,23 @@
       ]
     },
     {
+      "id": "oua-football",
+      "prompt": "Name a school the Mustangs face in OUA football",
+      "category": "Rivals",
+      "answers": [
+        {"id":"queens","display":"Queen's","aliases":["Queen's University","Queen's Gaels","Gaels","Queens U"],"tier":"gaggle"},
+        {"id":"mcmaster","display":"McMaster","aliases":["Mac","McMaster Marauders","Marauders","McMaster University"],"tier":"gaggle"},
+        {"id":"laurier","display":"Laurier","aliases":["Wilfrid Laurier","WLU","Laurier Golden Hawks","Golden Hawks"],"tier":"waddle"},
+        {"id":"waterloo","display":"Waterloo","aliases":["UWaterloo","Waterloo Warriors","Warriors","University of Waterloo"],"tier":"waddle"},
+        {"id":"guelph","display":"Guelph","aliases":["Guelph Gryphons","Gryphons","University of Guelph"],"tier":"waddle"},
+        {"id":"toronto","display":"Toronto","aliases":["U of T","UofT","University of Toronto","Varsity Blues"],"tier":"honk"},
+        {"id":"windsor","display":"Windsor","aliases":["Windsor Lancers","Lancers","University of Windsor"],"tier":"honk"},
+        {"id":"ottawa","display":"Ottawa","aliases":["uOttawa","Ottawa Gee-Gees","Gee-Gees","Gee Gees","University of Ottawa"],"tier":"wingspan"},
+        {"id":"york","display":"York","aliases":["York Lions","York University"],"tier":"wingspan"},
+        {"id":"carleton","display":"Carleton","aliases":["Carleton Ravens","Ravens","Carleton University"],"tier":"wingspan"}
+      ]
+    },
+    {
       "id": "residences",
       "prompt": "Name a residence on Western's main campus",
       "category": "Residence",
@@ -213,6 +288,32 @@
         {"id":"perth-hall","display":"Perth Hall","aliases":["Perth"],"tier":"honk"},
         {"id":"london-hall","display":"London Hall","aliases":["London"],"tier":"honk"},
         {"id":"alumni-house","display":"Alumni House","aliases":["Alumni"],"tier":"wingspan"}
+      ]
+    },
+    {
+      "id": "western-stereotypes",
+      "prompt": "Name something Western students are stereotyped for",
+      "category": "Campus life",
+      "answers": [
+        {"id":"partying","display":"Partying","aliases":["Party school","Parties","Party","Partiers"],"tier":"gaggle"},
+        {"id":"homecoming","display":"Homecoming","aliases":["HoCo"],"tier":"gaggle"},
+        {"id":"drinking","display":"Drinking","aliases":["Alcohol","Booze","Beer","Getting drunk"],"tier":"waddle"},
+        {"id":"rich-parents","display":"Rich parents","aliases":["Rich kids","Parents' money","Daddy's money","Being rich","Wealthy students","Money"],"tier":"waddle"},
+        {"id":"canada-goose-jackets","display":"Canada Goose jackets","aliases":["Canada Goose","Canada Goose jacket","Canada Goose coats"],"tier":"waddle"},
+        {"id":"foco","display":"FoCo","aliases":["Fake Homecoming","Fake HoCo"],"tier":"honk"},
+        {"id":"broughdale","display":"Broughdale","aliases":["Broughdale Avenue","Broughdale Ave"],"tier":"honk"},
+        {"id":"lululemon","display":"Lululemon","aliases":["Lulu","Lululemons","Leggings","Lulu leggings"],"tier":"honk"},
+        {"id":"snobbiness","display":"Snobbiness","aliases":["Snobby","Snobs","Elitism","Elitist","Stuck up"],"tier":"honk"},
+        {"id":"ivey","display":"Ivey","aliases":["Ivey Business School","Business school","HBA","Business kids"],"tier":"honk"},
+        {"id":"western-girl","display":"Western girl","aliases":["Western girls","girl"],"tier":"honk"},
+        {"id":"o-week","display":"O-Week","aliases":["Orientation Week","Frosh","Frosh week"],"tier":"honk"},
+        {"id":"western-bubble","display":"The Western Bubble","aliases":["The Bubble","Bubble"],"tier":"wingspan"},
+        {"id":"richmond-row","display":"Richmond Row","aliases":["Rich Row","Bars on Richmond"],"tier":"wingspan"},
+        {"id":"purple-everything","display":"Purple everything","aliases":["Purple","Purple pride","Wearing purple"],"tier":"wingspan"},
+        {"id":"purple-fest","display":"Purple Fest","aliases":["Purplefest"],"tier":"wingspan"},
+        {"id":"geese","display":"Geese","aliases":["Goose","Goose attacks","Geese attacks"],"tier":"wingspan"},
+        {"id":"pretty-campus","display":"Pretty campus","aliases":["Beautiful campus","Nice campus","Gothic buildings"],"tier":"wingspan"},
+        {"id":"wuck-festern","display":"Wuck Festern","aliases":["Wuck Festern chant"],"tier":"golden"}
       ]
     }
   ]

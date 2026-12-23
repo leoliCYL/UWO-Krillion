@@ -1,0 +1,70 @@
+{
+  "id": "goose-encounters",
+  "prompt": "Name something a campus goose does to you on your way to class",
+  "category": "Geese",
+  "rarity": "manual",
+  "answers": [
+    { "display": "Hisses at you", "aliases": ["Hiss", "Hisses", "Hissing"], "tier": "gaggle" },
+    { "display": "Chases you", "aliases": ["Chase", "Chases", "Chasing"], "tier": "gaggle" },
+    { "display": "Honks at you", "aliases": ["Honk", "Honks", "Honking"], "tier": "gaggle" },
+    { "display": "Attacks you", "aliases": ["Attack", "Attacks", "Attacking"], "tier": "waddle" },
+    {
+      "display": "Bites you",
+      "aliases": ["Bite", "Bites", "Biting", "Nips you", "Pecks you", "Peck"],
+      "tier": "waddle"
+    },
+    {
+      "display": "Poops everywhere",
+      "aliases": ["Poop", "Poops", "Goose poop", "Droppings"],
+      "tier": "waddle"
+    },
+    {
+      "display": "Stares you down",
+      "aliases": ["Stare", "Stares", "Staring", "Death stare"],
+      "tier": "honk"
+    },
+    {
+      "display": "Blocks the path",
+      "aliases": ["Blocks your path", "Blocks the sidewalk", "Blocks the way", "Blocks you"],
+      "tier": "honk"
+    },
+    {
+      "display": "Flaps its wings",
+      "aliases": ["Flaps", "Flapping", "Spreads its wings", "Wing flap"],
+      "tier": "honk"
+    },
+    {
+      "display": "Charges at you",
+      "aliases": ["Charge", "Charging", "Runs at you"],
+      "tier": "honk"
+    },
+    {
+      "display": "Guards its nest",
+      "aliases": ["Protects its nest", "Guards the nest", "Nesting"],
+      "tier": "wingspan"
+    },
+    { "display": "Follows you", "aliases": ["Follows", "Stalks you"], "tier": "wingspan" },
+    {
+      "display": "Steals your food",
+      "aliases": ["Steals food", "Takes your food", "Eats your lunch"],
+      "tier": "wingspan"
+    },
+    {
+      "display": "Makes you late for class",
+      "aliases": ["Makes you late", "Late for class"],
+      "tier": "golden"
+    },
+    {
+      "display": "Makes you take the long way",
+      "aliases": ["Detour", "Long way around", "Makes you detour"],
+      "tier": "golden"
+    },
+    {
+      "display": "Lowers its head",
+      "aliases": ["Head down", "Stretches its neck", "Neck out"],
+      "tier": "golden"
+    },
+    { "display": "Ignores you", "aliases": ["Ignores"], "tier": "golden" },
+    { "display": "Wakes you up", "aliases": ["Wakes you", "Honks at 6am"], "tier": "golden" }
+  ]
+}

@@ -36,6 +36,23 @@ describe("content", () => {
     ["majors", "MOS", "management-and-organizational-studies"],
     ["majors", "psych", "psychology"],
     ["majors", "comp sci", "computer-science"],
+    ["campus-food", "timmies", "tim-hortons"],
+    ["campus-food", "einsteins cafe", "einsteins-cafe"],
+    ["campus-food", "grad club", "grad-club"],
+    ["campus-food", "the wave", "wave"],
+    ["campus-food", "the cove", "cove"],
+    ["oua-football", "queens", "queens"],
+    ["oua-football", "u of t", "toronto"],
+    ["oua-football", "gee gees", "ottawa"],
+    ["oua-football", "mac", "mcmaster"],
+    ["western-stereotypes", "parents money", "rich-parents"],
+    ["western-stereotypes", "canada goose", "canada-goose-jackets"],
+    ["western-stereotypes", "goose", "geese"],
+    ["western-stereotypes", "foco", "foco"],
+    ["goose-encounters", "chases", "chases-you"],
+    ["goose-encounters", "charges", "charges-at-you"],
+    ["goose-encounters", "hissing", "hisses-at-you"],
+    ["goose-encounters", "steals my food", "steals-your-food"],
   ])("%s: %j -> %s", (promptId, input, expected) => {
     expect(idOf(matcherFor(promptId).match(input))).toBe(expected);
   });
