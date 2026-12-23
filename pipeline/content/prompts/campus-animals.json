@@ -1,0 +1,103 @@
+{
+  "id": "campus-animals",
+  "prompt": "Name an animal you might spot on Western's campus",
+  "category": "Campus",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "Canada goose",
+      "aliases": ["Goose", "Geese", "Canada geese", "Canadian goose"],
+      "tier": "common"
+    },
+    {
+      "display": "Squirrel",
+      "aliases": ["Squirrels", "Black squirrel", "Black squirrels"],
+      "tier": "common"
+    },
+    {
+      "display": "Rabbit",
+      "aliases": ["Rabbits", "Bunny", "Bunnies", "Cottontail"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Raccoon",
+      "aliases": ["Raccoons", "Racoon", "Trash panda"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Duck",
+      "aliases": ["Ducks", "Mallard", "Mallards"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Chipmunk",
+      "aliases": ["Chipmunks"],
+      "tier": "rare"
+    },
+    {
+      "display": "Robin",
+      "aliases": ["Robins"],
+      "tier": "rare"
+    },
+    {
+      "display": "Skunk",
+      "aliases": ["Skunks"],
+      "tier": "rare"
+    },
+    {
+      "display": "Groundhog",
+      "aliases": ["Groundhogs", "Woodchuck"],
+      "tier": "rare"
+    },
+    {
+      "display": "Crow",
+      "aliases": ["Crows"],
+      "tier": "rare"
+    },
+    {
+      "display": "Cardinal",
+      "aliases": ["Cardinals"],
+      "tier": "rare"
+    },
+    {
+      "display": "Pigeon",
+      "aliases": ["Pigeons"],
+      "tier": "rare"
+    },
+    {
+      "display": "Deer",
+      "aliases": ["White-tailed deer"],
+      "tier": "epic"
+    },
+    {
+      "display": "Fox",
+      "aliases": ["Foxes", "Red fox"],
+      "tier": "epic"
+    },
+    {
+      "display": "Great blue heron",
+      "aliases": ["Heron", "Herons", "Blue heron"],
+      "tier": "epic"
+    },
+    {
+      "display": "Turtle",
+      "aliases": ["Turtles"],
+      "tier": "epic"
+    },
+    {
+      "display": "Hawk",
+      "aliases": ["Hawks", "Red-tailed hawk"],
+      "tier": "epic"
+    },
+    {
+      "display": "Beaver",
+      "aliases": ["Beavers"],
+      "tier": "epic"
+    },
+    {
+      "display": "Coyote",
+      "aliases": ["Coyotes"],
+      "tier": "legendary"
+    }
+  ]
+}

@@ -44,11 +44,15 @@
       "aliases": ["uOttawa", "Ottawa Gee-Gees", "Gee-Gees", "Gee Gees", "University of Ottawa"],
       "tier": "epic"
     },
-    { "display": "York", "aliases": ["York Lions", "York University"], "tier": "epic" },
+    {
+      "display": "York",
+      "aliases": ["York Lions", "York University"],
+      "tier": "epic"
+    },
     {
       "display": "Carleton",
       "aliases": ["Carleton Ravens", "Ravens", "Carleton University"],
-      "tier": "epic"
+      "tier": "legendary"
     }
   ]
 }

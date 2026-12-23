@@ -4,10 +4,26 @@
   "category": "Geese",
   "rarity": "manual",
   "answers": [
-    { "display": "Hisses at you", "aliases": ["Hiss", "Hisses", "Hissing"], "tier": "common" },
-    { "display": "Chases you", "aliases": ["Chase", "Chases", "Chasing"], "tier": "common" },
-    { "display": "Honks at you", "aliases": ["Honk", "Honks", "Honking"], "tier": "common" },
-    { "display": "Attacks you", "aliases": ["Attack", "Attacks", "Attacking"], "tier": "uncommon" },
+    {
+      "display": "Hisses at you",
+      "aliases": ["Hiss", "Hisses", "Hissing"],
+      "tier": "common"
+    },
+    {
+      "display": "Chases you",
+      "aliases": ["Chase", "Chases", "Chasing"],
+      "tier": "common"
+    },
+    {
+      "display": "Honks at you",
+      "aliases": ["Honk", "Honks", "Honking"],
+      "tier": "common"
+    },
+    {
+      "display": "Attacks you",
+      "aliases": ["Attack", "Attacks", "Attacking"],
+      "tier": "uncommon"
+    },
     {
       "display": "Bites you",
       "aliases": ["Bite", "Bites", "Biting", "Nips you", "Pecks you", "Peck"],
@@ -43,7 +59,11 @@
       "aliases": ["Protects its nest", "Guards the nest", "Nesting"],
       "tier": "epic"
     },
-    { "display": "Follows you", "aliases": ["Follows", "Stalks you"], "tier": "epic" },
+    {
+      "display": "Follows you",
+      "aliases": ["Follows", "Stalks you"],
+      "tier": "epic"
+    },
     {
       "display": "Steals your food",
       "aliases": ["Steals food", "Takes your food", "Eats your lunch"],
@@ -52,19 +72,27 @@
     {
       "display": "Makes you late for class",
       "aliases": ["Makes you late", "Late for class"],
-      "tier": "legendary"
+      "tier": "epic"
     },
     {
       "display": "Makes you take the long way",
       "aliases": ["Detour", "Long way around", "Makes you detour"],
-      "tier": "legendary"
+      "tier": "epic"
     },
     {
       "display": "Lowers its head",
       "aliases": ["Head down", "Stretches its neck", "Neck out"],
+      "tier": "epic"
+    },
+    {
+      "display": "Ignores you",
+      "aliases": ["Ignores"],
       "tier": "legendary"
     },
-    { "display": "Ignores you", "aliases": ["Ignores"], "tier": "legendary" },
-    { "display": "Wakes you up", "aliases": ["Wakes you", "Honks at 6am"], "tier": "legendary" }
+    {
+      "display": "Wakes you up",
+      "aliases": ["Wakes you", "Honks at 6am"],
+      "tier": "epic"
+    }
   ]
 }

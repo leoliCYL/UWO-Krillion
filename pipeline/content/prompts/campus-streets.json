@@ -1,0 +1,78 @@
+{
+  "id": "campus-streets",
+  "prompt": "Name a street on or right beside Western's campus",
+  "category": "Campus",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "Richmond Street",
+      "aliases": ["Richmond", "Richmond St"],
+      "tier": "common"
+    },
+    {
+      "display": "Western Road",
+      "aliases": ["Western Rd"],
+      "tier": "common"
+    },
+    {
+      "display": "Sarnia Road",
+      "aliases": ["Sarnia Rd"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Broughdale Avenue",
+      "aliases": ["Broughdale", "Broughdale Ave", "Brough"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Windermere Road",
+      "aliases": ["Windermere", "Windermere Rd"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Huron Street",
+      "aliases": ["Huron St"],
+      "tier": "rare"
+    },
+    {
+      "display": "Oxford Street",
+      "aliases": ["Oxford St"],
+      "tier": "rare"
+    },
+    {
+      "display": "University Drive",
+      "aliases": ["University Dr"],
+      "tier": "rare"
+    },
+    {
+      "display": "Platts Lane",
+      "aliases": ["Platts"],
+      "tier": "rare"
+    },
+    {
+      "display": "Epworth Avenue",
+      "aliases": ["Epworth", "Epworth Ave"],
+      "tier": "epic"
+    },
+    {
+      "display": "Philip Aziz Avenue",
+      "aliases": ["Philip Aziz", "Philip Aziz Ave"],
+      "tier": "epic"
+    },
+    {
+      "display": "Lambton Drive",
+      "aliases": ["Lambton Dr"],
+      "tier": "epic"
+    },
+    {
+      "display": "Elgin Drive",
+      "aliases": ["Elgin Dr"],
+      "tier": "epic"
+    },
+    {
+      "display": "Perth Drive",
+      "aliases": ["Perth Dr"],
+      "tier": "legendary"
+    }
+  ]
+}

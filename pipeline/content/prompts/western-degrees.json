@@ -1,0 +1,128 @@
+{
+  "id": "western-degrees",
+  "prompt": "Name a degree Western awards (letters are fine)",
+  "category": "Academics",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "BA",
+      "aliases": ["Bachelor of Arts", "Honours BA"],
+      "tier": "common"
+    },
+    {
+      "display": "BSc",
+      "aliases": ["Bachelor of Science", "Honours BSc"],
+      "tier": "common"
+    },
+    {
+      "display": "MBA",
+      "aliases": ["Master of Business Administration"],
+      "tier": "common"
+    },
+    {
+      "display": "PhD",
+      "aliases": ["Doctor of Philosophy", "Doctorate"],
+      "tier": "common"
+    },
+    {
+      "display": "HBA",
+      "aliases": ["Honours Business Administration"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "BMOS",
+      "aliases": ["Bachelor of Management and Organizational Studies"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "MD",
+      "aliases": ["Doctor of Medicine"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "BHSc",
+      "aliases": ["Bachelor of Health Sciences", "Health Sci"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "MSc",
+      "aliases": ["Master of Science"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "MA",
+      "aliases": ["Master of Arts"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "BESc",
+      "aliases": ["Bachelor of Engineering Science", "Engineering degree"],
+      "tier": "rare"
+    },
+    {
+      "display": "JD",
+      "aliases": ["Juris Doctor", "Law degree"],
+      "tier": "rare"
+    },
+    {
+      "display": "DDS",
+      "aliases": ["Doctor of Dental Surgery", "Dentistry degree"],
+      "tier": "rare"
+    },
+    {
+      "display": "BMus",
+      "aliases": ["Bachelor of Music"],
+      "tier": "rare"
+    },
+    {
+      "display": "BEd",
+      "aliases": ["Bachelor of Education"],
+      "tier": "rare"
+    },
+    {
+      "display": "BScN",
+      "aliases": ["Bachelor of Science in Nursing", "Nursing degree"],
+      "tier": "rare"
+    },
+    {
+      "display": "BFA",
+      "aliases": ["Bachelor of Fine Arts"],
+      "tier": "epic"
+    },
+    {
+      "display": "MEng",
+      "aliases": ["Master of Engineering"],
+      "tier": "epic"
+    },
+    {
+      "display": "MPH",
+      "aliases": ["Master of Public Health"],
+      "tier": "epic"
+    },
+    {
+      "display": "MLIS",
+      "aliases": ["Master of Library and Information Science"],
+      "tier": "epic"
+    },
+    {
+      "display": "MSW",
+      "aliases": ["Master of Social Work"],
+      "tier": "epic"
+    },
+    {
+      "display": "BSW",
+      "aliases": ["Bachelor of Social Work"],
+      "tier": "epic"
+    },
+    {
+      "display": "MPA",
+      "aliases": ["Master of Public Administration"],
+      "tier": "epic"
+    },
+    {
+      "display": "MDiv",
+      "aliases": ["Master of Divinity"],
+      "tier": "legendary"
+    }
+  ]
+}

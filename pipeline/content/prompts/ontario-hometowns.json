@@ -1,0 +1,234 @@
+{
+  "id": "ontario-hometowns",
+  "prompt": "Name an Ontario city a Western student might be from",
+  "category": "Ontario",
+  "rarity": "popularity",
+  "popularitySource": "Statistics Canada 2021 Census populations, rounded to the nearest thousand.",
+  "answers": [
+    {
+      "display": "Toronto",
+      "aliases": ["The 6ix", "The Six", "T.O."],
+      "popularity": 2794000
+    },
+    {
+      "display": "Ottawa",
+      "aliases": [],
+      "popularity": 1017000
+    },
+    {
+      "display": "Mississauga",
+      "aliases": ["Sauga"],
+      "popularity": 718000
+    },
+    {
+      "display": "Brampton",
+      "aliases": [],
+      "popularity": 656000
+    },
+    {
+      "display": "Hamilton",
+      "aliases": [],
+      "popularity": 569000
+    },
+    {
+      "display": "London",
+      "aliases": ["London Ontario"],
+      "popularity": 422000
+    },
+    {
+      "display": "Markham",
+      "aliases": [],
+      "popularity": 339000
+    },
+    {
+      "display": "Vaughan",
+      "aliases": [],
+      "popularity": 323000
+    },
+    {
+      "display": "Kitchener",
+      "aliases": [],
+      "popularity": 257000
+    },
+    {
+      "display": "Windsor",
+      "aliases": [],
+      "popularity": 230000
+    },
+    {
+      "display": "Oakville",
+      "aliases": [],
+      "popularity": 214000
+    },
+    {
+      "display": "Richmond Hill",
+      "aliases": [],
+      "popularity": 202000
+    },
+    {
+      "display": "Burlington",
+      "aliases": [],
+      "popularity": 187000
+    },
+    {
+      "display": "Oshawa",
+      "aliases": [],
+      "popularity": 175000
+    },
+    {
+      "display": "Greater Sudbury",
+      "aliases": ["Sudbury"],
+      "popularity": 166000
+    },
+    {
+      "display": "Barrie",
+      "aliases": [],
+      "popularity": 148000
+    },
+    {
+      "display": "Guelph",
+      "aliases": [],
+      "popularity": 144000
+    },
+    {
+      "display": "Cambridge",
+      "aliases": [],
+      "popularity": 138000
+    },
+    {
+      "display": "Whitby",
+      "aliases": [],
+      "popularity": 139000
+    },
+    {
+      "display": "St. Catharines",
+      "aliases": ["St Catharines"],
+      "popularity": 137000
+    },
+    {
+      "display": "Milton",
+      "aliases": [],
+      "popularity": 133000
+    },
+    {
+      "display": "Kingston",
+      "aliases": [],
+      "popularity": 132000
+    },
+    {
+      "display": "Ajax",
+      "aliases": [],
+      "popularity": 127000
+    },
+    {
+      "display": "Waterloo",
+      "aliases": [],
+      "popularity": 121000
+    },
+    {
+      "display": "Thunder Bay",
+      "aliases": [],
+      "popularity": 109000
+    },
+    {
+      "display": "Brantford",
+      "aliases": [],
+      "popularity": 105000
+    },
+    {
+      "display": "Chatham-Kent",
+      "aliases": ["Chatham"],
+      "popularity": 104000
+    },
+    {
+      "display": "Pickering",
+      "aliases": [],
+      "popularity": 99000
+    },
+    {
+      "display": "Niagara Falls",
+      "aliases": [],
+      "popularity": 94000
+    },
+    {
+      "display": "Newmarket",
+      "aliases": [],
+      "popularity": 88000
+    },
+    {
+      "display": "Peterborough",
+      "aliases": [],
+      "popularity": 84000
+    },
+    {
+      "display": "Sarnia",
+      "aliases": [],
+      "popularity": 72000
+    },
+    {
+      "display": "Sault Ste. Marie",
+      "aliases": ["Sault Ste Marie", "The Soo"],
+      "popularity": 72000
+    },
+    {
+      "display": "Halton Hills",
+      "aliases": ["Georgetown"],
+      "popularity": 63000
+    },
+    {
+      "display": "Aurora",
+      "aliases": [],
+      "popularity": 62000
+    },
+    {
+      "display": "Belleville",
+      "aliases": [],
+      "popularity": 55000
+    },
+    {
+      "display": "North Bay",
+      "aliases": [],
+      "popularity": 53000
+    },
+    {
+      "display": "Cornwall",
+      "aliases": [],
+      "popularity": 48000
+    },
+    {
+      "display": "Woodstock",
+      "aliases": [],
+      "popularity": 47000
+    },
+    {
+      "display": "St. Thomas",
+      "aliases": ["St Thomas"],
+      "popularity": 43000
+    },
+    {
+      "display": "Stratford",
+      "aliases": [],
+      "popularity": 33000
+    },
+    {
+      "display": "Orillia",
+      "aliases": [],
+      "popularity": 33000
+    },
+    {
+      "display": "Collingwood",
+      "aliases": [],
+      "popularity": 25000
+    },
+    {
+      "display": "Owen Sound",
+      "aliases": [],
+      "popularity": 22000
+    },
+    {
+      "display": "Goderich",
+      "aliases": [],
+      "popularity": 8000
+    }
+  ]
+}

@@ -4,30 +4,110 @@
   "category": "Athletics",
   "rarity": "manual",
   "answers": [
-    { "display": "Football", "aliases": ["Mustangs Football"], "tier": "common" },
-    { "display": "Hockey", "aliases": ["Ice Hockey"], "tier": "common" },
-    { "display": "Basketball", "aliases": [], "tier": "common" },
-    { "display": "Soccer", "aliases": [], "tier": "uncommon" },
-    { "display": "Volleyball", "aliases": [], "tier": "uncommon" },
-    { "display": "Rugby", "aliases": [], "tier": "rare" },
-    { "display": "Rowing", "aliases": ["Crew"], "tier": "rare" },
-    { "display": "Swimming", "aliases": ["Swim"], "tier": "rare" },
+    {
+      "display": "Football",
+      "aliases": ["Mustangs Football"],
+      "tier": "common"
+    },
+    {
+      "display": "Hockey",
+      "aliases": ["Ice Hockey"],
+      "tier": "common"
+    },
+    {
+      "display": "Basketball",
+      "aliases": [],
+      "tier": "common"
+    },
+    {
+      "display": "Soccer",
+      "aliases": [],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Volleyball",
+      "aliases": [],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Rugby",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Rowing",
+      "aliases": ["Crew"],
+      "tier": "rare"
+    },
+    {
+      "display": "Swimming",
+      "aliases": ["Swim"],
+      "tier": "rare"
+    },
     {
       "display": "Track and Field",
       "aliases": ["Track", "Athletics", "Track & Field"],
       "tier": "rare"
     },
-    { "display": "Baseball", "aliases": [], "tier": "rare" },
-    { "display": "Cross Country", "aliases": ["XC", "Cross Country Running"], "tier": "epic" },
-    { "display": "Wrestling", "aliases": [], "tier": "epic" },
-    { "display": "Golf", "aliases": [], "tier": "epic" },
-    { "display": "Curling", "aliases": [], "tier": "epic" },
-    { "display": "Tennis", "aliases": [], "tier": "epic" },
-    { "display": "Badminton", "aliases": [], "tier": "epic" },
-    { "display": "Field Hockey", "aliases": [], "tier": "epic" },
-    { "display": "Fencing", "aliases": [], "tier": "legendary" },
-    { "display": "Figure Skating", "aliases": [], "tier": "legendary" },
-    { "display": "Water Polo", "aliases": [], "tier": "legendary" },
-    { "display": "Lacrosse", "aliases": [], "tier": "legendary" }
+    {
+      "display": "Baseball",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Cross Country",
+      "aliases": ["XC", "Cross Country Running"],
+      "tier": "epic"
+    },
+    {
+      "display": "Wrestling",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Golf",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Curling",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Tennis",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Badminton",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Field Hockey",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Fencing",
+      "aliases": [],
+      "tier": "legendary"
+    },
+    {
+      "display": "Figure Skating",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Water Polo",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Lacrosse",
+      "aliases": [],
+      "tier": "epic"
+    }
   ]
 }

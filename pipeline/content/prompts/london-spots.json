@@ -4,49 +4,125 @@
   "category": "London",
   "rarity": "manual",
   "answers": [
-    { "display": "Richmond Row", "aliases": ["Richmond"], "tier": "common" },
+    {
+      "display": "Richmond Row",
+      "aliases": ["Richmond"],
+      "tier": "common"
+    },
     {
       "display": "Masonville Place",
       "aliases": ["Masonville", "Masonville Mall"],
       "tier": "common"
     },
-    { "display": "Downtown London", "aliases": ["Downtown"], "tier": "uncommon" },
-    { "display": "Thames River", "aliases": ["Thames", "The Thames"], "tier": "uncommon" },
+    {
+      "display": "Downtown London",
+      "aliases": ["Downtown"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Thames River",
+      "aliases": ["Thames", "The Thames"],
+      "tier": "uncommon"
+    },
     {
       "display": "Canada Life Place",
       "aliases": ["Budweiser Gardens", "Bud Gardens", "John Labatt Centre", "JLC"],
       "tier": "uncommon"
     },
-    { "display": "Victoria Park", "aliases": [], "tier": "uncommon" },
-    { "display": "Gibbons Park", "aliases": ["Gibbons"], "tier": "rare" },
-    { "display": "Covent Garden Market", "aliases": ["Covent Garden"], "tier": "rare" },
-    { "display": "Springbank Park", "aliases": ["Springbank"], "tier": "rare" },
-    { "display": "Western Fair District", "aliases": ["Western Fair"], "tier": "rare" },
+    {
+      "display": "Victoria Park",
+      "aliases": [],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Gibbons Park",
+      "aliases": ["Gibbons"],
+      "tier": "rare"
+    },
+    {
+      "display": "Covent Garden Market",
+      "aliases": ["Covent Garden"],
+      "tier": "rare"
+    },
+    {
+      "display": "Springbank Park",
+      "aliases": ["Springbank"],
+      "tier": "rare"
+    },
+    {
+      "display": "Western Fair District",
+      "aliases": ["Western Fair"],
+      "tier": "rare"
+    },
     {
       "display": "Broughdale",
       "aliases": ["Broughdale Avenue", "Broughdale Ave"],
       "tier": "rare"
     },
-    { "display": "Dundas Place", "aliases": ["Dundas Street"], "tier": "rare" },
-    { "display": "White Oaks Mall", "aliases": ["White Oaks"], "tier": "epic" },
-    { "display": "Storybook Gardens", "aliases": ["Storybook"], "tier": "epic" },
-    { "display": "Old North", "aliases": [], "tier": "epic" },
-    { "display": "Old South", "aliases": [], "tier": "epic" },
-    { "display": "Wortley Village", "aliases": ["Wortley"], "tier": "epic" },
-    { "display": "Museum London", "aliases": [], "tier": "epic" },
-    { "display": "Grand Theatre", "aliases": ["The Grand"], "tier": "epic" },
-    { "display": "Labatt Brewery", "aliases": ["Labatt Brewery London"], "tier": "epic" },
+    {
+      "display": "Dundas Place",
+      "aliases": ["Dundas Street"],
+      "tier": "rare"
+    },
+    {
+      "display": "White Oaks Mall",
+      "aliases": ["White Oaks"],
+      "tier": "epic"
+    },
+    {
+      "display": "Storybook Gardens",
+      "aliases": ["Storybook"],
+      "tier": "epic"
+    },
+    {
+      "display": "Old North",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Old South",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Wortley Village",
+      "aliases": ["Wortley"],
+      "tier": "epic"
+    },
+    {
+      "display": "Museum London",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Grand Theatre",
+      "aliases": ["The Grand"],
+      "tier": "epic"
+    },
+    {
+      "display": "Labatt Brewery",
+      "aliases": ["Labatt Brewery London"],
+      "tier": "epic"
+    },
     {
       "display": "Fanshawe Conservation Area",
       "aliases": ["Fanshawe Lake", "Fanshawe Dam"],
       "tier": "epic"
     },
-    { "display": "Eldon House", "aliases": [], "tier": "legendary" },
+    {
+      "display": "Eldon House",
+      "aliases": [],
+      "tier": "legendary"
+    },
     {
       "display": "Banting House",
       "aliases": ["Banting House National Historic Site"],
-      "tier": "legendary"
+      "tier": "epic"
     },
-    { "display": "Boler Mountain", "aliases": ["Boler"], "tier": "legendary" }
+    {
+      "display": "Boler Mountain",
+      "aliases": ["Boler"],
+      "tier": "epic"
+    }
   ]
 }

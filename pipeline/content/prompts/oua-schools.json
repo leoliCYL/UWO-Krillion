@@ -1,0 +1,103 @@
+{
+  "id": "oua-schools",
+  "prompt": "Name a school the Mustangs play against in the OUA",
+  "category": "Mustangs",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "Queen's",
+      "aliases": ["Queens", "Queen's University", "Queen's Gaels", "Gaels"],
+      "tier": "common"
+    },
+    {
+      "display": "McMaster",
+      "aliases": ["Mac", "McMaster University", "Marauders"],
+      "tier": "common"
+    },
+    {
+      "display": "Wilfrid Laurier",
+      "aliases": ["Laurier", "WLU", "Golden Hawks"],
+      "tier": "common"
+    },
+    {
+      "display": "Waterloo",
+      "aliases": ["UW", "University of Waterloo", "UWaterloo", "Warriors"],
+      "tier": "common"
+    },
+    {
+      "display": "University of Toronto",
+      "aliases": ["U of T", "UofT", "Toronto", "Varsity Blues"],
+      "tier": "common"
+    },
+    {
+      "display": "Guelph",
+      "aliases": ["University of Guelph", "Gryphons"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "York",
+      "aliases": ["York University", "Lions"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Ottawa",
+      "aliases": ["uOttawa", "University of Ottawa", "Gee-Gees", "Gee Gees"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Carleton",
+      "aliases": ["Carleton University", "Ravens"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Windsor",
+      "aliases": ["University of Windsor", "Lancers"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Brock",
+      "aliases": ["Brock University", "Badgers"],
+      "tier": "rare"
+    },
+    {
+      "display": "Toronto Metropolitan",
+      "aliases": ["TMU", "Ryerson", "Toronto Metropolitan University", "Bold"],
+      "tier": "rare"
+    },
+    {
+      "display": "Ontario Tech",
+      "aliases": ["Ontario Tech University", "UOIT", "Ridgebacks"],
+      "tier": "rare"
+    },
+    {
+      "display": "Trent",
+      "aliases": ["Trent University", "Excalibur"],
+      "tier": "epic"
+    },
+    {
+      "display": "Lakehead",
+      "aliases": ["Lakehead University", "Thunderwolves"],
+      "tier": "epic"
+    },
+    {
+      "display": "Laurentian",
+      "aliases": ["Laurentian University", "Voyageurs"],
+      "tier": "epic"
+    },
+    {
+      "display": "Nipissing",
+      "aliases": ["Nipissing University", "Lakers"],
+      "tier": "epic"
+    },
+    {
+      "display": "Royal Military College",
+      "aliases": ["RMC", "Paladins"],
+      "tier": "epic"
+    },
+    {
+      "display": "Algoma",
+      "aliases": ["Algoma University", "Thunderbirds"],
+      "tier": "legendary"
+    }
+  ]
+}

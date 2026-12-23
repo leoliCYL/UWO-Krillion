@@ -1,0 +1,113 @@
+{
+  "id": "ontario-sports-teams",
+  "prompt": "Name a pro or major junior sports team from Ontario",
+  "category": "Sports",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "Toronto Maple Leafs",
+      "aliases": ["Maple Leafs", "Leafs"],
+      "tier": "common"
+    },
+    {
+      "display": "Toronto Raptors",
+      "aliases": ["Raptors"],
+      "tier": "common"
+    },
+    {
+      "display": "Toronto Blue Jays",
+      "aliases": ["Blue Jays", "Jays"],
+      "tier": "common"
+    },
+    {
+      "display": "London Knights",
+      "aliases": ["Knights"],
+      "tier": "common"
+    },
+    {
+      "display": "Ottawa Senators",
+      "aliases": ["Senators", "Sens"],
+      "tier": "common"
+    },
+    {
+      "display": "Toronto FC",
+      "aliases": ["TFC"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Toronto Argonauts",
+      "aliases": ["Argonauts", "Argos"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Hamilton Tiger-Cats",
+      "aliases": ["Tiger-Cats", "Tiger Cats", "Ticats"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Ottawa Redblacks",
+      "aliases": ["Redblacks"],
+      "tier": "rare"
+    },
+    {
+      "display": "Toronto Marlies",
+      "aliases": ["Marlies"],
+      "tier": "rare"
+    },
+    {
+      "display": "Toronto Sceptres",
+      "aliases": ["Sceptres"],
+      "tier": "rare"
+    },
+    {
+      "display": "Ottawa Charge",
+      "aliases": ["Charge"],
+      "tier": "rare"
+    },
+    {
+      "display": "Toronto Tempo",
+      "aliases": ["Tempo"],
+      "tier": "rare"
+    },
+    {
+      "display": "Toronto Rock",
+      "aliases": ["Rock"],
+      "tier": "epic"
+    },
+    {
+      "display": "Raptors 905",
+      "aliases": ["905"],
+      "tier": "epic"
+    },
+    {
+      "display": "Forge FC",
+      "aliases": ["Forge"],
+      "tier": "epic"
+    },
+    {
+      "display": "Atlético Ottawa",
+      "aliases": ["Atletico Ottawa"],
+      "tier": "epic"
+    },
+    {
+      "display": "Ottawa 67's",
+      "aliases": ["67's", "67s", "Ottawa 67s"],
+      "tier": "epic"
+    },
+    {
+      "display": "Belleville Senators",
+      "aliases": ["B-Sens"],
+      "tier": "epic"
+    },
+    {
+      "display": "Kitchener Rangers",
+      "aliases": ["Rangers"],
+      "tier": "epic"
+    },
+    {
+      "display": "London Majors",
+      "aliases": ["Majors"],
+      "tier": "legendary"
+    }
+  ]
+}

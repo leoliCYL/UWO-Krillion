@@ -4,78 +4,250 @@
   "category": "Academics",
   "rarity": "manual",
   "answers": [
-    { "display": "Psychology", "aliases": ["Psych"], "tier": "common" },
+    {
+      "display": "Psychology",
+      "aliases": ["Psych"],
+      "tier": "common"
+    },
     {
       "display": "Management and Organizational Studies",
       "aliases": ["MOS", "Management & Organizational Studies"],
       "tier": "common"
     },
-    { "display": "Biology", "aliases": ["Bio"], "tier": "common" },
-    { "display": "Medical Sciences", "aliases": ["Med Sci", "MedSci"], "tier": "uncommon" },
-    { "display": "Business", "aliases": ["Business Administration", "HBA"], "tier": "common" },
-    { "display": "Engineering", "aliases": [], "tier": "common" },
-    { "display": "Kinesiology", "aliases": ["Kin"], "tier": "uncommon" },
-    { "display": "Economics", "aliases": ["Econ"], "tier": "uncommon" },
-    { "display": "Computer Science", "aliases": ["CS", "Comp Sci", "CompSci"], "tier": "uncommon" },
-    { "display": "Health Sciences", "aliases": ["Health Sci"], "tier": "uncommon" },
+    {
+      "display": "Biology",
+      "aliases": ["Bio"],
+      "tier": "common"
+    },
+    {
+      "display": "Medical Sciences",
+      "aliases": ["Med Sci", "MedSci"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Business",
+      "aliases": ["Business Administration", "HBA"],
+      "tier": "common"
+    },
+    {
+      "display": "Engineering",
+      "aliases": [],
+      "tier": "common"
+    },
+    {
+      "display": "Kinesiology",
+      "aliases": ["Kin"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Economics",
+      "aliases": ["Econ"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Computer Science",
+      "aliases": ["CS", "Comp Sci", "CompSci"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Health Sciences",
+      "aliases": ["Health Sci"],
+      "tier": "uncommon"
+    },
     {
       "display": "Political Science",
       "aliases": ["Poli Sci", "PoliSci", "Politics"],
       "tier": "uncommon"
     },
-    { "display": "English", "aliases": ["English Language and Literature"], "tier": "uncommon" },
-    { "display": "History", "aliases": [], "tier": "uncommon" },
-    { "display": "Nursing", "aliases": [], "tier": "uncommon" },
-    { "display": "Mathematics", "aliases": ["Math", "Maths"], "tier": "rare" },
-    { "display": "Chemistry", "aliases": ["Chem"], "tier": "rare" },
-    { "display": "Physics", "aliases": [], "tier": "rare" },
-    { "display": "Philosophy", "aliases": [], "tier": "rare" },
-    { "display": "Sociology", "aliases": [], "tier": "rare" },
-    { "display": "Music", "aliases": [], "tier": "rare" },
-    { "display": "Biochemistry", "aliases": ["Biochem"], "tier": "rare" },
-    { "display": "Neuroscience", "aliases": ["Neuro"], "tier": "rare" },
-    { "display": "Statistics", "aliases": ["Stats"], "tier": "rare" },
-    { "display": "Actuarial Science", "aliases": ["Actuarial", "Act Sci"], "tier": "rare" },
+    {
+      "display": "English",
+      "aliases": ["English Language and Literature"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "History",
+      "aliases": [],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Nursing",
+      "aliases": [],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Mathematics",
+      "aliases": ["Math", "Maths"],
+      "tier": "rare"
+    },
+    {
+      "display": "Chemistry",
+      "aliases": ["Chem"],
+      "tier": "rare"
+    },
+    {
+      "display": "Physics",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Philosophy",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Sociology",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Music",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Biochemistry",
+      "aliases": ["Biochem"],
+      "tier": "rare"
+    },
+    {
+      "display": "Neuroscience",
+      "aliases": ["Neuro"],
+      "tier": "rare"
+    },
+    {
+      "display": "Statistics",
+      "aliases": ["Stats"],
+      "tier": "rare"
+    },
+    {
+      "display": "Actuarial Science",
+      "aliases": ["Actuarial", "Act Sci"],
+      "tier": "rare"
+    },
     {
       "display": "Media, Information and Technoculture",
       "aliases": ["MIT", "Media Information and Technoculture"],
       "tier": "rare"
     },
-    { "display": "Criminology", "aliases": [], "tier": "rare" },
-    { "display": "Anthropology", "aliases": ["Anthro"], "tier": "epic" },
-    { "display": "Geography", "aliases": [], "tier": "epic" },
+    {
+      "display": "Criminology",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Anthropology",
+      "aliases": ["Anthro"],
+      "tier": "epic"
+    },
+    {
+      "display": "Geography",
+      "aliases": [],
+      "tier": "epic"
+    },
     {
       "display": "Environmental Science",
       "aliases": ["Enviro Sci", "Environmental Sciences"],
       "tier": "epic"
     },
-    { "display": "Earth Sciences", "aliases": ["Earth Science"], "tier": "epic" },
-    { "display": "Geology", "aliases": [], "tier": "epic" },
-    { "display": "French", "aliases": ["French Studies"], "tier": "epic" },
-    { "display": "Spanish", "aliases": [], "tier": "epic" },
-    { "display": "German", "aliases": [], "tier": "epic" },
-    { "display": "Linguistics", "aliases": [], "tier": "epic" },
-    { "display": "Film Studies", "aliases": ["Film"], "tier": "epic" },
-    { "display": "Visual Arts", "aliases": ["Studio Art"], "tier": "epic" },
-    { "display": "Astronomy", "aliases": [], "tier": "epic" },
-    { "display": "Pharmacology", "aliases": [], "tier": "epic" },
-    { "display": "Physiology", "aliases": [], "tier": "epic" },
+    {
+      "display": "Earth Sciences",
+      "aliases": ["Earth Science"],
+      "tier": "epic"
+    },
+    {
+      "display": "Geology",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "French",
+      "aliases": ["French Studies"],
+      "tier": "epic"
+    },
+    {
+      "display": "Spanish",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "German",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Linguistics",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Film Studies",
+      "aliases": ["Film"],
+      "tier": "epic"
+    },
+    {
+      "display": "Visual Arts",
+      "aliases": ["Studio Art"],
+      "tier": "epic"
+    },
+    {
+      "display": "Astronomy",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Pharmacology",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Physiology",
+      "aliases": [],
+      "tier": "epic"
+    },
     {
       "display": "Microbiology and Immunology",
       "aliases": ["Microbiology", "Immunology"],
       "tier": "epic"
     },
-    { "display": "Creative Writing", "aliases": [], "tier": "epic" },
-    { "display": "Social Work", "aliases": [], "tier": "epic" },
-    { "display": "Religious Studies", "aliases": [], "tier": "epic" },
-    { "display": "Foods and Nutrition", "aliases": ["Nutrition"], "tier": "epic" },
-    { "display": "Classical Studies", "aliases": ["Classics"], "tier": "legendary" },
-    { "display": "Indigenous Studies", "aliases": [], "tier": "legendary" },
+    {
+      "display": "Creative Writing",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Social Work",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Religious Studies",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Foods and Nutrition",
+      "aliases": ["Nutrition"],
+      "tier": "epic"
+    },
+    {
+      "display": "Classical Studies",
+      "aliases": ["Classics"],
+      "tier": "legendary"
+    },
+    {
+      "display": "Indigenous Studies",
+      "aliases": [],
+      "tier": "epic"
+    },
     {
       "display": "Gender, Sexuality and Women's Studies",
       "aliases": ["Women's Studies", "Gender Studies"],
-      "tier": "legendary"
+      "tier": "epic"
     },
-    { "display": "Theatre Studies", "aliases": ["Theatre"], "tier": "legendary" }
+    {
+      "display": "Theatre Studies",
+      "aliases": ["Theatre"],
+      "tier": "epic"
+    }
   ]
 }

@@ -1,0 +1,128 @@
+{
+  "id": "london-neighbourhoods",
+  "prompt": "Name a London, Ontario neighbourhood",
+  "category": "London",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "Downtown",
+      "aliases": ["Downtown London", "Core"],
+      "tier": "common"
+    },
+    {
+      "display": "Old North",
+      "aliases": [],
+      "tier": "common"
+    },
+    {
+      "display": "Masonville",
+      "aliases": [],
+      "tier": "common"
+    },
+    {
+      "display": "Byron",
+      "aliases": [],
+      "tier": "common"
+    },
+    {
+      "display": "Wortley Village",
+      "aliases": ["Wortley", "Old South Village"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Old East Village",
+      "aliases": ["OEV", "Old East"],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Hyde Park",
+      "aliases": [],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Lambeth",
+      "aliases": [],
+      "tier": "uncommon"
+    },
+    {
+      "display": "White Oaks",
+      "aliases": [],
+      "tier": "uncommon"
+    },
+    {
+      "display": "Old South",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Westmount",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Oakridge",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Sunningdale",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "Argyle",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "SoHo",
+      "aliases": ["South of Horton"],
+      "tier": "rare"
+    },
+    {
+      "display": "Huron Heights",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Stoneybrook",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Northridge",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Uplands",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Woodfield",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Blackfriars",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Glen Cairn",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Pond Mills",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "Fox Hollow",
+      "aliases": [],
+      "tier": "legendary"
+    }
+  ]
+}

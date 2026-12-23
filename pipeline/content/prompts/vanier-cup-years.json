@@ -1,0 +1,48 @@
+{
+  "id": "vanier-cup-years",
+  "prompt": "Name a year the Western Mustangs won the Vanier Cup",
+  "category": "Mustangs",
+  "rarity": "manual",
+  "answers": [
+    {
+      "display": "2021",
+      "aliases": [],
+      "tier": "common"
+    },
+    {
+      "display": "2017",
+      "aliases": [],
+      "tier": "common"
+    },
+    {
+      "display": "1994",
+      "aliases": [],
+      "tier": "uncommon"
+    },
+    {
+      "display": "1989",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "1977",
+      "aliases": [],
+      "tier": "rare"
+    },
+    {
+      "display": "1976",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "1974",
+      "aliases": [],
+      "tier": "epic"
+    },
+    {
+      "display": "1971",
+      "aliases": [],
+      "tier": "legendary"
+    }
+  ]
+}
