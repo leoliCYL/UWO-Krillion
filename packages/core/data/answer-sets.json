@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "contentHash": "8757633e1c6f978a91d27e98b7d127cff034bf0f23462537961ccc53db48c905",
+  "contentHash": "b75f3b133ba03ec9b5c2111e3752a9653b9ede6c7befcfa61170b2f912497847",
   "prompts": [
     {
       "id": "campus-buildings",
@@ -287,7 +287,11 @@
         {"id":"elgin-hall","display":"Elgin Hall","aliases":["Elgin"],"tier":"honk"},
         {"id":"perth-hall","display":"Perth Hall","aliases":["Perth"],"tier":"honk"},
         {"id":"london-hall","display":"London Hall","aliases":["London"],"tier":"honk"},
-        {"id":"alumni-house","display":"Alumni House","aliases":["Alumni"],"tier":"wingspan"}
+        {"id":"lambton-hall","display":"Lambton Hall","aliases":["Lambton"],"tier":"honk"},
+        {"id":"clare-hall","display":"Clare Hall","aliases":["Clare"],"tier":"honk"},
+        {"id":"bayfield-hall","display":"Bayfield Hall","aliases":["Bayfield"],"tier":"wingspan"},
+        {"id":"alumni-house","display":"Alumni House","aliases":["Alumni"],"tier":"wingspan"},
+        {"id":"university-drive-residence","display":"University Drive Residence","aliases":["University Drive","UDR","University Drive Res"],"tier":"golden"}
       ]
     },
     {

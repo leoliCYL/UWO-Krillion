@@ -20,6 +20,14 @@
     { "display": "Elgin Hall", "aliases": ["Elgin"], "tier": "honk" },
     { "display": "Perth Hall", "aliases": ["Perth"], "tier": "honk" },
     { "display": "London Hall", "aliases": ["London"], "tier": "honk" },
-    { "display": "Alumni House", "aliases": ["Alumni"], "tier": "wingspan" }
+    { "display": "Lambton Hall", "aliases": ["Lambton"], "tier": "honk" },
+    { "display": "Clare Hall", "aliases": ["Clare"], "tier": "honk" },
+    { "display": "Bayfield Hall", "aliases": ["Bayfield"], "tier": "wingspan" },
+    { "display": "Alumni House", "aliases": ["Alumni"], "tier": "wingspan" },
+    {
+      "display": "University Drive Residence",
+      "aliases": ["University Drive", "UDR", "University Drive Res"],
+      "tier": "golden"
+    }
   ]
 }
