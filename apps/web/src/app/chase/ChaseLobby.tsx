@@ -5,16 +5,16 @@ import { useState, useSyncExternalStore } from "react";
 import {
   ROOM_CODE_LENGTH,
   ROOM_CODE_PATTERN,
-  STAMPEDE_MAX_PLAYERS,
-  STAMPEDE_NAME_MAX,
-  STAMPEDE_ROUNDS,
+  CHASE_MAX_PLAYERS,
+  CHASE_NAME_MAX,
+  CHASE_ROUNDS,
   randomRoomCode,
-} from "@darkhorse/core";
+} from "@goose/core";
 import { readName, writeName } from "@/lib/player-name";
 
 const subscribe = () => () => {};
 
-export function StampedeLobby() {
+export function ChaseLobby() {
   const router = useRouter();
   const savedName = useSyncExternalStore(subscribe, readName, () => "");
   const [nameInput, setNameInput] = useState<string | null>(null);
@@ -27,9 +27,9 @@ export function StampedeLobby() {
     <div className="stack">
       <section>
         <p className="eyebrow">Live multiplayer</p>
-        <h1>Stampede</h1>
+        <h1>Chase</h1>
         <p className="muted">
-          Up to {STAMPEDE_MAX_PLAYERS} friends, {STAMPEDE_ROUNDS} prompts, same clock. Rarer answers
+          Up to {CHASE_MAX_PLAYERS} friends, {CHASE_ROUNDS} prompts, same clock. Rarer answers
           score more, and an answer nobody else in the room gave earns a bonus.
         </p>
       </section>
@@ -42,7 +42,7 @@ export function StampedeLobby() {
           id="name"
           className="input"
           value={name}
-          maxLength={STAMPEDE_NAME_MAX}
+          maxLength={CHASE_NAME_MAX}
           placeholder="e.g. Saugeen Survivor"
           onChange={(event) => setNameInput(event.target.value)}
         />
@@ -51,7 +51,7 @@ export function StampedeLobby() {
           disabled={!nameOk}
           onClick={() => {
             writeName(name);
-            router.push(`/stampede/${randomRoomCode()}?create=1`);
+            router.push(`/chase/${randomRoomCode()}?create=1`);
           }}
         >
           Create a room
@@ -64,7 +64,7 @@ export function StampedeLobby() {
           event.preventDefault();
           if (!nameOk || !ROOM_CODE_PATTERN.test(cleanCode)) return;
           writeName(name);
-          router.push(`/stampede/${cleanCode}`);
+          router.push(`/chase/${cleanCode}`);
         }}
       >
         <label className="label" htmlFor="code">

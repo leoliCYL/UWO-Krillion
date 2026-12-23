@@ -19,7 +19,7 @@ Prompts live in `pipeline/content/prompts/<id>.json`:
   "category": "Residence",
   "rarity": "manual",
   "answers": [
-    { "display": "Saugeen-Maitland Hall", "aliases": ["Saugeen", "Sauga"], "tier": "herd" }
+    { "display": "Saugeen-Maitland Hall", "aliases": ["Saugeen", "Sauga"], "tier": "gaggle" }
   ]
 }
 ```
@@ -30,7 +30,7 @@ Prompts live in `pipeline/content/prompts/<id>.json`:
   "the", "&"/"and" and "center"/"centre" are handled automatically, and typos are forgiven by
   the matcher, so don't add misspellings.
 - **An alias must not match two answers.** `content:compile` rejects that.
-- **Tiers** (`herd`, `trotter`, `canter`, `galloper`, `darkhorse`) are your best guess at how
+- **Tiers** (`gaggle`, `waddle`, `honk`, `wingspan`, `golden`) are your best guess at how
   many players would say it. Real play data adjusts them later (`db:recalibrate`). Set
   `"locked": true` only when an answer's tier must never change automatically.
 - **People:** don't add private individuals. For prompts about professors or staff, use only
@@ -46,8 +46,8 @@ reaches players until you copy it into a prompt file yourself.
 
 ```bash
 ant auth login            # or set ANTHROPIC_API_KEY in .env
-npm run llm:suggest  -w @darkhorse/pipeline -- campus-buildings   # missing answers, aliases, doubtful entries
-npm run llm:estimate -w @darkhorse/pipeline -- campus-buildings   # rarity estimates for answers with no tier
+npm run llm:suggest  -w @goose/pipeline -- campus-buildings   # missing answers, aliases, doubtful entries
+npm run llm:estimate -w @goose/pipeline -- campus-buildings   # rarity estimates for answers with no tier
 ```
 
 `llm:suggest` writes `pipeline/content/review/<id>.suggestions.json` (gitignored).
@@ -60,7 +60,7 @@ For prompts whose answers are everyday words, set `"rarity": "wordfreq"` and run
 
 ```bash
 pip install wordfreq
-npm run wordfreq -w @darkhorse/pipeline
+npm run wordfreq -w @goose/pipeline
 npm run content:compile
 ```
 

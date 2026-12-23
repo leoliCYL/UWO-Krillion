@@ -69,7 +69,7 @@ export function pickDailyPromptIds(
   const unique = [...new Set(promptIds)].sort();
   if (unique.length === 0) return [];
   const size = Math.min(count, unique.length);
-  const order = seededShuffle(unique, hashString("dark-horse-daily-v1"));
+  const order = seededShuffle(unique, hashString("goose-climb-daily-v1"));
   const start = (dayNumber(key) * size) % order.length;
   const picked: string[] = [];
   for (let i = 0; i < size; i++) picked.push(order[(start + i) % order.length]!);

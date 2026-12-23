@@ -9,7 +9,7 @@ import {
   type AnswerSet,
   type CompiledBundle,
   type TierId,
-} from "@darkhorse/core";
+} from "@goose/core";
 import type { EstimateFile, SourcePrompt } from "./schema";
 import { slugify } from "./slug";
 import { tiersFromZipf, type ZipfTable } from "./wordfreq";
@@ -90,7 +90,7 @@ export function compileContent({ prompts, zipf, estimates }: CompileInput): Comp
         id,
         display: a.display.trim(),
         aliases,
-        tier: a.tier ?? "canter",
+        tier: a.tier ?? "honk",
         locked: a.locked,
         tierSource: "author",
       });
@@ -138,7 +138,7 @@ export function compileContent({ prompts, zipf, estimates }: CompileInput): Comp
         : null;
     if (source.rarity === "wordfreq" && !wordfreqTiers) {
       warnings.push(
-        `${where}: rarity is "wordfreq" but wordfreq.tsv is missing terms; run \`npm run wordfreq -w @darkhorse/pipeline\`. Using author tiers.`,
+        `${where}: rarity is "wordfreq" but wordfreq.tsv is missing terms; run \`npm run wordfreq -w @goose/pipeline\`. Using author tiers.`,
       );
     }
     const estimate = estimates?.get(source.id);
@@ -161,11 +161,11 @@ export function compileContent({ prompts, zipf, estimates }: CompileInput): Comp
         tierSource = "llm";
       } else {
         problems.push(
-          `${where}: answer "${answer.display}" has no tier. Add one, or run \`npm run llm:estimate -w @darkhorse/pipeline -- ${source.id}\`.`,
+          `${where}: answer "${answer.display}" has no tier. Add one, or run \`npm run llm:estimate -w @goose/pipeline -- ${source.id}\`.`,
         );
         tierSource = "author";
       }
-      answer.tier = tier ?? "canter";
+      answer.tier = tier ?? "honk";
       answer.tierSource = tierSource;
     });
 

@@ -2,12 +2,12 @@ import { DurableObject } from "cloudflare:workers";
 import {
   MAX_ANSWER_LENGTH,
   ROOM_CODE_PATTERN,
-  STAMPEDE_NAME_MAX,
+  CHASE_NAME_MAX,
   buildMatcher,
   type ClientMessage,
   type ServerMessage,
-} from "@darkhorse/core";
-import { bundle } from "@darkhorse/core/bundle";
+} from "@goose/core";
+import { bundle } from "@goose/core/bundle";
 import {
   advance,
   createRoom,
@@ -50,7 +50,7 @@ function parseMessage(raw: string | ArrayBuffer): ClientMessage | null {
   switch (msg.type) {
     case "join":
       return typeof msg.playerId === "string" && typeof msg.name === "string"
-        ? { type: "join", playerId: msg.playerId, name: msg.name.slice(0, STAMPEDE_NAME_MAX * 2) }
+        ? { type: "join", playerId: msg.playerId, name: msg.name.slice(0, CHASE_NAME_MAX * 2) }
         : null;
     case "start":
       return { type: "start" };

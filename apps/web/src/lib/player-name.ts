@@ -1,7 +1,7 @@
-import { STAMPEDE_NAME_MAX } from "@darkhorse/core";
+import { CHASE_NAME_MAX } from "@goose/core";
 
-const NAME_KEY = "darkhorse:name";
-const PLAYER_KEY = "darkhorse:stampede-player";
+const NAME_KEY = "goose:name";
+const PLAYER_KEY = "goose:chase-player";
 
 export function readName(): string {
   try {
@@ -13,14 +13,14 @@ export function readName(): string {
 
 export function writeName(name: string) {
   try {
-    localStorage.setItem(NAME_KEY, name.trim().slice(0, STAMPEDE_NAME_MAX));
+    localStorage.setItem(NAME_KEY, name.trim().slice(0, CHASE_NAME_MAX));
   } catch {
     // ignore
   }
 }
 
 /** Per-tab player id, so a refresh rejoins as the same player. */
-export function stampedePlayerId(): string {
+export function chasePlayerId(): string {
   try {
     const existing = sessionStorage.getItem(PLAYER_KEY);
     if (existing) return existing;

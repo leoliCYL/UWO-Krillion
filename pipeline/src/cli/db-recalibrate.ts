@@ -4,7 +4,7 @@
  * recomputed from the share of players who named it, smoothed toward its
  * content tier. Pass --dry-run to print changes without writing them.
  */
-import { isTierId, type TierId } from "@darkhorse/core";
+import { isTierId, type TierId } from "@goose/core";
 import { connect } from "../db";
 import { MIN_GUESSES, recalibratedTier } from "../recalibrate";
 

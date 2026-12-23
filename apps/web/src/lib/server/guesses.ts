@@ -1,4 +1,4 @@
-import { normalize, type TierId } from "@darkhorse/core";
+import { normalize, type TierId } from "@goose/core";
 import { getSql } from "./db";
 
 export interface FinalResult {

@@ -1,7 +1,7 @@
 /**
  * Draft rarity estimates with Claude for answers that have no author tier.
- *   npm run llm:estimate -w @darkhorse/pipeline -- <prompt-id> [...]
- *   npm run llm:estimate -w @darkhorse/pipeline -- --all
+ *   npm run llm:estimate -w @goose/pipeline -- <prompt-id> [...]
+ *   npm run llm:estimate -w @goose/pipeline -- --all
  * Writes content/estimates/<prompt-id>.json. Review it, then compile.
  * Author tiers always win over estimates; estimates only fill gaps.
  */
@@ -19,7 +19,7 @@ const sources = await loadPrompts();
 const compiled = compileContent({
   prompts: sources.map((p) => ({
     ...p,
-    answers: p.answers.map((a) => ({ ...a, tier: a.tier ?? "canter" })),
+    answers: p.answers.map((a) => ({ ...a, tier: a.tier ?? "honk" })),
   })),
 }).prompts;
 

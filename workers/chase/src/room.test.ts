@@ -1,10 +1,10 @@
 import {
   buildMatcher,
   ROUND_SECONDS,
-  STAMPEDE_REVEAL_SECONDS,
-  STAMPEDE_UNIQUE_BONUS,
+  CHASE_REVEAL_SECONDS,
+  CHASE_UNIQUE_BONUS,
   type AnswerSet,
-} from "@darkhorse/core";
+} from "@goose/core";
 import { describe, expect, it } from "vitest";
 import {
   advance,
@@ -21,10 +21,10 @@ const set: AnswerSet = {
   prompt: "Name a residence",
   category: "Residence",
   answers: [
-    { id: "saugeen", display: "Saugeen-Maitland Hall", aliases: ["Saugeen"], tier: "herd" },
-    { id: "delaware", display: "Delaware Hall", aliases: [], tier: "herd" },
-    { id: "perth", display: "Perth Hall", aliases: [], tier: "canter" },
-    { id: "alumni", display: "Alumni House", aliases: [], tier: "galloper" },
+    { id: "saugeen", display: "Saugeen-Maitland Hall", aliases: ["Saugeen"], tier: "gaggle" },
+    { id: "delaware", display: "Delaware Hall", aliases: [], tier: "gaggle" },
+    { id: "perth", display: "Perth Hall", aliases: [], tier: "honk" },
+    { id: "alumni", display: "Alumni House", aliases: [], tier: "wingspan" },
   ],
 };
 const set2: AnswerSet = { ...set, id: "res2" };
@@ -82,13 +82,13 @@ describe("a game", () => {
     expect(submitAnswer(room, "a", "Hogwarts", matcher, T0 + 1000).feedback).toBe("wrong");
     expect(submitAnswer(room, "a", "Perth Hall", matcher, T0 + 2000)).toMatchObject({
       feedback: "correct",
-      result: { tier: "canter", points: 50 },
+      result: { tier: "honk", points: 25 },
     });
     expect(room.phase).toBe("question"); // Bob hasn't answered
     submitAnswer(room, "b", "saugeen", matcher, T0 + 3000);
     expect(room.phase).toBe("reveal");
-    expect(room.players.a!.score).toBe(50 + STAMPEDE_UNIQUE_BONUS);
-    expect(room.players.b!.score).toBe(10 + STAMPEDE_UNIQUE_BONUS);
+    expect(room.players.a!.score).toBe(25 + CHASE_UNIQUE_BONUS);
+    expect(room.players.b!.score).toBe(4 + CHASE_UNIQUE_BONUS);
   });
 
   it("gives no solo bonus for a shared answer", () => {
@@ -98,15 +98,15 @@ describe("a game", () => {
     submitAnswer(room, "b", "perth", matcher, T0 + 2); // not an alias, and too far for typo tolerance
     expect(room.phase).toBe("question");
     submitAnswer(room, "b", "Perth Hal", matcher, T0 + 3);
-    expect(room.players.a!.score).toBe(50);
-    expect(room.players.b!.score).toBe(50);
+    expect(room.players.a!.score).toBe(25);
+    expect(room.players.b!.score).toBe(25);
   });
 
   it("ignores a second answer and late answers", () => {
     const room = lobby();
     startGame(room, "a", ["res"], T0, 1);
     submitAnswer(room, "a", "Delaware Hall", matcher, T0 + 1);
-    expect(submitAnswer(room, "a", "Alumni House", matcher, T0 + 2).result?.tier).toBe("herd");
+    expect(submitAnswer(room, "a", "Alumni House", matcher, T0 + 2).result?.tier).toBe("gaggle");
     expect(submitAnswer(room, "b", "Perth Hall", matcher, T0 + ROUND_SECONDS * 1000).feedback).toBe(
       "too_late",
     );
@@ -119,7 +119,7 @@ describe("a game", () => {
     expect(advance(room, roundEnd - 1)).toBe(false);
     advance(room, roundEnd);
     expect(room.phase).toBe("reveal");
-    advance(room, roundEnd + STAMPEDE_REVEAL_SECONDS * 1000);
+    advance(room, roundEnd + CHASE_REVEAL_SECONDS * 1000);
     expect(room).toMatchObject({ phase: "question", round: 1 });
     // Catch up several phases at once if an alarm fires late.
     advance(room, roundEnd + 10 * 60 * 1000);

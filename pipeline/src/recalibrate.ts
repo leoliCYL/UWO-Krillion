@@ -1,4 +1,4 @@
-import { getTier, tierFromShare, type TierId } from "@darkhorse/core";
+import { getTier, tierFromShare, type TierId } from "@goose/core";
 
 /**
  * Pseudo-guesses given to the prior tier. With 30, an answer needs real play

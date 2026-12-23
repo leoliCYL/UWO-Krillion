@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ROOM_CODE_PATTERN } from "@darkhorse/core";
-import { StampedeRoom } from "./StampedeRoom";
+import { ROOM_CODE_PATTERN } from "@goose/core";
+import { ChaseRoom } from "./ChaseRoom";
 
-export const metadata: Metadata = { title: "Stampede room" };
+export const metadata: Metadata = { title: "Chase room" };
 
 export default async function RoomPage(props: {
   params: Promise<{ code: string }>;
@@ -16,11 +16,11 @@ export default async function RoomPage(props: {
     return (
       <div className="card stack">
         <p>That isn&apos;t a valid room code.</p>
-        <Link href="/stampede" className="btn secondary">
-          Back to Stampede
+        <Link href="/chase" className="btn secondary">
+          Back to Chase
         </Link>
       </div>
     );
   }
-  return <StampedeRoom code={code} create={create === "1"} />;
+  return <ChaseRoom code={code} create={create === "1"} />;
 }

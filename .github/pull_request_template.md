@@ -6,7 +6,7 @@
 
 - [ ] `npm test`
 - [ ] `npm run typecheck`
-- [ ] Played it locally (`npm run dev`, plus `npm run dev:stampede` for multiplayer changes)
+- [ ] Played it locally (`npm run dev`, plus `npm run dev:chase` for multiplayer changes)
 
 ## Content changes (prompts / answers)
 

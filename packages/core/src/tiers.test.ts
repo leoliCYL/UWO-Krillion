@@ -14,14 +14,14 @@ describe("tiers", () => {
   });
 
   it.each([
-    [0.5, "herd"],
-    [0.15, "herd"],
-    [0.1499, "trotter"],
-    [0.06, "trotter"],
-    [0.03, "canter"],
-    [0.005, "galloper"],
-    [0.001, "darkhorse"],
-    [0, "darkhorse"],
+    [0.5, "gaggle"],
+    [0.15, "gaggle"],
+    [0.1499, "waddle"],
+    [0.06, "waddle"],
+    [0.03, "honk"],
+    [0.005, "wingspan"],
+    [0.001, "golden"],
+    [0, "golden"],
   ])("share %f -> %s", (share, tier) => {
     expect(tierFromShare(share)).toBe(tier);
   });
@@ -32,7 +32,7 @@ describe("tiers", () => {
   });
 
   it("awards points by tier", () => {
-    expect(pointsFor("herd")).toBe(10);
-    expect(pointsFor("darkhorse")).toBe(100);
+    expect(pointsFor("gaggle")).toBe(4);
+    expect(pointsFor("golden")).toBe(100);
   });
 });

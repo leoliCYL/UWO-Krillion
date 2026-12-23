@@ -1,4 +1,4 @@
-import { MAX_ANSWER_LENGTH, pointsFor, type AnswerSet } from "@darkhorse/core";
+import { MAX_ANSWER_LENGTH, pointsFor, type AnswerSet } from "@goose/core";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { z } from "zod";

@@ -32,7 +32,7 @@ jobs:
       - name: Unit tests
         run: npm test
       - name: Lint
-        run: npm run lint -w @darkhorse/web
+        run: npm run lint -w @goose/web
       - name: Build web app
         run: npm run build
 
@@ -43,17 +43,17 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: darkhorse
-          POSTGRES_PASSWORD: darkhorse
-          POSTGRES_DB: darkhorse
+          POSTGRES_USER: goose
+          POSTGRES_PASSWORD: goose
+          POSTGRES_DB: goose
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U darkhorse"
+          --health-cmd "pg_isready -U goose"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
     env:
-      DATABASE_URL: postgres://darkhorse:darkhorse@localhost:5432/darkhorse
+      DATABASE_URL: postgres://goose:goose@localhost:5432/goose
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -66,4 +66,4 @@ jobs:
       - name: Seed (twice, must be idempotent)
         run: npm run db:seed && npm run db:seed
       - name: Recalibration dry run
-        run: npm run db:recalibrate -w @darkhorse/pipeline -- --dry-run
+        run: npm run db:recalibrate -w @goose/pipeline -- --dry-run

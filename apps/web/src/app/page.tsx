@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { APP_TAGLINE, DAILY_PROMPT_COUNT, ROUND_SECONDS, TIERS } from "@darkhorse/core";
+import { APP_TAGLINE, DAILY_PROMPT_COUNT, ROUND_SECONDS, TIERS } from "@goose/core";
 import { TierChip } from "@/components/TierChip";
 
 export default function Home() {
@@ -13,8 +13,8 @@ export default function Home() {
           <Link href="/play" className="btn">
             Play today&apos;s run
           </Link>
-          <Link href="/stampede" className="btn secondary">
-            Start a Stampede
+          <Link href="/chase" className="btn secondary">
+            Start a Chase
           </Link>
         </div>
       </section>

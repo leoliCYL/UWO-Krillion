@@ -6,7 +6,7 @@ points you score: from **Herd** (10) to **Dark Horse** (100).
 
 - **Daily run:** 5 prompts a day, 25 seconds each. Wrong guesses only cost time; your first
   correct answer locks in.
-- **Stampede:** live rooms for up to 12 friends, same prompts and clock, with a bonus for an
+- **Chase:** live rooms for up to 12 friends, same prompts and clock, with a bonus for an
   answer nobody else in the room gave.
 
 > A student-made fan project. Not affiliated with or endorsed by Western University.
@@ -18,7 +18,7 @@ Requires Node 24 (see `.nvmrc`).
 ```bash
 npm install
 npm run dev            # web app on http://localhost:3000 (no database needed)
-npm run dev:stampede   # multiplayer worker on ws://localhost:8787 (second terminal)
+npm run dev:chase   # multiplayer worker on ws://localhost:8787 (second terminal)
 npm test
 ```
 
@@ -40,7 +40,7 @@ npm run db:seed
 | `pipeline/`                       | Offline content pipeline: validate prompts, compute tiers, seed Postgres     |
 | `pipeline/content/prompts/*.json` | **The prompts and answers.** Edit these to change the game                   |
 | `apps/web`                        | Next.js app (Vercel): pages and the `/api/daily`, `/api/guess` routes        |
-| `workers/stampede`                | Cloudflare Worker + Durable Objects for live rooms                           |
+| `workers/chase`                | Cloudflare Worker + Durable Objects for live rooms                           |
 | `db/migrations`                   | Postgres schema                                                              |
 | `docs/ARCHITECTURE.md`            | How matching, rarity scoring, and multiplayer work                           |
 
@@ -56,10 +56,10 @@ drafting scripts.
 ## Deploying
 
 - **Web (Vercel):** import the repo, set the root directory to `apps/web`, and set
-  `DATABASE_URL` (Neon pooled URL) and `NEXT_PUBLIC_STAMPEDE_URL` (e.g.
-  `wss://darkhorse-stampede.<you>.workers.dev`).
-- **Stampede (Cloudflare):** set `ALLOWED_ORIGINS` in `workers/stampede/wrangler.jsonc` to your
-  site's origin, then `npm run deploy -w @darkhorse/stampede`.
+  `DATABASE_URL` (Neon pooled URL) and `NEXT_PUBLIC_CHASE_URL` (e.g.
+  `wss://goose-chase.<you>.workers.dev`).
+- **Chase (Cloudflare):** set `ALLOWED_ORIGINS` in `workers/chase/wrangler.jsonc` to your
+  site's origin, then `npm run deploy -w @goose/chase`.
 - **Database (Neon):** run `npm run db:migrate && npm run db:seed` against it after each content
-  change, and schedule `npm run db:recalibrate -w @darkhorse/pipeline` nightly so tiers learn from
+  change, and schedule `npm run db:recalibrate -w @goose/pipeline` nightly so tiers learn from
   real play.

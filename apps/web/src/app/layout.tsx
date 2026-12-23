@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { APP_NAME, APP_TAGLINE } from "@darkhorse/core";
+import { APP_NAME, APP_TAGLINE } from "@goose/core";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,8 +27,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/play" className="pill">
                 Daily
               </Link>
-              <Link href="/stampede" className="pill">
-                Stampede
+              <Link href="/chase" className="pill">
+                Chase
               </Link>
             </nav>
           </header>

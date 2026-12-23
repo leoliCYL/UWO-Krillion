@@ -7,69 +7,69 @@
     {
       "display": "Faculty of Engineering",
       "aliases": ["Engineering", "Eng", "Western Engineering"],
-      "tier": "herd"
+      "tier": "gaggle"
     },
-    { "display": "Faculty of Science", "aliases": ["Science"], "tier": "herd" },
+    { "display": "Faculty of Science", "aliases": ["Science"], "tier": "gaggle" },
     {
       "display": "Ivey Business School",
       "aliases": ["Ivey", "Richard Ivey School of Business", "Business School"],
-      "tier": "herd"
+      "tier": "gaggle"
     },
     {
       "display": "Faculty of Social Science",
       "aliases": ["Social Science", "SocSci", "Soc Sci"],
-      "tier": "trotter"
+      "tier": "waddle"
     },
     {
       "display": "Faculty of Health Sciences",
       "aliases": ["Health Sciences", "Health Sci", "FHS"],
-      "tier": "trotter"
+      "tier": "waddle"
     },
     {
       "display": "Schulich School of Medicine & Dentistry",
       "aliases": ["Schulich", "Medicine", "Dentistry", "Med School", "Schulich Medicine"],
-      "tier": "trotter"
+      "tier": "waddle"
     },
     {
       "display": "Faculty of Arts and Humanities",
       "aliases": ["Arts and Humanities", "Arts & Humanities"],
-      "tier": "trotter"
+      "tier": "waddle"
     },
     {
       "display": "Faculty of Information and Media Studies",
       "aliases": ["FIMS", "Information and Media Studies"],
-      "tier": "canter"
+      "tier": "honk"
     },
     {
       "display": "Faculty of Law",
       "aliases": ["Law", "Western Law", "Law School"],
-      "tier": "canter"
+      "tier": "honk"
     },
     {
       "display": "Don Wright Faculty of Music",
       "aliases": ["Music", "Faculty of Music", "Don Wright"],
-      "tier": "canter"
+      "tier": "honk"
     },
     {
       "display": "Huron University College",
       "aliases": ["Huron", "Huron University", "Huron College"],
-      "tier": "canter"
+      "tier": "honk"
     },
     {
       "display": "King's University College",
       "aliases": ["King's", "Kings", "King's College", "Kings College"],
-      "tier": "canter"
+      "tier": "honk"
     },
     {
       "display": "Faculty of Education",
       "aliases": ["Education", "Western Education"],
-      "tier": "galloper"
+      "tier": "wingspan"
     },
-    { "display": "Brescia University College", "aliases": ["Brescia"], "tier": "galloper" },
+    { "display": "Brescia University College", "aliases": ["Brescia"], "tier": "wingspan" },
     {
       "display": "School of Graduate and Postdoctoral Studies",
       "aliases": ["SGPS", "Graduate School", "Grad School", "Graduate Studies"],
-      "tier": "darkhorse"
+      "tier": "golden"
     }
   ]
 }

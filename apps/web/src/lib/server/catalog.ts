@@ -5,8 +5,8 @@ import {
   pickDailyPromptIds,
   type AnswerSet,
   type Matcher,
-} from "@darkhorse/core";
-import { bundle } from "@darkhorse/core/bundle";
+} from "@goose/core";
+import { bundle } from "@goose/core/bundle";
 import { getSql } from "./db";
 
 export interface Catalog {

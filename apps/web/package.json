@@ -1,5 +1,5 @@
 {
-  "name": "@darkhorse/web",
+  "name": "@goose/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
     "typecheck": "next typegen && tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@darkhorse/core": "*",
+    "@goose/core": "*",
     "next": "16.5.3",
     "postgres": "^4.3.0",
     "react": "^19.3.1",

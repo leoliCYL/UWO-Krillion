@@ -1,15 +1,15 @@
 /**
- * Stampede room rules as pure functions over a plain, JSON-serializable
+ * Chase room rules as pure functions over a plain, JSON-serializable
  * state object. The Durable Object persists the state and handles sockets;
  * everything that decides the game lives here so it can be unit tested.
  */
 import {
   ROUND_SECONDS,
-  STAMPEDE_MAX_PLAYERS,
-  STAMPEDE_NAME_MAX,
-  STAMPEDE_REVEAL_SECONDS,
-  STAMPEDE_ROUNDS,
-  STAMPEDE_UNIQUE_BONUS,
+  CHASE_MAX_PLAYERS,
+  CHASE_NAME_MAX,
+  CHASE_REVEAL_SECONDS,
+  CHASE_ROUNDS,
+  CHASE_UNIQUE_BONUS,
   TIERS,
   pointsFor,
   seededShuffle,
@@ -21,7 +21,7 @@ import {
   type RoomView,
   type RoundResult,
   type TierId,
-} from "@darkhorse/core";
+} from "@goose/core";
 
 export interface PlayerState {
   id: string;
@@ -72,7 +72,7 @@ export function createRoom(code: string, now: number): RoomState {
 }
 
 export function cleanName(raw: string): string {
-  const name = raw.replace(/\s+/g, " ").trim().slice(0, STAMPEDE_NAME_MAX).trim();
+  const name = raw.replace(/\s+/g, " ").trim().slice(0, CHASE_NAME_MAX).trim();
   return name || "Player";
 }
 
@@ -95,7 +95,7 @@ export function joinRoom(state: RoomState, playerId: string, rawName: string, no
     existing.connected = true;
     existing.name = cleanName(rawName);
   } else {
-    if (Object.keys(state.players).length >= STAMPEDE_MAX_PLAYERS)
+    if (Object.keys(state.players).length >= CHASE_MAX_PLAYERS)
       return fail("This room is full.");
     state.players[playerId] = {
       id: playerId,
@@ -131,7 +131,7 @@ export function startGame(
   if (state.phase !== "lobby" && state.phase !== "finished")
     return fail("A game is already running.");
   if (promptIds.length === 0) return fail("No prompts available.");
-  state.promptIds = seededShuffle([...promptIds].sort(), seed).slice(0, STAMPEDE_ROUNDS);
+  state.promptIds = seededShuffle([...promptIds].sort(), seed).slice(0, CHASE_ROUNDS);
   for (const p of Object.values(state.players)) p.score = 0;
   // Players who left during the previous game don't carry over.
   for (const p of Object.values(state.players)) if (!p.connected) delete state.players[p.id];
@@ -201,18 +201,18 @@ function endRound(state: RoomState, now: number) {
   const counts = new Map<string, number>();
   for (const [, a] of entries) counts.set(a.answerId, (counts.get(a.answerId) ?? 0) + 1);
   for (const [playerId, a] of entries) {
-    a.bonus = entries.length >= 2 && counts.get(a.answerId) === 1 ? STAMPEDE_UNIQUE_BONUS : 0;
+    a.bonus = entries.length >= 2 && counts.get(a.answerId) === 1 ? CHASE_UNIQUE_BONUS : 0;
     const player = state.players[playerId];
     if (player) player.score += a.points + a.bonus;
   }
   state.phase = "reveal";
-  state.phaseEndsAt = now + STAMPEDE_REVEAL_SECONDS * 1000;
+  state.phaseEndsAt = now + CHASE_REVEAL_SECONDS * 1000;
 }
 
 /** Move through any phases whose time is up. Returns true if anything changed. */
 export function advance(state: RoomState, now: number): boolean {
   let changed = false;
-  for (let guard = 0; guard < 2 * STAMPEDE_ROUNDS + 2; guard++) {
+  for (let guard = 0; guard < 2 * CHASE_ROUNDS + 2; guard++) {
     if (state.phaseEndsAt === null || now < state.phaseEndsAt) break;
     if (state.phase === "question") {
       endRound(state, state.phaseEndsAt);
@@ -245,7 +245,7 @@ export function roomView(
     phase: state.phase,
     hostId: state.hostId,
     round: state.round,
-    totalRounds: state.promptIds.length || STAMPEDE_ROUNDS,
+    totalRounds: state.promptIds.length || CHASE_ROUNDS,
     endsInMs: state.phaseEndsAt === null ? null : Math.max(0, state.phaseEndsAt - now),
     prompt: set ? toPublicPrompt(set) : null,
     players: Object.values(state.players)

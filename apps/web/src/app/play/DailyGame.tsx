@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getTier, shareText, type PublicPrompt, type TierId } from "@darkhorse/core";
+import { getTier, shareText, type PublicPrompt, type TierId } from "@goose/core";
 import type { DailyResponse, GuessOutcome, GuessResponse, RevealTier } from "@/lib/api-types";
 import { TierChip } from "@/components/TierChip";
 
@@ -13,7 +13,7 @@ interface RoundRecord {
 }
 type Progress = Record<string, RoundRecord>;
 
-const storageKey = (day: string) => `darkhorse:daily:${day}`;
+const storageKey = (day: string) => `goose:daily:${day}`;
 
 function loadProgress(day: string): Progress {
   try {

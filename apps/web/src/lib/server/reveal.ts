@@ -1,4 +1,4 @@
-import { TIERS, type AnswerSet } from "@darkhorse/core";
+import { TIERS, type AnswerSet } from "@goose/core";
 import type { RevealTier } from "../api-types";
 
 /** A few example answers per tier, shown after a round ends. */

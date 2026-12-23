@@ -4,6 +4,6 @@ export * from "./distance";
 export * from "./matcher";
 export * from "./normalize";
 export * from "./share";
-export * from "./stampede";
+export * from "./chase";
 export * from "./tiers";
 export * from "./types";

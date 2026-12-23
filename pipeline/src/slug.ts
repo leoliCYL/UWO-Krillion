@@ -1,4 +1,4 @@
-import { normalize } from "@darkhorse/core";
+import { normalize } from "@goose/core";
 
 /** "Allyn & Betty Taylor Library" -> "allyn-and-betty-taylor-library" */
 export function slugify(value: string): string {

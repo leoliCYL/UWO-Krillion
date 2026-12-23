@@ -1,71 +1,81 @@
 /**
  * Rarity tiers. A tier is decided by the share of players expected to give
- * (or who actually gave) an answer: the smaller the share, the more points.
+ * (or who actually gave) an answer: the smaller the share, the higher the
+ * goose climbs. Points are metres climbed, and deliberately lopsided: the
+ * obvious answer barely moves you, a Golden Goose launches you.
  */
-export const TIER_IDS = ["herd", "trotter", "canter", "galloper", "darkhorse"] as const;
+export const TIER_IDS = ["gaggle", "waddle", "honk", "wingspan", "golden"] as const;
 export type TierId = (typeof TIER_IDS)[number];
 
 export interface Tier {
   id: TierId;
   label: string;
+  /** Metres climbed. */
   points: number;
   /** Answers whose share of guesses is at least this value fall in this tier (or a more common one). */
   minShare: number;
   /** Midpoint share, used as the prior when recalibrating from play data. */
   typicalShare: number;
   emoji: string;
+  /** Accent colour for UI and pixel effects. */
+  color: string;
   description: string;
 }
 
 export const TIERS: readonly Tier[] = [
   {
-    id: "herd",
-    label: "Herd",
-    points: 10,
+    id: "gaggle",
+    label: "Gaggle",
+    points: 4,
     minShare: 0.15,
     typicalShare: 0.25,
-    emoji: "🟫",
-    description: "Everyone and their roommate said this.",
+    emoji: "⬜",
+    color: "#b8b2c4",
+    description: "Half the flock said this. A tiny hop.",
   },
   {
-    id: "trotter",
-    label: "Trotter",
-    points: 25,
+    id: "waddle",
+    label: "Waddle",
+    points: 10,
     minShare: 0.06,
     typicalShare: 0.1,
     emoji: "🟩",
-    description: "A solid, common answer.",
+    color: "#4ccf6e",
+    description: "A common answer. Up a few steps.",
   },
   {
-    id: "canter",
-    label: "Canter",
-    points: 50,
+    id: "honk",
+    label: "Honk",
+    points: 25,
     minShare: 0.02,
     typicalShare: 0.035,
     emoji: "🟦",
+    color: "#46a6ff",
     description: "You know your way around campus.",
   },
   {
-    id: "galloper",
-    label: "Galloper",
-    points: 75,
+    id: "wingspan",
+    label: "Wingspan",
+    points: 50,
     minShare: 0.005,
     typicalShare: 0.01,
     emoji: "🟪",
-    description: "Few players thought of this one.",
+    color: "#c56bff",
+    description: "Few geese have flown this high.",
   },
   {
-    id: "darkhorse",
-    label: "Dark Horse",
+    id: "golden",
+    label: "Golden Goose",
     points: 100,
     minShare: 0,
     typicalShare: 0.002,
-    emoji: "⬛",
+    emoji: "🟨",
+    color: "#ffd23f",
     description: "Almost nobody says this. Legendary.",
   },
 ] as const;
 
-export const MISS_EMOJI = "❌";
+export const MISS_EMOJI = "🥚";
 
 const BY_ID = new Map<TierId, Tier>(TIERS.map((t) => [t.id, t]));
 
@@ -90,5 +100,5 @@ export function tierFromShare(share: number): TierId {
     if (share >= tier.minShare) return tier.id;
   }
   // Unreachable: the last tier has minShare 0.
-  return "darkhorse";
+  return "golden";
 }

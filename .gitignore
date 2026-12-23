@@ -156,7 +156,7 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 
-# --- Dark Horse project additions ---
+# --- Goose Climb project additions ---
 .wrangler/
 .dev.vars
 .vercel

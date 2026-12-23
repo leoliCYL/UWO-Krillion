@@ -1,5 +1,5 @@
-import type { TierId } from "@darkhorse/core";
-import { normalize } from "@darkhorse/core";
+import type { TierId } from "@goose/core";
+import { normalize } from "@goose/core";
 
 /**
  * Word-frequency ("familiarity") scoring. `content/wordfreq.tsv` holds one
@@ -30,11 +30,11 @@ export function parseZipfTable(tsv: string): ZipfTable {
 
 /** Cumulative share of answers (most familiar first) assigned to each tier. */
 const RANK_CUTOFFS: readonly [number, TierId][] = [
-  [0.1, "herd"],
-  [0.3, "trotter"],
-  [0.6, "canter"],
-  [0.85, "galloper"],
-  [1, "darkhorse"],
+  [0.1, "gaggle"],
+  [0.3, "waddle"],
+  [0.6, "honk"],
+  [0.85, "wingspan"],
+  [1, "golden"],
 ];
 
 /**

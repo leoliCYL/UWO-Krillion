@@ -5,7 +5,7 @@ Zipf is log10 of occurrences per billion words; multi-word terms are scored by
 wordfreq's own phrase handling (roughly the rarest word dominates).
 
     pip install wordfreq
-    npm run wordfreq -w @darkhorse/pipeline
+    npm run wordfreq -w @goose/pipeline
 """
 
 import argparse

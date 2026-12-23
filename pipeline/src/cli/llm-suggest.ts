@@ -1,6 +1,6 @@
 /**
  * Ask Claude for missing answers, nicknames, and doubtful entries.
- *   npm run llm:suggest -w @darkhorse/pipeline -- <prompt-id>
+ *   npm run llm:suggest -w @goose/pipeline -- <prompt-id>
  * Writes content/review/<prompt-id>.suggestions.json for a human to merge by hand.
  * Nothing is added to the game automatically.
  */

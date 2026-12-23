@@ -12,7 +12,7 @@ flowchart LR
     COMPILE --> SEED["db:seed"]
   end
   BUNDLE --> WEB["apps/web (Vercel)<br/>/api/daily, /api/guess"]
-  BUNDLE --> DO["workers/stampede<br/>(Cloudflare Durable Objects)"]
+  BUNDLE --> DO["workers/chase<br/>(Cloudflare Durable Objects)"]
   SEED --> PG[("Postgres (Neon)")]
   WEB <--> PG
   PG --> RECAL["db:recalibrate (nightly)"] --> PG
@@ -71,9 +71,9 @@ Prompts have tens of answers, so the typo pass is a few hundred cheap comparison
 index or search engine is needed. If a prompt ever reaches thousands of answers, add a
 BK-tree or a first-letter bucket before reaching for anything heavier.
 
-## 2. Stampede: live rooms on Durable Objects
+## 2. Chase: live rooms on Durable Objects
 
-`workers/stampede/src/index.ts` is the Worker. It validates the room code (5 characters, no
+`workers/chase/src/index.ts` is the Worker. It validates the room code (5 characters, no
 look-alikes), checks the `Origin` header against `ALLOWED_ORIGINS`, and forwards the WebSocket
 upgrade to the Durable Object for that code (`idFromName(code)`). Every player in a room
 therefore reaches the same single-threaded object, with no locks or external state store.
@@ -95,13 +95,13 @@ messages it can be evicted from memory while sockets stay open. Consequences, al
 `roomView`), unit-tested without any Cloudflare runtime. `advance()` catches up through several
 phases if an alarm fires late. A round ends early once every connected player has locked in.
 
-**Protocol** (`packages/core/src/stampede.ts`): the client sends `join`, `start` or `answer`.
+**Protocol** (`packages/core/src/chase.ts`): the client sends `join`, `start` or `answer`.
 The server broadcasts `state` (a `RoomView`) after every change, and sends `feedback` privately
 to the player who answered. `RoomView.endsInMs` is a duration, not a timestamp, so client clock
 skew doesn't matter. Other players' answers are only included during `reveal`.
 
-**Run it locally:** `npm run dev:stampede`, then open two browser windows on
-`http://localhost:3000/stampede`.
+**Run it locally:** `npm run dev:chase`, then open two browser windows on
+`http://localhost:3000/chase`.
 
 ## 3. Rarity pipeline
 
@@ -153,5 +153,5 @@ are only a starting point.
 - One-result-per-prompt is enforced per guest cookie. Clearing cookies allows a replay, which
   matters once there are leaderboards; add sign-in (e.g. Firebase) and rate limiting (e.g.
   Cloudflare Turnstile) before launching leaderboards.
-- Stampede has no per-socket rate limit yet; a 12-player cap and an 80-character answer limit
+- Chase has no per-socket rate limit yet; a 12-player cap and an 80-character answer limit
   bound the cost.

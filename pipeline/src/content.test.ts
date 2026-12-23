@@ -1,5 +1,5 @@
 /** Checks on the real content in content/prompts. */
-import { buildMatcher, type MatchResult } from "@darkhorse/core";
+import { buildMatcher, type MatchResult } from "@goose/core";
 import { describe, expect, it } from "vitest";
 import { loadAndCompile } from "./load";
 

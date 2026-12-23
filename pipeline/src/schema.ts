@@ -1,4 +1,4 @@
-import { TIER_IDS } from "@darkhorse/core";
+import { TIER_IDS } from "@goose/core";
 import { z } from "zod";
 
 const nonEmpty = z.string().trim().min(1);

@@ -7,18 +7,18 @@ const set: AnswerSet = {
   prompt: "Name a building",
   category: "campus",
   answers: [
-    { id: "middlesex-college", display: "Middlesex College", aliases: ["MC"], tier: "herd" },
-    { id: "university-college", display: "University College", aliases: ["UC"], tier: "herd" },
+    { id: "middlesex-college", display: "Middlesex College", aliases: ["MC"], tier: "gaggle" },
+    { id: "university-college", display: "University College", aliases: ["UC"], tier: "gaggle" },
     {
       id: "db-weldon-library",
       display: "D.B. Weldon Library",
       aliases: ["Weldon", "Weldon Library"],
-      tier: "herd",
+      tier: "gaggle",
     },
-    { id: "thames-hall", display: "Thames Hall", aliases: [], tier: "canter" },
-    { id: "talbot-college", display: "Talbot College", aliases: [], tier: "canter" },
-    { id: "elgin-hall", display: "Elgin Hall", aliases: [], tier: "galloper" },
-    { id: "essex-hall", display: "Essex Hall", aliases: [], tier: "galloper" },
+    { id: "thames-hall", display: "Thames Hall", aliases: [], tier: "honk" },
+    { id: "talbot-college", display: "Talbot College", aliases: [], tier: "honk" },
+    { id: "elgin-hall", display: "Elgin Hall", aliases: [], tier: "wingspan" },
+    { id: "essex-hall", display: "Essex Hall", aliases: [], tier: "wingspan" },
   ],
 };
 const matcher = buildMatcher(set);
@@ -70,8 +70,8 @@ describe("buildMatcher", () => {
     const tie = buildMatcher({
       ...set,
       answers: [
-        { id: "a", display: "Perth Hall", aliases: [], tier: "herd" },
-        { id: "b", display: "Porth Hall", aliases: [], tier: "herd" },
+        { id: "a", display: "Perth Hall", aliases: [], tier: "gaggle" },
+        { id: "b", display: "Porth Hall", aliases: [], tier: "gaggle" },
       ],
     }).match("Parth Hall");
     expect(tie).toMatchObject({ kind: "ambiguous" });
@@ -103,8 +103,8 @@ describe("findKeyCollisions", () => {
     const collisions = findKeyCollisions({
       ...set,
       answers: [
-        { id: "a", display: "Alumni Hall", aliases: ["Alumni"], tier: "herd" },
-        { id: "b", display: "Alumni Stadium", aliases: ["alumni"], tier: "herd" },
+        { id: "a", display: "Alumni Hall", aliases: ["Alumni"], tier: "gaggle" },
+        { id: "b", display: "Alumni Stadium", aliases: ["alumni"], tier: "gaggle" },
       ],
     });
     expect(collisions).toEqual([{ key: "alumni", answers: ["a", "b"] }]);

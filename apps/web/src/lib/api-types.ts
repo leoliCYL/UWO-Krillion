@@ -1,4 +1,4 @@
-import type { PublicPrompt, TierId } from "@darkhorse/core";
+import type { PublicPrompt, TierId } from "@goose/core";
 
 export interface DailyResponse {
   day: string;

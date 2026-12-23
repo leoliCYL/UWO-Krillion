@@ -1,16 +1,16 @@
 {
-  "name": "@darkhorse/stampede",
+  "name": "@goose/chase",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Live multiplayer rooms (Stampede) on Cloudflare Workers + Durable Objects.",
+  "description": "Live multiplayer rooms (Chase) on Cloudflare Workers + Durable Objects.",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@darkhorse/core": "*"
+    "@goose/core": "*"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261217.1",

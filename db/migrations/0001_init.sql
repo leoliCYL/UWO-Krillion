@@ -1,7 +1,7 @@
--- Dark Horse schema. Applied by `npm run db:migrate`.
+-- Goose Climb schema. Applied by `npm run db:migrate`.
 -- Works on Neon (serverless Postgres) and any Postgres 14+.
 
-CREATE TYPE tier AS ENUM ('herd', 'trotter', 'canter', 'galloper', 'darkhorse');
+CREATE TYPE tier AS ENUM ('gaggle', 'waddle', 'honk', 'wingspan', 'golden');
 
 -- Prompts and their accepted answers. Source of truth is pipeline/content;
 -- `npm run db:seed` upserts them here.
@@ -49,7 +49,7 @@ CREATE TABLE players (
 CREATE TABLE guesses (
   id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   player_id  UUID REFERENCES players (id) ON DELETE SET NULL,
-  mode       TEXT NOT NULL CHECK (mode IN ('daily', 'stampede')),
+  mode       TEXT NOT NULL CHECK (mode IN ('daily', 'chase')),
   day        DATE,                       -- set for daily guesses
   prompt_id  TEXT NOT NULL REFERENCES prompts (id),
   raw_input  TEXT NOT NULL CHECK (char_length(raw_input) <= 200),

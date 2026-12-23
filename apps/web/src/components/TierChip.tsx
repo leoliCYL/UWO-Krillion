@@ -1,4 +1,4 @@
-import { getTier, type TierId } from "@darkhorse/core";
+import { getTier, type TierId } from "@goose/core";
 
 export function TierChip({ tier }: { tier: TierId }) {
   const t = getTier(tier);

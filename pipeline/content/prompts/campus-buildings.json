@@ -4,58 +4,58 @@
   "category": "Campus",
   "rarity": "manual",
   "answers": [
-    { "display": "Middlesex College", "aliases": ["MC", "Middlesex"], "tier": "herd" },
-    { "display": "University College", "aliases": ["UC"], "tier": "herd" },
-    { "display": "D.B. Weldon Library", "aliases": ["Weldon", "Weldon Library"], "tier": "herd" },
-    { "display": "University Community Centre", "aliases": ["UCC"], "tier": "herd" },
+    { "display": "Middlesex College", "aliases": ["MC", "Middlesex"], "tier": "gaggle" },
+    { "display": "University College", "aliases": ["UC"], "tier": "gaggle" },
+    { "display": "D.B. Weldon Library", "aliases": ["Weldon", "Weldon Library"], "tier": "gaggle" },
+    { "display": "University Community Centre", "aliases": ["UCC"], "tier": "gaggle" },
     {
       "display": "Social Science Centre",
       "aliases": ["SSC", "Social Sciences Centre"],
-      "tier": "herd"
+      "tier": "gaggle"
     },
-    { "display": "Natural Sciences Centre", "aliases": ["NSC"], "tier": "trotter" },
+    { "display": "Natural Sciences Centre", "aliases": ["NSC"], "tier": "waddle" },
     {
       "display": "Allyn & Betty Taylor Library",
       "aliases": ["Taylor Library", "Taylor"],
-      "tier": "trotter"
+      "tier": "waddle"
     },
     {
       "display": "Western Student Recreation Centre",
       "aliases": ["WSRC", "Rec Centre", "Recreation Centre", "The Rec"],
-      "tier": "trotter"
+      "tier": "waddle"
     },
     {
       "display": "Richard Ivey Building",
       "aliases": ["Ivey", "Ivey Building", "Ivey Business School"],
-      "tier": "trotter"
+      "tier": "waddle"
     },
-    { "display": "Spencer Engineering Building", "aliases": ["SEB", "Spencer"], "tier": "trotter" },
-    { "display": "Alumni Hall", "aliases": [], "tier": "trotter" },
-    { "display": "Thames Hall", "aliases": [], "tier": "canter" },
-    { "display": "Talbot College", "aliases": ["Talbot"], "tier": "canter" },
-    { "display": "Somerville House", "aliases": ["Somerville"], "tier": "canter" },
+    { "display": "Spencer Engineering Building", "aliases": ["SEB", "Spencer"], "tier": "waddle" },
+    { "display": "Alumni Hall", "aliases": [], "tier": "waddle" },
+    { "display": "Thames Hall", "aliases": [], "tier": "honk" },
+    { "display": "Talbot College", "aliases": ["Talbot"], "tier": "honk" },
+    { "display": "Somerville House", "aliases": ["Somerville"], "tier": "honk" },
     {
       "display": "Physics and Astronomy Building",
       "aliases": ["P&A", "PAB", "Physics Building"],
-      "tier": "canter"
+      "tier": "honk"
     },
     {
       "display": "Biological & Geological Sciences Building",
       "aliases": ["BGS", "B&GS"],
-      "tier": "canter"
+      "tier": "honk"
     },
-    { "display": "Chemistry Building", "aliases": ["Chem Building"], "tier": "canter" },
+    { "display": "Chemistry Building", "aliases": ["Chem Building"], "tier": "honk" },
     {
       "display": "Medical Sciences Building",
       "aliases": ["MSB", "Med Sci Building"],
-      "tier": "canter"
+      "tier": "honk"
     },
-    { "display": "Thompson Engineering Building", "aliases": ["TEB"], "tier": "canter" },
-    { "display": "Amit Chakma Engineering Building", "aliases": ["ACEB"], "tier": "canter" },
-    { "display": "Arts and Humanities Building", "aliases": ["AHB"], "tier": "canter" },
-    { "display": "North Campus Building", "aliases": ["NCB"], "tier": "canter" },
-    { "display": "TD Stadium", "aliases": ["Alumni Stadium"], "tier": "canter" },
-    { "display": "Thompson Arena", "aliases": [], "tier": "canter" },
+    { "display": "Thompson Engineering Building", "aliases": ["TEB"], "tier": "honk" },
+    { "display": "Amit Chakma Engineering Building", "aliases": ["ACEB"], "tier": "honk" },
+    { "display": "Arts and Humanities Building", "aliases": ["AHB"], "tier": "honk" },
+    { "display": "North Campus Building", "aliases": ["NCB"], "tier": "honk" },
+    { "display": "TD Stadium", "aliases": ["Alumni Stadium"], "tier": "honk" },
+    { "display": "Thompson Arena", "aliases": [], "tier": "honk" },
     {
       "display": "Labatt Health Sciences Building",
       "aliases": [
@@ -63,63 +63,63 @@
         "HSB",
         "Arthur and Sonia Labatt Health Sciences Building"
       ],
-      "tier": "canter"
+      "tier": "honk"
     },
-    { "display": "Stevenson Hall", "aliases": [], "tier": "galloper" },
-    { "display": "Lawson Hall", "aliases": [], "tier": "galloper" },
-    { "display": "Kresge Building", "aliases": ["Kresge"], "tier": "galloper" },
-    { "display": "Dental Sciences Building", "aliases": ["DSB"], "tier": "galloper" },
-    { "display": "Claudette MacKay-Lassonde Pavilion", "aliases": ["CMLP"], "tier": "galloper" },
+    { "display": "Stevenson Hall", "aliases": [], "tier": "wingspan" },
+    { "display": "Lawson Hall", "aliases": [], "tier": "wingspan" },
+    { "display": "Kresge Building", "aliases": ["Kresge"], "tier": "wingspan" },
+    { "display": "Dental Sciences Building", "aliases": ["DSB"], "tier": "wingspan" },
+    { "display": "Claudette MacKay-Lassonde Pavilion", "aliases": ["CMLP"], "tier": "wingspan" },
     {
       "display": "Western Interdisciplinary Research Building",
       "aliases": ["WIRB"],
-      "tier": "galloper"
+      "tier": "wingspan"
     },
-    { "display": "Music Building", "aliases": [], "tier": "galloper" },
+    { "display": "Music Building", "aliases": [], "tier": "wingspan" },
     {
       "display": "FIMS and Nursing Building",
       "aliases": ["FNB", "FIMS Building"],
-      "tier": "galloper"
+      "tier": "wingspan"
     },
-    { "display": "Elborn College", "aliases": ["Elborn"], "tier": "galloper" },
-    { "display": "Robarts Research Institute", "aliases": ["Robarts"], "tier": "galloper" },
+    { "display": "Elborn College", "aliases": ["Elborn"], "tier": "wingspan" },
+    { "display": "Robarts Research Institute", "aliases": ["Robarts"], "tier": "wingspan" },
     {
       "display": "John Labatt Visual Arts Centre",
       "aliases": ["Visual Arts Centre", "VAC"],
-      "tier": "galloper"
+      "tier": "wingspan"
     },
     {
       "display": "International and Graduate Affairs Building",
       "aliases": ["IGAB"],
-      "tier": "galloper"
+      "tier": "wingspan"
     },
-    { "display": "Saugeen-Maitland Hall", "aliases": ["Saugeen", "SMH"], "tier": "trotter" },
-    { "display": "Delaware Hall", "aliases": [], "tier": "canter" },
-    { "display": "Medway-Sydenham Hall", "aliases": ["Med-Syd", "Medsyd"], "tier": "canter" },
-    { "display": "Ontario Hall", "aliases": [], "tier": "canter" },
-    { "display": "Essex Hall", "aliases": [], "tier": "galloper" },
-    { "display": "Elgin Hall", "aliases": [], "tier": "galloper" },
-    { "display": "Perth Hall", "aliases": [], "tier": "galloper" },
-    { "display": "London Hall", "aliases": [], "tier": "galloper" },
-    { "display": "Alumni House", "aliases": [], "tier": "galloper" },
-    { "display": "Health Sciences Addition", "aliases": ["HSA"], "tier": "darkhorse" },
-    { "display": "Support Services Building", "aliases": ["SSB"], "tier": "darkhorse" },
-    { "display": "Siebens-Drake Research Institute", "aliases": ["SDRI"], "tier": "darkhorse" },
-    { "display": "McIntosh Gallery", "aliases": ["McIntosh"], "tier": "darkhorse" },
+    { "display": "Saugeen-Maitland Hall", "aliases": ["Saugeen", "SMH"], "tier": "waddle" },
+    { "display": "Delaware Hall", "aliases": [], "tier": "honk" },
+    { "display": "Medway-Sydenham Hall", "aliases": ["Med-Syd", "Medsyd"], "tier": "honk" },
+    { "display": "Ontario Hall", "aliases": [], "tier": "honk" },
+    { "display": "Essex Hall", "aliases": [], "tier": "wingspan" },
+    { "display": "Elgin Hall", "aliases": [], "tier": "wingspan" },
+    { "display": "Perth Hall", "aliases": [], "tier": "wingspan" },
+    { "display": "London Hall", "aliases": [], "tier": "wingspan" },
+    { "display": "Alumni House", "aliases": [], "tier": "wingspan" },
+    { "display": "Health Sciences Addition", "aliases": ["HSA"], "tier": "golden" },
+    { "display": "Support Services Building", "aliases": ["SSB"], "tier": "golden" },
+    { "display": "Siebens-Drake Research Institute", "aliases": ["SDRI"], "tier": "golden" },
+    { "display": "McIntosh Gallery", "aliases": ["McIntosh"], "tier": "golden" },
     {
       "display": "Biotron",
       "aliases": ["Biotron Experimental Climate Change Research Facility"],
-      "tier": "darkhorse"
+      "tier": "golden"
     },
     {
       "display": "Boundary Layer Wind Tunnel",
       "aliases": ["BLWTL", "Wind Tunnel", "Boundary Layer Wind Tunnel Laboratory"],
-      "tier": "darkhorse"
+      "tier": "golden"
     },
     {
       "display": "Western Centre for Public Health and Family Medicine",
       "aliases": ["Centre for Public Health and Family Medicine"],
-      "tier": "darkhorse"
+      "tier": "golden"
     }
   ]
 }

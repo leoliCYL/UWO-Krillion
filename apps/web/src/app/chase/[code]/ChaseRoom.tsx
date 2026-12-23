@@ -3,17 +3,17 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
-  STAMPEDE_NAME_MAX,
+  CHASE_NAME_MAX,
   type ClientMessage,
   type Feedback,
   type RoomView,
   type RoundResult,
   type ServerMessage,
-} from "@darkhorse/core";
+} from "@goose/core";
 import { TierChip } from "@/components/TierChip";
-import { readName, stampedePlayerId, writeName } from "@/lib/player-name";
+import { readName, chasePlayerId, writeName } from "@/lib/player-name";
 
-const STAMPEDE_URL = process.env.NEXT_PUBLIC_STAMPEDE_URL ?? "ws://localhost:8787";
+const CHASE_URL = process.env.NEXT_PUBLIC_CHASE_URL ?? "ws://localhost:8787";
 const subscribe = () => () => {};
 
 type Status = "connecting" | "open" | "closed";
@@ -25,7 +25,7 @@ const FEEDBACK_TEXT: Record<Exclude<Feedback, "correct">, string> = {
   too_late: "Too late, the round is over.",
 };
 
-export function StampedeRoom({ code, create }: { code: string; create: boolean }) {
+export function ChaseRoom({ code, create }: { code: string; create: boolean }) {
   const savedName = useSyncExternalStore(subscribe, readName, () => "");
   const [joinedName, setJoinedName] = useState<string | null>(null);
   const name = joinedName ?? savedName;
@@ -60,7 +60,7 @@ function NameForm({ onSubmit }: { onSubmit: (name: string) => void }) {
         id="name"
         className="input"
         value={value}
-        maxLength={STAMPEDE_NAME_MAX}
+        maxLength={CHASE_NAME_MAX}
         onChange={(event) => setValue(event.target.value)}
         autoFocus
       />
@@ -82,12 +82,12 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
   const [now, setNow] = useState(() => Date.now());
   const [input, setInput] = useState("");
   const [attempt, setAttempt] = useState(0);
-  const [myId] = useState(() => (typeof window === "undefined" ? "" : stampedePlayerId()));
+  const [myId] = useState(() => (typeof window === "undefined" ? "" : chasePlayerId()));
   const socketRef = useRef<WebSocket | null>(null);
   const lastPhaseKey = useRef("");
 
   useEffect(() => {
-    const url = `${STAMPEDE_URL}/rooms/${code}/ws${create ? "?create=1" : ""}`;
+    const url = `${CHASE_URL}/rooms/${code}/ws${create ? "?create=1" : ""}`;
     const socket = new WebSocket(url);
     socketRef.current = socket;
     const send = (message: ClientMessage) => socket.send(JSON.stringify(message));
@@ -96,7 +96,7 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
       setStatus("open");
       setError(null);
       send({ type: "join", playerId: myId, name });
-      if (create) window.history.replaceState(null, "", `/stampede/${code}`);
+      if (create) window.history.replaceState(null, "", `/chase/${code}`);
     };
     socket.onmessage = (event) => {
       let message: ServerMessage;
@@ -122,7 +122,7 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
       }
     };
     socket.onclose = () => setStatus("closed");
-    socket.onerror = () => setError("Couldn't reach the Stampede server.");
+    socket.onerror = () => setError("Couldn't reach the Chase server.");
 
     return () => {
       socket.onclose = null;
@@ -145,8 +145,8 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
     return (
       <div className="card stack">
         <p>{error}</p>
-        <Link href="/stampede" className="btn secondary">
-          Back to Stampede
+        <Link href="/chase" className="btn secondary">
+          Back to Chase
         </Link>
       </div>
     );
@@ -199,7 +199,7 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
           </p>
           {isHost ? (
             <button className="btn block" onClick={() => send({ type: "start" })}>
-              Start the Stampede ({room.players.filter((p) => p.connected).length} playing)
+              Start the Chase ({room.players.filter((p) => p.connected).length} playing)
             </button>
           ) : (
             <p className="muted" style={{ margin: 0 }}>

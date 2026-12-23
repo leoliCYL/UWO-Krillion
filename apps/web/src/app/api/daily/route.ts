@@ -1,4 +1,4 @@
-import { ROUND_SECONDS, dailyKey, toPublicPrompt } from "@darkhorse/core";
+import { ROUND_SECONDS, dailyKey, toPublicPrompt } from "@goose/core";
 import { NextResponse } from "next/server";
 import type { DailyResponse } from "@/lib/api-types";
 import { getCatalog, getDailyPromptIds } from "@/lib/server/catalog";

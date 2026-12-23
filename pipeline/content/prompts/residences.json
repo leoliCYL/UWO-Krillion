@@ -4,18 +4,18 @@
   "category": "Residence",
   "rarity": "manual",
   "answers": [
-    { "display": "Saugeen-Maitland Hall", "aliases": ["Saugeen", "Sauga", "SMH"], "tier": "herd" },
-    { "display": "Delaware Hall", "aliases": ["Delaware"], "tier": "herd" },
+    { "display": "Saugeen-Maitland Hall", "aliases": ["Saugeen", "Sauga", "SMH"], "tier": "gaggle" },
+    { "display": "Delaware Hall", "aliases": ["Delaware"], "tier": "gaggle" },
     {
       "display": "Medway-Sydenham Hall",
       "aliases": ["Med-Syd", "Medsyd", "Medway", "Sydenham", "MSH"],
-      "tier": "trotter"
+      "tier": "waddle"
     },
-    { "display": "Ontario Hall", "aliases": ["Ontario"], "tier": "trotter" },
-    { "display": "Essex Hall", "aliases": ["Essex"], "tier": "trotter" },
-    { "display": "Elgin Hall", "aliases": ["Elgin"], "tier": "canter" },
-    { "display": "Perth Hall", "aliases": ["Perth"], "tier": "canter" },
-    { "display": "London Hall", "aliases": ["London"], "tier": "canter" },
-    { "display": "Alumni House", "aliases": ["Alumni"], "tier": "galloper" }
+    { "display": "Ontario Hall", "aliases": ["Ontario"], "tier": "waddle" },
+    { "display": "Essex Hall", "aliases": ["Essex"], "tier": "waddle" },
+    { "display": "Elgin Hall", "aliases": ["Elgin"], "tier": "honk" },
+    { "display": "Perth Hall", "aliases": ["Perth"], "tier": "honk" },
+    { "display": "London Hall", "aliases": ["London"], "tier": "honk" },
+    { "display": "Alumni House", "aliases": ["Alumni"], "tier": "wingspan" }
   ]
 }
