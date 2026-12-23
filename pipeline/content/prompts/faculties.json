@@ -1,0 +1,23 @@
+{
+  "id": "faculties",
+  "prompt": "Name a faculty, school, or affiliated college at Western",
+  "category": "Academics",
+  "rarity": "manual",
+  "answers": [
+    { "display": "Faculty of Engineering", "aliases": ["Engineering", "Eng", "Western Engineering"], "tier": "herd" },
+    { "display": "Faculty of Science", "aliases": ["Science"], "tier": "herd" },
+    { "display": "Ivey Business School", "aliases": ["Ivey", "Richard Ivey School of Business", "Business School"], "tier": "herd" },
+    { "display": "Faculty of Social Science", "aliases": ["Social Science", "SocSci", "Soc Sci"], "tier": "trotter" },
+    { "display": "Faculty of Health Sciences", "aliases": ["Health Sciences", "Health Sci", "FHS"], "tier": "trotter" },
+    { "display": "Schulich School of Medicine & Dentistry", "aliases": ["Schulich", "Medicine", "Dentistry", "Med School", "Schulich Medicine"], "tier": "trotter" },
+    { "display": "Faculty of Arts and Humanities", "aliases": ["Arts and Humanities", "Arts & Humanities"], "tier": "trotter" },
+    { "display": "Faculty of Information and Media Studies", "aliases": ["FIMS", "Information and Media Studies"], "tier": "canter" },
+    { "display": "Faculty of Law", "aliases": ["Law", "Western Law", "Law School"], "tier": "canter" },
+    { "display": "Don Wright Faculty of Music", "aliases": ["Music", "Faculty of Music", "Don Wright"], "tier": "canter" },
+    { "display": "Huron University College", "aliases": ["Huron", "Huron University", "Huron College"], "tier": "canter" },
+    { "display": "King's University College", "aliases": ["King's", "Kings", "King's College", "Kings College"], "tier": "canter" },
+    { "display": "Faculty of Education", "aliases": ["Education", "Western Education"], "tier": "galloper" },
+    { "display": "Brescia University College", "aliases": ["Brescia"], "tier": "galloper" },
+    { "display": "School of Graduate and Postdoctoral Studies", "aliases": ["SGPS", "Graduate School", "Grad School", "Graduate Studies"], "tier": "darkhorse" }
+  ]
+}

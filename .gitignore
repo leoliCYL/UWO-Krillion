@@ -165,3 +165,6 @@ next-env.d.ts
 .venv/
 __pycache__/
 .DS_Store
+
+# LLM suggestion drafts: review, merge by hand, then delete
+pipeline/content/review/

@@ -1,0 +1,32 @@
+{
+  "id": "london-spots",
+  "prompt": "Name a London, Ontario spot that Western students know",
+  "category": "London",
+  "rarity": "manual",
+  "answers": [
+    { "display": "Richmond Row", "aliases": ["Richmond"], "tier": "herd" },
+    { "display": "Masonville Place", "aliases": ["Masonville", "Masonville Mall"], "tier": "herd" },
+    { "display": "Downtown London", "aliases": ["Downtown"], "tier": "trotter" },
+    { "display": "Thames River", "aliases": ["Thames", "The Thames"], "tier": "trotter" },
+    { "display": "Canada Life Place", "aliases": ["Budweiser Gardens", "Bud Gardens", "John Labatt Centre", "JLC"], "tier": "trotter" },
+    { "display": "Victoria Park", "aliases": [], "tier": "trotter" },
+    { "display": "Gibbons Park", "aliases": ["Gibbons"], "tier": "canter" },
+    { "display": "Covent Garden Market", "aliases": ["Covent Garden"], "tier": "canter" },
+    { "display": "Springbank Park", "aliases": ["Springbank"], "tier": "canter" },
+    { "display": "Western Fair District", "aliases": ["Western Fair"], "tier": "canter" },
+    { "display": "Broughdale", "aliases": ["Broughdale Avenue", "Broughdale Ave"], "tier": "canter" },
+    { "display": "Dundas Place", "aliases": ["Dundas Street"], "tier": "canter" },
+    { "display": "White Oaks Mall", "aliases": ["White Oaks"], "tier": "galloper" },
+    { "display": "Storybook Gardens", "aliases": ["Storybook"], "tier": "galloper" },
+    { "display": "Old North", "aliases": [], "tier": "galloper" },
+    { "display": "Old South", "aliases": [], "tier": "galloper" },
+    { "display": "Wortley Village", "aliases": ["Wortley"], "tier": "galloper" },
+    { "display": "Museum London", "aliases": [], "tier": "galloper" },
+    { "display": "Grand Theatre", "aliases": ["The Grand"], "tier": "galloper" },
+    { "display": "Labatt Brewery", "aliases": ["Labatt Brewery London"], "tier": "galloper" },
+    { "display": "Fanshawe Conservation Area", "aliases": ["Fanshawe Lake", "Fanshawe Dam"], "tier": "galloper" },
+    { "display": "Eldon House", "aliases": [], "tier": "darkhorse" },
+    { "display": "Banting House", "aliases": ["Banting House National Historic Site"], "tier": "darkhorse" },
+    { "display": "Boler Mountain", "aliases": ["Boler"], "tier": "darkhorse" }
+  ]
+}

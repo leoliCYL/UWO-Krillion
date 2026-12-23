@@ -1,0 +1,29 @@
+{
+  "id": "mustangs-sports",
+  "prompt": "Name a sport the Western Mustangs compete in",
+  "category": "Athletics",
+  "rarity": "manual",
+  "answers": [
+    { "display": "Football", "aliases": ["Mustangs Football"], "tier": "herd" },
+    { "display": "Hockey", "aliases": ["Ice Hockey"], "tier": "herd" },
+    { "display": "Basketball", "aliases": [], "tier": "herd" },
+    { "display": "Soccer", "aliases": [], "tier": "trotter" },
+    { "display": "Volleyball", "aliases": [], "tier": "trotter" },
+    { "display": "Rugby", "aliases": [], "tier": "canter" },
+    { "display": "Rowing", "aliases": ["Crew"], "tier": "canter" },
+    { "display": "Swimming", "aliases": ["Swim"], "tier": "canter" },
+    { "display": "Track and Field", "aliases": ["Track", "Athletics", "Track & Field"], "tier": "canter" },
+    { "display": "Baseball", "aliases": [], "tier": "canter" },
+    { "display": "Cross Country", "aliases": ["XC", "Cross Country Running"], "tier": "galloper" },
+    { "display": "Wrestling", "aliases": [], "tier": "galloper" },
+    { "display": "Golf", "aliases": [], "tier": "galloper" },
+    { "display": "Curling", "aliases": [], "tier": "galloper" },
+    { "display": "Tennis", "aliases": [], "tier": "galloper" },
+    { "display": "Badminton", "aliases": [], "tier": "galloper" },
+    { "display": "Field Hockey", "aliases": [], "tier": "galloper" },
+    { "display": "Fencing", "aliases": [], "tier": "darkhorse" },
+    { "display": "Figure Skating", "aliases": [], "tier": "darkhorse" },
+    { "display": "Water Polo", "aliases": [], "tier": "darkhorse" },
+    { "display": "Lacrosse", "aliases": [], "tier": "darkhorse" }
+  ]
+}

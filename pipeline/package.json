@@ -1,0 +1,26 @@
+{
+  "name": "@darkhorse/pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline content pipeline: validate prompts, compute rarity tiers, compile the answer bundle, seed Postgres.",
+  "scripts": {
+    "compile": "tsx src/cli/compile.ts",
+    "wordfreq": "tsx src/cli/wordfreq.ts",
+    "llm:suggest": "tsx src/cli/llm-suggest.ts",
+    "llm:estimate": "tsx src/cli/llm-estimate.ts",
+    "db:migrate": "tsx src/cli/db-migrate.ts",
+    "db:seed": "tsx src/cli/db-seed.ts",
+    "db:recalibrate": "tsx src/cli/db-recalibrate.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@darkhorse/core": "*",
+    "postgres": "^4.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16"
+  }
+}

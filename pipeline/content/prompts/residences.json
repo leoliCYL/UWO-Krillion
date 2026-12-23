@@ -1,0 +1,17 @@
+{
+  "id": "residences",
+  "prompt": "Name a residence on Western's main campus",
+  "category": "Residence",
+  "rarity": "manual",
+  "answers": [
+    { "display": "Saugeen-Maitland Hall", "aliases": ["Saugeen", "Sauga", "SMH"], "tier": "herd" },
+    { "display": "Delaware Hall", "aliases": ["Delaware"], "tier": "herd" },
+    { "display": "Medway-Sydenham Hall", "aliases": ["Med-Syd", "Medsyd", "Medway", "Sydenham", "MSH"], "tier": "trotter" },
+    { "display": "Ontario Hall", "aliases": ["Ontario"], "tier": "trotter" },
+    { "display": "Essex Hall", "aliases": ["Essex"], "tier": "trotter" },
+    { "display": "Elgin Hall", "aliases": ["Elgin"], "tier": "canter" },
+    { "display": "Perth Hall", "aliases": ["Perth"], "tier": "canter" },
+    { "display": "London Hall", "aliases": ["London"], "tier": "canter" },
+    { "display": "Alumni House", "aliases": ["Alumni"], "tier": "galloper" }
+  ]
+}
