@@ -9,7 +9,7 @@ import {
   recordDailyResult,
   recordMiss,
   type FinalResult,
-} from "@/lib/server/guesses";
+} from "@/lib/server/store";
 import { PLAYER_COOKIE, playerCookieOptions, resolvePlayerId } from "@/lib/server/player";
 import { buildReveal } from "@/lib/server/reveal";
 

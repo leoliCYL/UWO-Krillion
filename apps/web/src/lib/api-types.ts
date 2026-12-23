@@ -48,3 +48,37 @@ export interface GuessResponse {
 export interface ApiError {
   error: string;
 }
+
+export interface PlayerResponse {
+  name: string | null;
+}
+
+export interface LeaderboardEntry {
+  rank: number;
+  name: string;
+  score: number;
+  isYou: boolean;
+  /** Days played (all-time board only). */
+  days?: number;
+}
+
+export interface LeaderboardResponse {
+  scope: "today" | "all";
+  day: string;
+  players: number;
+  entries: LeaderboardEntry[];
+  /** Your row, also when you're outside the top entries. */
+  you: LeaderboardEntry | null;
+}
+
+export interface StatsResponse {
+  day: string;
+  promptCount: number;
+  players: number;
+  average: number;
+  median: number;
+  best: number;
+  bins: { from: number; to: number; count: number }[];
+  /** Null until you finish the day's climb. */
+  you: { score: number; rank: number; beatPercent: number; topPercent: number } | null;
+}
