@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
 import { APP_NAME, APP_TAGLINE } from "@goose/core";
+import "@fontsource/press-start-2p/400.css";
+import "@fontsource/vt323/400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,36 +10,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4f2683",
+  themeColor: "#2a1247",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
-        <div className="shell">
-          <header className="topbar">
-            <Link href="/" className="brand">
-              Dark <span>Horse</span>
-            </Link>
-            <nav className="row">
-              <Link href="/play" className="pill">
-                Daily
-              </Link>
-              <Link href="/chase" className="pill">
-                Chase
-              </Link>
-            </nav>
-          </header>
-          <main>{children}</main>
-          <footer className="footer">
-            A student-made fan project about Western University. Not affiliated with or endorsed by
-            the university.
-          </footer>
-        </div>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

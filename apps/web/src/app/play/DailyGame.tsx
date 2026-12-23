@@ -1,9 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { getTier, shareText, type PublicPrompt, type TierId } from "@goose/core";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  altitudeZone,
+  gameDayNumber,
+  getTier,
+  shareText,
+  type PublicPrompt,
+  type TierId,
+} from "@goose/core";
 import type { DailyResponse, GuessOutcome, GuessResponse, RevealTier } from "@/lib/api-types";
+import { MuteButton } from "@/components/MuteButton";
+import { SegmentTimer } from "@/components/SegmentTimer";
 import { TierChip } from "@/components/TierChip";
+import { sfx } from "@/game/audio";
+import { GameScene, type GameSceneHandle } from "@/game/GameScene";
+import { GooseScene } from "@/game/scene";
 
 interface RoundRecord {
   /** Epoch ms when this round's timer runs out. Set when the round starts. */
@@ -32,19 +45,38 @@ function saveProgress(day: string, progress: Progress) {
   }
 }
 
+function totalMetres(prompts: PublicPrompt[], progress: Progress): number {
+  return prompts.reduce((sum, p) => sum + (progress[p.id]?.outcome?.points ?? 0), 0);
+}
+
 type Feedback = { tone: "warn" | "bad"; text: string } | null;
+type Banner = { key: number; tier: TierId | null; gain: number } | null;
+
+const ME = "me";
 
 export function DailyGame() {
+  const scene = useRef<GameSceneHandle>(null);
   const [daily, setDaily] = useState<DailyResponse | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [progress, setProgress] = useState<Progress>({});
+  /** The round whose result panel is up (or about to be, once the climb lands). */
   const [showing, setShowing] = useState<string | null>(null);
+  /** True while the goose is mid-climb: the result panel waits. */
+  const [climbing, setClimbing] = useState(false);
+  const [banner, setBanner] = useState<Banner>(null);
   const [input, setInput] = useState("");
   const [feedback, setFeedback] = useState<Feedback>(null);
+  const [shakeKey, setShakeKey] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const timeoutSent = useRef(new Set<string>());
   const finalized = useRef(new Set<string>());
+  const timers = useRef<number[]>([]);
+
+  const later = useCallback((ms: number, fn: () => void) => {
+    timers.current.push(window.setTimeout(fn, ms));
+  }, []);
+  useEffect(() => () => timers.current.forEach((t) => clearTimeout(t)), []);
 
   useEffect(() => {
     let cancelled = false;
@@ -61,8 +93,7 @@ export function DailyGame() {
         setProgress(saved);
         setDaily(data);
       } catch {
-        if (!cancelled)
-          setLoadError("Couldn't load today's prompts. Check your connection and refresh.");
+        if (!cancelled) setLoadError("Couldn't load today's prompts. Check your connection.");
       }
     })();
     return () => {
@@ -74,11 +105,54 @@ export function DailyGame() {
     if (daily) saveProgress(daily.day, progress);
   }, [daily, progress]);
 
-  const prompts = daily?.prompts ?? [];
+  const prompts = useMemo(() => daily?.prompts ?? [], [daily]);
+  const metres = totalMetres(prompts, progress);
   const currentIndex = prompts.findIndex((p) => !progress[p.id]?.outcome);
   const currentPrompt: PublicPrompt | undefined =
     currentIndex >= 0 ? prompts[currentIndex] : undefined;
   const deadline = currentPrompt && !showing ? progress[currentPrompt.id]?.deadline : undefined;
+
+  const climbers = useMemo(() => [{ id: ME, heightM: metres, isYou: true }], [metres]);
+
+  /** Lock in a finished round: climb, banner, then the result panel. */
+  const finish = useCallback(
+    (promptId: string, body: GuessResponse) => {
+      finalized.current.add(promptId);
+      const outcome = body.outcome;
+      const gain = outcome.points;
+      setInput("");
+      setFeedback(null);
+      setShowing(promptId);
+      if (body.alreadyAnswered) {
+        // Replay after a refresh: no fanfare, the goose is already up there.
+        setProgress((prev) => ({
+          ...prev,
+          [promptId]: { ...prev[promptId], outcome, reveal: body.reveal },
+        }));
+        return;
+      }
+      setClimbing(true);
+      if (outcome.kind === "correct") {
+        const tier = outcome.answer.tier;
+        // Climb first: the climbers prop then catches up without snapping the animation.
+        const from = totalMetres(prompts, progress);
+        scene.current?.climb(ME, from + gain, tier);
+        const flight = GooseScene.climbDuration(gain);
+        later(flight, () => setBanner({ key: Date.now(), tier, gain }));
+        later(flight + 1500, () => setClimbing(false));
+      } else {
+        sfx.timeout();
+        scene.current?.sad(ME, "honk...");
+        setBanner({ key: Date.now(), tier: null, gain: 0 });
+        later(1500, () => setClimbing(false));
+      }
+      setProgress((prev) => ({
+        ...prev,
+        [promptId]: { ...prev[promptId], outcome, reveal: body.reveal },
+      }));
+    },
+    [later, prompts, progress],
+  );
 
   const submit = useCallback(
     async (promptId: string, text: string, timeout: boolean) => {
@@ -98,36 +172,29 @@ export function DailyGame() {
           return;
         }
         const body = data as GuessResponse;
-        if (finalized.current.has(promptId)) return; // a parallel request already finished this round
+        if (finalized.current.has(promptId)) return; // a parallel request already finished it
         if (body.final) {
-          finalized.current.add(promptId);
-          setProgress((prev) => ({
-            ...prev,
-            [promptId]: { ...prev[promptId], outcome: body.outcome, reveal: body.reveal },
-          }));
-          setShowing(promptId);
-          setInput("");
-          setFeedback(null);
+          finish(promptId, body);
           return;
         }
         switch (body.outcome.kind) {
           case "wrong":
-            setFeedback({ tone: "bad", text: `“${text.trim()}” isn't on the list. Keep going!` });
+            sfx.wrong();
+            scene.current?.confused(ME, "?");
+            setShakeKey((k) => k + 1);
+            setFeedback({ tone: "bad", text: `"${text.trim()}" isn't on the list` });
             setInput("");
             break;
           case "ambiguous":
-            setFeedback({
-              tone: "warn",
-              text: "That's close to more than one answer. Be more specific.",
-            });
+            sfx.wrong();
+            scene.current?.confused(ME, "??");
+            setShakeKey((k) => k + 1);
+            setFeedback({ tone: "warn", text: "Close to more than one. Be specific!" });
             break;
           case "invalid":
             setFeedback({
               tone: "warn",
-              text:
-                body.outcome.reason === "empty"
-                  ? "Type an answer first."
-                  : "That answer is too long.",
+              text: body.outcome.reason === "empty" ? "Type an answer first" : "Too long!",
             });
             break;
           default:
@@ -140,16 +207,22 @@ export function DailyGame() {
         setSubmitting(false);
       }
     },
-    [daily],
+    [daily, finish],
   );
 
-  // Round timer: tick, and lock in a timeout when it runs out.
+  // Round timer: tick, beep the last seconds, lock in a timeout when it runs out.
+  const lastBeep = useRef<number | null>(null);
   useEffect(() => {
     if (deadline === undefined || !currentPrompt) return;
     const promptId = currentPrompt.id;
     const tick = () => {
       const t = Date.now();
       setNow(t);
+      const secondsLeft = Math.ceil((deadline - t) / 1000);
+      if (secondsLeft <= 5 && secondsLeft > 0 && lastBeep.current !== secondsLeft) {
+        lastBeep.current = secondsLeft;
+        sfx.tick();
+      }
       if (t >= deadline && !timeoutSent.current.has(promptId)) {
         timeoutSent.current.add(promptId);
         void submit(promptId, "", true);
@@ -160,151 +233,293 @@ export function DailyGame() {
     return () => clearInterval(timer);
   }, [deadline, currentPrompt, submit]);
 
-  if (loadError) return <div className="card">{loadError}</div>;
-  if (!daily) return <div className="card muted">Loading today&apos;s prompts…</div>;
-  if (prompts.length === 0) return <div className="card">No prompts today. Check back soon.</div>;
+  const startRound = useCallback(() => {
+    if (!daily || !currentPrompt) return;
+    sfx.start();
+    const startedAt = Date.now();
+    lastBeep.current = null;
+    setNow(startedAt);
+    setFeedback(null);
+    setInput("");
+    setProgress((prev) => ({
+      ...prev,
+      [currentPrompt.id]: { deadline: startedAt + daily.roundSeconds * 1000 },
+    }));
+  }, [daily, currentPrompt]);
 
-  const total = prompts.length;
+  const done = daily !== null && prompts.length > 0 && !currentPrompt && !showing;
 
-  if (showing) {
+  // Celebrate at the summit report.
+  useEffect(() => {
+    if (done) later(300, () => scene.current?.cheer(ME, metres >= 250 ? "TOP!" : "honk!"));
+  }, [done, later, metres]);
+
+  let body: React.ReactNode;
+  if (loadError) {
+    body = (
+      <div className="dock">
+        <div className="panel stack">
+          <p className="prompt">{loadError}</p>
+          <Link href="/" className="btn block">
+            Back
+          </Link>
+        </div>
+      </div>
+    );
+  } else if (!daily) {
+    body = (
+      <div className="dock">
+        <div className="panel">
+          <p className="prompt press-start">Loading…</p>
+        </div>
+      </div>
+    );
+  } else if (prompts.length === 0) {
+    body = (
+      <div className="dock">
+        <div className="panel">
+          <p className="prompt">No prompts today. Check back soon.</p>
+        </div>
+      </div>
+    );
+  } else if (showing) {
     const index = prompts.findIndex((p) => p.id === showing);
     const record = progress[showing];
     const prompt = prompts[index];
-    if (prompt && record?.outcome) {
-      const isLast = index === total - 1 || currentIndex === -1;
-      return (
-        <RoundResult
-          prompt={prompt}
-          index={index}
-          total={total}
-          outcome={record.outcome}
-          reveal={record.reveal ?? []}
-          nextLabel={isLast ? "See your results" : "Next prompt"}
-          onNext={() => setShowing(null)}
-        />
-      );
-    }
-  }
-
-  if (!currentPrompt) return <Summary day={daily.day} prompts={prompts} progress={progress} />;
-
-  if (deadline === undefined) {
-    return (
-      <div className="card stack">
-        <span className="eyebrow">
-          Prompt {currentIndex + 1} of {total} · {currentPrompt.category}
-        </span>
-        <p className="muted" style={{ margin: 0 }}>
-          You&apos;ll have {daily.roundSeconds} seconds. Wrong guesses only cost time. Your first
-          correct answer locks in.
-        </p>
-        <button
-          className="btn block"
-          onClick={() => {
-            const startedAt = Date.now();
-            setNow(startedAt);
-            setFeedback(null);
-            setInput("");
-            setProgress((prev) => ({
-              ...prev,
-              [currentPrompt.id]: { deadline: startedAt + daily.roundSeconds * 1000 },
-            }));
-          }}
+    body =
+      !climbing && prompt && record?.outcome ? (
+        <div className="dock">
+          <RoundResult
+            prompt={prompt}
+            outcome={record.outcome}
+            reveal={record.reveal ?? []}
+            nextLabel={currentIndex === -1 ? "Summit report" : "Next prompt ▶"}
+            onNext={() => {
+              sfx.click();
+              setShowing(null);
+            }}
+          />
+        </div>
+      ) : null;
+  } else if (!currentPrompt) {
+    body = (
+      <div className="center-stage">
+        <Summary day={daily.day} prompts={prompts} progress={progress} metres={metres} />
+      </div>
+    );
+  } else if (deadline === undefined) {
+    body = (
+      <div className="dock">
+        <div className="panel dark stack slide-up" key={`ready-${currentPrompt.id}`}>
+          <span className="eyebrow">
+            Prompt {currentIndex + 1} of {prompts.length} · {currentPrompt.category}
+          </span>
+          <p style={{ margin: 0, fontSize: 22 }}>
+            {daily.roundSeconds} seconds. Wrong guesses only cost time. Your first correct answer
+            locks in. Go niche to fly high!
+          </p>
+          <button className="btn big block" onClick={startRound} autoFocus>
+            <span className="press-start">▶</span> Start
+          </button>
+        </div>
+      </div>
+    );
+  } else {
+    const remainingMs = Math.max(0, deadline - now);
+    const timeUp = remainingMs === 0;
+    body = (
+      <div className="dock">
+        <div
+          className={`panel stack ${shakeKey ? "shake" : "slide-up"}`}
+          key={`play-${currentPrompt.id}-${shakeKey}`}
         >
-          Start prompt {currentIndex + 1}
-        </button>
+          <span className="eyebrow">
+            Prompt {currentIndex + 1} of {prompts.length} · {currentPrompt.category}
+          </span>
+          <p className="prompt" style={{ margin: 0 }}>
+            {currentPrompt.prompt}
+          </p>
+          <SegmentTimer
+            remainingMs={remainingMs}
+            totalSeconds={daily.roundSeconds}
+            right={`${currentPrompt.answerCount} answers`}
+          />
+          <form
+            className="answer-row"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (!input.trim() || submitting || timeUp) return;
+              sfx.honk();
+              void submit(currentPrompt.id, input, false);
+            }}
+          >
+            <label htmlFor="answer" className="sr-only">
+              Your answer
+            </label>
+            <input
+              id="answer"
+              className="pixel-input"
+              value={input}
+              onChange={(event) => setInput(event.target.value)}
+              placeholder="type an answer…"
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              maxLength={80}
+              autoFocus
+              disabled={timeUp}
+            />
+            <button
+              className="btn honk"
+              type="submit"
+              disabled={!input.trim() || submitting || timeUp}
+            >
+              Honk!
+            </button>
+          </form>
+          <p className={`feedback ${feedback?.tone ?? ""}`} role="status" style={{ margin: 0 }}>
+            {feedback?.text ?? ""}
+          </p>
+        </div>
       </div>
     );
   }
 
-  const remainingMs = Math.max(0, deadline - now);
-  const fraction = remainingMs / (daily.roundSeconds * 1000);
-  const timeUp = remainingMs === 0;
+  const panelUp = !done;
+  return (
+    <div className="screen">
+      <GameScene
+        ref={scene}
+        climbers={climbers}
+        groundFraction={panelUp ? 0.5 : 0.12}
+        focusFraction={panelUp ? 0.66 : 0.5}
+      />
+      <div className="screen-ui">
+        <Hud
+          prompts={prompts}
+          progress={progress}
+          currentId={showing ?? currentPrompt?.id}
+          metres={metres}
+          day={daily?.day}
+        />
+        {body}
+      </div>
+      {banner ? <TierBanner key={banner.key} tier={banner.tier} gain={banner.gain} /> : null}
+    </div>
+  );
+}
+
+function Hud(props: {
+  prompts: PublicPrompt[];
+  progress: Progress;
+  currentId: string | undefined;
+  metres: number;
+  day: string | undefined;
+}) {
+  const { prompts, progress, currentId, metres, day } = props;
+  const [bump, setBump] = useState(0);
+  const [shown, setShown] = useState(metres);
+  // Count the altimeter up so the number climbs with the goose.
+  useEffect(() => {
+    if (metres === shown) return;
+    const step = Math.max(1, Math.ceil(Math.abs(metres - shown) / 20));
+    const timer = setTimeout(() => {
+      const next = metres > shown ? Math.min(metres, shown + step) : metres;
+      setShown(next);
+      if (next === metres) setBump((b) => b + 1);
+    }, 45);
+    return () => clearTimeout(timer);
+  }, [metres, shown]);
 
   return (
-    <div className="card stack">
-      <span className="eyebrow">
-        Prompt {currentIndex + 1} of {total} · {currentPrompt.category}
-      </span>
-      <p className="prompt">{currentPrompt.prompt}</p>
-      <div className={`timer${fraction < 0.25 ? " low" : ""}`} aria-hidden>
-        <div style={{ width: `${fraction * 100}%` }} />
+    <div className="hud">
+      <div className="hud-row">
+        <Link href="/" className="hud-box icon-btn" aria-label="Back to title" title="Home">
+          ◀
+        </Link>
+        <div className="hud-box">
+          {day ? `DAY ${gameDayNumber(day)}` : "GOOSE CLIMB"}
+          <div className="pips" aria-hidden>
+            {prompts.map((p) => {
+              const outcome = progress[p.id]?.outcome;
+              const cls =
+                outcome?.kind === "correct"
+                  ? outcome.answer.tier
+                  : outcome
+                    ? "miss"
+                    : p.id === currentId
+                      ? "now"
+                      : "";
+              return <span key={p.id} className={`pip ${cls}`} />;
+            })}
+          </div>
+        </div>
       </div>
-      <span className="muted" aria-live="polite">
-        {timeUp ? "Time's up!" : `${Math.ceil(remainingMs / 1000)}s left`}
-      </span>
-      <form
-        className="stack"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (!input.trim() || submitting || timeUp) return;
-          void submit(currentPrompt.id, input, false);
-        }}
-      >
-        <label htmlFor="answer" className="sr-only">
-          Your answer
-        </label>
-        <input
-          id="answer"
-          className="input"
-          value={input}
-          onChange={(event) => setInput(event.target.value)}
-          placeholder="Type an answer…"
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="off"
-          spellCheck={false}
-          maxLength={80}
-          autoFocus
-          disabled={timeUp}
-        />
-        <button
-          className="btn block"
-          type="submit"
-          disabled={!input.trim() || submitting || timeUp}
-        >
-          Submit
-        </button>
-      </form>
-      <p className={`feedback ${feedback?.tone ?? ""}`} role="status">
-        {feedback?.text ?? ""}
-      </p>
+      <div className="hud-row">
+        <div className="hud-box hud-altitude" aria-label={`${metres} metres up`}>
+          ALTITUDE
+          <span key={bump} className={`metres${bump ? " bump" : ""}`}>
+            {shown}m
+          </span>
+          <span className="hud-zone">{altitudeZone(shown)}</span>
+        </div>
+        <MuteButton />
+      </div>
+    </div>
+  );
+}
+
+function TierBanner({ tier, gain }: { tier: TierId | null; gain: number }) {
+  if (!tier) {
+    return (
+      <div className="banner-layer" role="status">
+        <div className="tier-banner timeout">
+          <span className="label">TIME&apos;S UP!</span>
+          <span className="gain">+0m</span>
+        </div>
+      </div>
+    );
+  }
+  const t = getTier(tier);
+  return (
+    <div className="banner-layer" role="status">
+      <div className="tier-banner">
+        <span className="label" style={{ color: t.color }}>
+          {t.label.toUpperCase()}!
+        </span>
+        <span className="gain">+{gain}m</span>
+      </div>
     </div>
   );
 }
 
 function RoundResult(props: {
   prompt: PublicPrompt;
-  index: number;
-  total: number;
   outcome: GuessOutcome;
   reveal: RevealTier[];
   nextLabel: string;
   onNext: () => void;
 }) {
-  const { prompt, index, total, outcome, reveal, nextLabel, onNext } = props;
+  const { prompt, outcome, reveal, nextLabel, onNext } = props;
   return (
-    <div className="card stack">
-      <span className="eyebrow">
-        Prompt {index + 1} of {total}
-      </span>
-      <p className="prompt">{prompt.prompt}</p>
+    <div className="panel stack slide-up">
+      <span className="eyebrow">{prompt.prompt}</span>
       {outcome.kind === "correct" ? (
         <div>
-          <p className="result-big" style={{ marginBottom: 8 }}>
-            {outcome.answer.display}
-          </p>
           <div className="row">
+            <span className="result-answer">{outcome.answer.display}</span>
             <TierChip tier={outcome.answer.tier} />
-            <span className="points">+{outcome.points}</span>
           </div>
-          <p className="muted">
+          <p style={{ margin: 0, fontSize: 20 }}>
             {getTier(outcome.answer.tier).description}
             {outcome.fuzzy ? " (We fixed your spelling.)" : ""}
           </p>
         </div>
       ) : (
-        <p className="result-big">Time&apos;s up. No points this round.</p>
+        <p className="result-answer" style={{ margin: 0 }}>
+          Time&apos;s up. The goose stays put.
+        </p>
       )}
       <Reveal reveal={reveal} answerCount={prompt.answerCount} />
       <button className="btn block" onClick={onNext} autoFocus>
@@ -315,73 +530,51 @@ function RoundResult(props: {
 }
 
 function Reveal({ reveal, answerCount }: { reveal: RevealTier[]; answerCount: number }) {
-  if (reveal.length === 0) return null;
   const rarestFirst = [...reveal].reverse().filter((r) => r.count > 0);
+  if (rarestFirst.length === 0) return null;
   return (
     <div>
-      <h2 style={{ marginTop: 8 }}>Some answers you could have given</h2>
-      <p className="muted" style={{ marginTop: 0 }}>
-        {answerCount} accepted answers in all.
-      </p>
-      {rarestFirst.map((row) => (
-        <div key={row.tier} className="reveal-row">
-          <div>
-            <TierChip tier={row.tier} />
+      <span className="eyebrow">You could have said · {answerCount} answers in all</span>
+      <div className="reveal">
+        {rarestFirst.map((row) => (
+          <div key={row.tier} className="reveal-row">
+            <TierChip tier={row.tier} showPoints={false} />
+            <span>
+              {row.examples.join(", ")}
+              {row.count > row.examples.length ? ` +${row.count - row.examples.length} more` : ""}
+            </span>
           </div>
-          <span>
-            {row.examples.join(", ")}
-            {row.count > row.examples.length ? `, and ${row.count - row.examples.length} more` : ""}
-          </span>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }
 
-function Summary({
-  day,
-  prompts,
-  progress,
-}: {
+function Summary(props: {
   day: string;
   prompts: PublicPrompt[];
   progress: Progress;
+  metres: number;
 }) {
+  const { day, prompts, progress, metres } = props;
   const [copied, setCopied] = useState(false);
   const tiers: (TierId | null)[] = prompts.map((p) => {
     const outcome = progress[p.id]?.outcome;
     return outcome?.kind === "correct" ? outcome.answer.tier : null;
   });
-  const score = prompts.reduce((sum, p) => sum + (progress[p.id]?.outcome?.points ?? 0), 0);
-  const text = shareText(day, tiers, score);
+  const text = shareText(day, tiers, metres);
 
   return (
-    <div className="stack">
-      <div className="card stack">
-        <div className="score-hero">
-          <span className="eyebrow">Today&apos;s score · {day}</span>
-          <span className="points">{score}</span>
-        </div>
-        <div className="emoji-row" aria-label="Result by prompt">
-          {text.split("\n")[1]}
-        </div>
-        <button
-          className="btn block"
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(text);
-              setCopied(true);
-              setTimeout(() => setCopied(false), 2000);
-            } catch {
-              setCopied(false);
-            }
-          }}
-        >
-          {copied ? "Copied!" : "Copy result to share"}
-        </button>
-        <p className="muted" style={{ textAlign: "center", margin: 0 }}>
-          New prompts at midnight, Toronto time.
-        </p>
+    <div className="panel dark stack summit slide-up">
+      <span className="eyebrow">Summit report · Day {gameDayNumber(day)}</span>
+      <div>
+        <span className="big-metres">{metres}m</span>
+        <span className="hud-zone" style={{ fontSize: 10 }}>
+          {altitudeZone(metres)}
+        </span>
+      </div>
+      <div className="emoji-row" aria-label="Result by prompt">
+        {text.split("\n")[1]}
       </div>
       <ul className="list">
         {prompts.map((p) => {
@@ -389,7 +582,7 @@ function Summary({
           return (
             <li key={p.id}>
               <span>
-                <span className="muted" style={{ display: "block", fontSize: "0.85rem" }}>
+                <span className="muted" style={{ display: "block", fontSize: 16 }}>
                   {p.prompt}
                 </span>
                 {outcome?.kind === "correct" ? outcome.answer.display : "Time's up"}
@@ -397,12 +590,33 @@ function Summary({
               {outcome?.kind === "correct" ? (
                 <TierChip tier={outcome.answer.tier} />
               ) : (
-                <span className="pill">0</span>
+                <span className="chip">+0m</span>
               )}
             </li>
           );
         })}
       </ul>
+      <button
+        className="btn big block"
+        onClick={async () => {
+          sfx.honk();
+          try {
+            await navigator.clipboard.writeText(text);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+          } catch {
+            setCopied(false);
+          }
+        }}
+      >
+        {copied ? "Copied!" : "Share your climb"}
+      </button>
+      <Link href="/chase" className="btn purple block">
+        Race friends in Goose Chase
+      </Link>
+      <p className="fine-print" style={{ margin: 0 }}>
+        New prompts at midnight, Toronto time.
+      </p>
     </div>
   );
 }

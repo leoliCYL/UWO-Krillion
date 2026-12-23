@@ -1,10 +1,11 @@
 import { getTier, type TierId } from "@goose/core";
 
-export function TierChip({ tier }: { tier: TierId }) {
+export function TierChip({ tier, showPoints = true }: { tier: TierId; showPoints?: boolean }) {
   const t = getTier(tier);
   return (
-    <span className={`tier-chip tier-${t.id}`}>
-      {t.label} · {t.points}
+    <span className={`chip ${t.id}`}>
+      {t.label}
+      {showPoints ? ` +${t.points}m` : ""}
     </span>
   );
 }
