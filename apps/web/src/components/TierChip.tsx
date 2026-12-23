@@ -5,7 +5,7 @@ export function TierChip({ tier, showPoints = true }: { tier: TierId; showPoints
   return (
     <span className={`chip ${t.id}`}>
       {t.label}
-      {showPoints ? ` +${t.points}m` : ""}
+      {showPoints ? ` +${t.points} m` : ""}
     </span>
   );
 }

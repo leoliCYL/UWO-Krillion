@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
-  CHASE_NAME_MAX,
   ROUND_SECONDS,
   altitudeZone,
   type ClientMessage,
@@ -13,12 +12,13 @@ import {
   type ServerMessage,
 } from "@goose/core";
 import { MuteButton } from "@/components/MuteButton";
-import { SegmentTimer } from "@/components/SegmentTimer";
+import { RoundTimer } from "@/components/RoundTimer";
+import { NameForm } from "@/components/NameForm";
 import { TierChip } from "@/components/TierChip";
 import { sfx } from "@/game/audio";
 import { GameScene, type GameSceneHandle } from "@/game/GameScene";
-import { SHIRTS } from "@/game/sprites";
-import { readName, chasePlayerId, writeName } from "@/lib/player-name";
+import { SHIRT_COLORS } from "@/game/goose";
+import { readName, chasePlayerId } from "@/lib/player-name";
 
 const CHASE_URL = process.env.NEXT_PUBLIC_CHASE_URL ?? "ws://localhost:8787";
 const subscribe = () => () => {};
@@ -41,12 +41,10 @@ export function ChaseRoom({ code, create }: { code: string; create: boolean }) {
     return (
       <Shell>
         <div className="center-stage">
-          <NameForm
-            onSubmit={(n) => {
-              writeName(n);
-              setJoinedName(n);
-            }}
-          />
+          <div className="panel dark stack slide-up">
+            <span className="eyebrow">Name your goose to join room {code}</span>
+            <NameForm cta="Join" onSaved={(n) => setJoinedName(n)} />
+          </div>
         </div>
       </Shell>
     );
@@ -63,41 +61,13 @@ function Shell({ children }: { children: React.ReactNode }) {
       <div className="screen-ui">
         <div className="hud">
           <Link href="/chase" className="hud-box icon-btn" aria-label="Back">
-            ◀
+            ←
           </Link>
           <MuteButton />
         </div>
         {children}
       </div>
     </div>
-  );
-}
-
-function NameForm({ onSubmit }: { onSubmit: (name: string) => void }) {
-  const [value, setValue] = useState("");
-  return (
-    <form
-      className="panel dark stack slide-up"
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (value.trim()) onSubmit(value.trim());
-      }}
-    >
-      <label className="eyebrow" htmlFor="name">
-        Name your goose to join
-      </label>
-      <input
-        id="name"
-        className="pixel-input"
-        value={value}
-        maxLength={CHASE_NAME_MAX}
-        onChange={(event) => setValue(event.target.value)}
-        autoFocus
-      />
-      <button className="btn big block" disabled={!value.trim()}>
-        Join
-      </button>
-    </form>
   );
 }
 
@@ -208,7 +178,7 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
         id: p.id,
         name: p.name,
         heightM: p.score,
-        shirt: i % SHIRTS.length,
+        shirt: i % SHIRT_COLORS.length,
         isYou: p.id === myId,
       })),
     [room?.players, myId],
@@ -318,7 +288,7 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
           <p className="prompt" style={{ margin: 0 }}>
             {room.prompt.prompt}
           </p>
-          <SegmentTimer
+          <RoundTimer
             remainingMs={remainingMs}
             totalSeconds={ROUND_SECONDS}
             right={`${room.players.filter((p) => p.answered).length}/${room.players.length} in`}
@@ -347,10 +317,10 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
               </label>
               <input
                 id="answer"
-                className="pixel-input"
+                className="text-input"
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
-                placeholder="type an answer…"
+                placeholder="Type an answer…"
                 autoComplete="off"
                 autoCorrect="off"
                 autoCapitalize="off"
@@ -393,7 +363,7 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
                     <span className="row">
                       <TierChip tier={p.result.tier} />
                       {p.result.bonus > 0 ? (
-                        <span className="chip golden">SOLO +{p.result.bonus}m</span>
+                        <span className="chip legendary">SOLO +{p.result.bonus}m</span>
                       ) : null}
                     </span>
                   ) : (
@@ -462,7 +432,7 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
         <div className="hud">
           <div className="hud-row">
             <Link href="/chase" className="hud-box icon-btn" aria-label="Leave room">
-              ◀
+              ←
             </Link>
             <div className="hud-box">
               ROOM {code}

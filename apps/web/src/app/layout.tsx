@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { APP_NAME, APP_TAGLINE } from "@goose/core";
-import "@fontsource/press-start-2p/400.css";
-import "@fontsource/vt323/400.css";
+import "@fontsource/fredoka/500.css";
+import "@fontsource/fredoka/600.css";
+import "@fontsource/fredoka/700.css";
+import "@fontsource/nunito/600.css";
+import "@fontsource/nunito/700.css";
+import "@fontsource/nunito/800.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2a1247",
+  themeColor: "#22104a",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
