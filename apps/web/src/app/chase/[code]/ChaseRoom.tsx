@@ -363,7 +363,7 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
                     <span className="row">
                       <TierChip tier={p.result.tier} />
                       {p.result.bonus > 0 ? (
-                        <span className="chip legendary">SOLO +{p.result.bonus}m</span>
+                        <span className="chip legendary">Solo +{p.result.bonus} m</span>
                       ) : null}
                     </span>
                   ) : (
@@ -400,7 +400,7 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
                   {i === 0 ? "👑 " : `${i + 1}. `}
                   {p.name}
                 </span>
-                <span className="metres-tag">{p.score}m</span>
+                <span className="metres-tag">{p.score} m</span>
               </li>
             ))}
           </ol>
@@ -460,7 +460,7 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
                       {p.name}
                       {room?.phase === "question" && p.answered ? " ✓" : ""}
                     </span>
-                    <span>{p.score}m</span>
+                    <span>{p.score} m</span>
                   </li>
                 ))}
               </ol>
@@ -468,8 +468,11 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
           </div>
           <div className="hud-row">
             <div className="hud-box hud-altitude">
-              YOU
-              <span className="metres">{myMetres}m</span>
+              <span className="hud-label">You</span>
+              <span className="metres">
+                {myMetres}
+                <small> m</small>
+              </span>
               <span className="hud-zone">{altitudeZone(myMetres)}</span>
             </div>
             <MuteButton />
