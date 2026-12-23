@@ -41,9 +41,11 @@ try {
 
   const changes: { prompt_id: string; id: string; from: TierId; to: TierId }[] = [];
   for (const row of rows) {
-    if (!isTierId(row.prior_tier) || !isTierId(row.tier)) throw new Error(`Bad tier on ${row.prompt_id}/${row.id}`);
+    if (!isTierId(row.prior_tier) || !isTierId(row.tier))
+      throw new Error(`Bad tier on ${row.prompt_id}/${row.id}`);
     const next = recalibratedTier(row.prior_tier, row.picks, row.total);
-    if (next !== row.tier) changes.push({ prompt_id: row.prompt_id, id: row.id, from: row.tier, to: next });
+    if (next !== row.tier)
+      changes.push({ prompt_id: row.prompt_id, id: row.id, from: row.tier, to: next });
   }
 
   for (const c of changes) console.log(`${c.prompt_id}/${c.id}: ${c.from} -> ${c.to}`);

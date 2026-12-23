@@ -14,7 +14,9 @@ const id = process.argv[2];
 const { prompts } = await loadAndCompile();
 const prompt = prompts.find((p) => p.id === id);
 if (!prompt) {
-  console.error(`Usage: llm:suggest -- <prompt-id>\nKnown ids: ${prompts.map((p) => p.id).join(", ")}`);
+  console.error(
+    `Usage: llm:suggest -- <prompt-id>\nKnown ids: ${prompts.map((p) => p.id).join(", ")}`,
+  );
   process.exit(1);
 }
 

@@ -67,7 +67,10 @@ describe("compileContent", () => {
 
   it("rejects duplicate ids", () => {
     const p = prompt({
-      answers: [...prompt().answers, { display: "Thames Hall!", aliases: [], tier: "herd", locked: false }],
+      answers: [
+        ...prompt().answers,
+        { display: "Thames Hall!", aliases: [], tier: "herd", locked: false },
+      ],
     });
     expect(() => compileContent({ prompts: [p] })).toThrow(/duplicate answer id "thames-hall"/);
   });
@@ -127,7 +130,9 @@ describe("compileContent", () => {
       ].join("\n"),
     );
     const { prompts } = compileContent({ prompts: [p], zipf });
-    const tiers = Object.fromEntries(prompts[0]!.answers.map((a) => [a.id, [a.tier, a.tierSource]]));
+    const tiers = Object.fromEntries(
+      prompts[0]!.answers.map((a) => [a.id, [a.tier, a.tierSource]]),
+    );
     expect(tiers["history"]).toEqual(["herd", "wordfreq"]);
     expect(tiers["pharmacology"]).toEqual(["darkhorse", "wordfreq"]);
     expect(tiers["actuarial-science"]).toEqual(["herd", "locked"]);
@@ -135,7 +140,10 @@ describe("compileContent", () => {
 
   it("falls back to author tiers when word frequency is incomplete", () => {
     const p = prompt({ rarity: "wordfreq" });
-    const { prompts, warnings } = compileContent({ prompts: [p], zipf: parseZipfTable("thames hall\t3") });
+    const { prompts, warnings } = compileContent({
+      prompts: [p],
+      zipf: parseZipfTable("thames hall\t3"),
+    });
     expect(prompts[0]!.answers.every((a) => a.tierSource === "author")).toBe(true);
     expect(warnings).toHaveLength(1);
   });

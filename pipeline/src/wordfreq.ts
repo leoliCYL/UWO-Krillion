@@ -19,7 +19,9 @@ export function parseZipfTable(tsv: string): ZipfTable {
     const [term, value] = line.split("\t");
     const zipf = Number(value);
     if (!term || value === undefined || !Number.isFinite(zipf)) {
-      throw new Error(`wordfreq.tsv line ${index + 1}: expected "term<TAB>zipf", got ${JSON.stringify(line)}`);
+      throw new Error(
+        `wordfreq.tsv line ${index + 1}: expected "term<TAB>zipf", got ${JSON.stringify(line)}`,
+      );
     }
     table.set(normalize(term), zipf);
   });

@@ -25,7 +25,11 @@ function getClient(): Anthropic {
  * ("default" routing) so a policy decline is retried on a fallback model
  * within the same call instead of failing the pipeline run.
  */
-async function structured<T>(schema: z.ZodType<T>, jsonSchema: Record<string, unknown>, prompt: string): Promise<T> {
+async function structured<T>(
+  schema: z.ZodType<T>,
+  jsonSchema: Record<string, unknown>,
+  prompt: string,
+): Promise<T> {
   const response = await getClient().beta.messages.create({
     model: MODEL,
     max_tokens: 16000,
@@ -52,7 +56,10 @@ async function structured<T>(schema: z.ZodType<T>, jsonSchema: Record<string, un
 
 function describeAnswers(prompt: CompiledPrompt): string {
   return prompt.answers
-    .map((a) => `- id=${a.id} | ${a.display}${a.aliases.length ? ` (also: ${a.aliases.join(", ")})` : ""}`)
+    .map(
+      (a) =>
+        `- id=${a.id} | ${a.display}${a.aliases.length ? ` (also: ${a.aliases.join(", ")})` : ""}`,
+    )
     .join("\n");
 }
 
@@ -152,7 +159,10 @@ const SUGGESTION_JSON_SCHEMA = {
         type: "object",
         additionalProperties: false,
         required: ["id", "aliases"],
-        properties: { id: { type: "string" }, aliases: { type: "array", items: { type: "string" } } },
+        properties: {
+          id: { type: "string" },
+          aliases: { type: "array", items: { type: "string" } },
+        },
       },
     },
     doubtful: {

@@ -4,7 +4,12 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import type { ApiError, GuessOutcome, GuessResponse } from "@/lib/api-types";
 import { getCatalog, getDailyPromptIds, playableDays } from "@/lib/server/catalog";
-import { findDailyResult, recordDailyResult, recordMiss, type FinalResult } from "@/lib/server/guesses";
+import {
+  findDailyResult,
+  recordDailyResult,
+  recordMiss,
+  type FinalResult,
+} from "@/lib/server/guesses";
 import { PLAYER_COOKIE, playerCookieOptions, resolvePlayerId } from "@/lib/server/player";
 import { buildReveal } from "@/lib/server/reveal";
 
@@ -53,7 +58,8 @@ export async function POST(request: Request) {
   const dayIds = await getDailyPromptIds(day, catalog);
   const set = catalog.sets.get(promptId);
   const matcher = catalog.matchers.get(promptId);
-  if (!set || !matcher || !dayIds.includes(promptId)) return error("Not one of that day's prompts", 404);
+  if (!set || !matcher || !dayIds.includes(promptId))
+    return error("Not one of that day's prompts", 404);
 
   const cookieStore = await cookies();
   const player = resolvePlayerId(cookieStore.get(PLAYER_COOKIE)?.value);
@@ -78,7 +84,13 @@ export async function POST(request: Request) {
   }
 
   const lockIn = async (result: FinalResult, outcome: GuessOutcome) => {
-    const inserted = await recordDailyResult({ playerId: player.id, day, promptId, rawInput: input, result });
+    const inserted = await recordDailyResult({
+      playerId: player.id,
+      day,
+      promptId,
+      rawInput: input,
+      result,
+    });
     if (!inserted) {
       const existing = await findDailyResult(player.id, day, promptId);
       if (existing) return finalResponse(existing, true);
@@ -86,7 +98,8 @@ export async function POST(request: Request) {
     return finalResponse(result, false, outcome);
   };
 
-  if (timeout) return lockIn({ answerId: null, tier: null, points: 0 }, { kind: "timeout", points: 0 });
+  if (timeout)
+    return lockIn({ answerId: null, tier: null, points: 0 }, { kind: "timeout", points: 0 });
 
   const match = matcher.match(input);
   switch (match.kind) {
@@ -113,7 +126,12 @@ export async function POST(request: Request) {
       });
     case "none":
       await recordMiss(promptId, input).catch(() => {});
-      return respond({ promptId, final: false, alreadyAnswered: false, outcome: { kind: "wrong", points: 0 } });
+      return respond({
+        promptId,
+        final: false,
+        alreadyAnswered: false,
+        outcome: { kind: "wrong", points: 0 },
+      });
     case "invalid":
       return respond({
         promptId,

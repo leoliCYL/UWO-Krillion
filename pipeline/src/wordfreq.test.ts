@@ -22,7 +22,9 @@ describe("tiersFromZipf", () => {
 
   it("buckets by familiarity rank", () => {
     const terms = Array.from({ length: 20 }, (_, i) => `t${i}`);
-    const table = parseZipfTable(terms.map((t, i) => `${t}\t${(7 - i * 0.25).toFixed(2)}`).join("\n"));
+    const table = parseZipfTable(
+      terms.map((t, i) => `${t}\t${(7 - i * 0.25).toFixed(2)}`).join("\n"),
+    );
     const tiers = tiersFromZipf(terms, table)!;
     expect(tiers.filter((t) => t === "herd")).toHaveLength(2); // top 10%
     expect(tiers.filter((t) => t === "trotter")).toHaveLength(4);

@@ -8,7 +8,11 @@ export interface FinalResult {
 }
 
 /** The player's locked-in result for a daily prompt, if any. */
-export async function findDailyResult(playerId: string, day: string, promptId: string): Promise<FinalResult | null> {
+export async function findDailyResult(
+  playerId: string,
+  day: string,
+  promptId: string,
+): Promise<FinalResult | null> {
   const sql = getSql();
   if (!sql) return null;
   const rows = await sql<{ answer_id: string | null; tier: TierId | null; points: number }[]>`

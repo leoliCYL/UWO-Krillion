@@ -21,7 +21,9 @@ try {
   if (check) {
     const current = existsSync(BUNDLE_FILE) ? await readFile(BUNDLE_FILE, "utf8") : "";
     if (current !== output) {
-      console.error(`${relative} is out of date. Run \`npm run content:compile\` and commit the result.`);
+      console.error(
+        `${relative} is out of date. Run \`npm run content:compile\` and commit the result.`,
+      );
       process.exit(1);
     }
     console.log(`${relative} is up to date (${bundle.prompts.length} prompts).`);

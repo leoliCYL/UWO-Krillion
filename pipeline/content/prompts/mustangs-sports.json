@@ -12,7 +12,11 @@
     { "display": "Rugby", "aliases": [], "tier": "canter" },
     { "display": "Rowing", "aliases": ["Crew"], "tier": "canter" },
     { "display": "Swimming", "aliases": ["Swim"], "tier": "canter" },
-    { "display": "Track and Field", "aliases": ["Track", "Athletics", "Track & Field"], "tier": "canter" },
+    {
+      "display": "Track and Field",
+      "aliases": ["Track", "Athletics", "Track & Field"],
+      "tier": "canter"
+    },
     { "display": "Baseball", "aliases": [], "tier": "canter" },
     { "display": "Cross Country", "aliases": ["XC", "Cross Country Running"], "tier": "galloper" },
     { "display": "Wrestling", "aliases": [], "tier": "galloper" },

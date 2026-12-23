@@ -1,7 +1,12 @@
 import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { EstimateFileSchema, SourcePromptSchema, type EstimateFile, type SourcePrompt } from "./schema";
+import {
+  EstimateFileSchema,
+  SourcePromptSchema,
+  type EstimateFile,
+  type SourcePrompt,
+} from "./schema";
 import { ESTIMATES_DIR, PROMPTS_DIR, WORDFREQ_FILE } from "./paths";
 import { parseZipfTable, type ZipfTable } from "./wordfreq";
 import { ContentError, compileContent, type CompileResult } from "./compile";
@@ -57,6 +62,10 @@ export async function loadZipf(): Promise<ZipfTable | undefined> {
 }
 
 export async function loadAndCompile(): Promise<CompileResult> {
-  const [prompts, estimates, zipf] = await Promise.all([loadPrompts(), loadEstimates(), loadZipf()]);
+  const [prompts, estimates, zipf] = await Promise.all([
+    loadPrompts(),
+    loadEstimates(),
+    loadZipf(),
+  ]);
   return compileContent({ prompts, estimates, zipf });
 }

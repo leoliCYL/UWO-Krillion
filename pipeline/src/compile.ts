@@ -54,10 +54,12 @@ function generatedAliases(display: string): string[] {
   const key = display.toLowerCase().trim();
   const out: string[] = [];
   for (const suffix of DROPPABLE_SUFFIXES) {
-    if (key.endsWith(suffix) && key.length > suffix.length) out.push(display.slice(0, -suffix.length));
+    if (key.endsWith(suffix) && key.length > suffix.length)
+      out.push(display.slice(0, -suffix.length));
   }
   for (const prefix of DROPPABLE_PREFIXES) {
-    if (key.startsWith(prefix) && key.length > prefix.length) out.push(display.slice(prefix.length));
+    if (key.startsWith(prefix) && key.length > prefix.length)
+      out.push(display.slice(prefix.length));
   }
   return out;
 }

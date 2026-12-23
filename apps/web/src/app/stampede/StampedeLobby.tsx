@@ -80,7 +80,11 @@ export function StampedeLobby() {
           autoComplete="off"
           onChange={(event) => setCode(event.target.value.toUpperCase())}
         />
-        <button className="btn secondary block" type="submit" disabled={!nameOk || !ROOM_CODE_PATTERN.test(cleanCode)}>
+        <button
+          className="btn secondary block"
+          type="submit"
+          disabled={!nameOk || !ROOM_CODE_PATTERN.test(cleanCode)}
+        >
           Join room
         </button>
       </form>

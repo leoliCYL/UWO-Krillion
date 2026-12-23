@@ -95,8 +95,15 @@ export function joinRoom(state: RoomState, playerId: string, rawName: string, no
     existing.connected = true;
     existing.name = cleanName(rawName);
   } else {
-    if (Object.keys(state.players).length >= STAMPEDE_MAX_PLAYERS) return fail("This room is full.");
-    state.players[playerId] = { id: playerId, name: cleanName(rawName), score: 0, connected: true, joinedAt: now };
+    if (Object.keys(state.players).length >= STAMPEDE_MAX_PLAYERS)
+      return fail("This room is full.");
+    state.players[playerId] = {
+      id: playerId,
+      name: cleanName(rawName),
+      score: 0,
+      connected: true,
+      joinedAt: now,
+    };
   }
   ensureHost(state);
   state.lastActivityAt = now;
@@ -121,7 +128,8 @@ export function startGame(
   seed: number,
 ): Result {
   if (state.hostId !== playerId) return fail("Only the host can start.");
-  if (state.phase !== "lobby" && state.phase !== "finished") return fail("A game is already running.");
+  if (state.phase !== "lobby" && state.phase !== "finished")
+    return fail("A game is already running.");
   if (promptIds.length === 0) return fail("No prompts available.");
   state.promptIds = seededShuffle([...promptIds].sort(), seed).slice(0, STAMPEDE_ROUNDS);
   for (const p of Object.values(state.players)) p.score = 0;
@@ -224,7 +232,11 @@ export function advance(state: RoomState, now: number): boolean {
   return changed;
 }
 
-export function roomView(state: RoomState, sets: ReadonlyMap<string, AnswerSet>, now: number): RoomView {
+export function roomView(
+  state: RoomState,
+  sets: ReadonlyMap<string, AnswerSet>,
+  now: number,
+): RoomView {
   const inRound = state.phase === "question" || state.phase === "reveal";
   const set = inRound ? sets.get(state.promptIds[state.round] ?? "") : undefined;
   const revealing = state.phase === "reveal";
@@ -253,7 +265,10 @@ export function roomView(state: RoomState, sets: ReadonlyMap<string, AnswerSet>,
       revealing && set
         ? TIERS.map((t) => ({
             tier: t.id,
-            examples: set.answers.filter((a) => a.tier === t.id).slice(0, 4).map((a) => a.display),
+            examples: set.answers
+              .filter((a) => a.tier === t.id)
+              .slice(0, 4)
+              .map((a) => a.display),
           }))
         : null,
   };

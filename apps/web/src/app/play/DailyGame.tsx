@@ -61,7 +61,8 @@ export function DailyGame() {
         setProgress(saved);
         setDaily(data);
       } catch {
-        if (!cancelled) setLoadError("Couldn't load today's prompts. Check your connection and refresh.");
+        if (!cancelled)
+          setLoadError("Couldn't load today's prompts. Check your connection and refresh.");
       }
     })();
     return () => {
@@ -75,7 +76,8 @@ export function DailyGame() {
 
   const prompts = daily?.prompts ?? [];
   const currentIndex = prompts.findIndex((p) => !progress[p.id]?.outcome);
-  const currentPrompt: PublicPrompt | undefined = currentIndex >= 0 ? prompts[currentIndex] : undefined;
+  const currentPrompt: PublicPrompt | undefined =
+    currentIndex >= 0 ? prompts[currentIndex] : undefined;
   const deadline = currentPrompt && !showing ? progress[currentPrompt.id]?.deadline : undefined;
 
   const submit = useCallback(
@@ -114,12 +116,18 @@ export function DailyGame() {
             setInput("");
             break;
           case "ambiguous":
-            setFeedback({ tone: "warn", text: "That's close to more than one answer. Be more specific." });
+            setFeedback({
+              tone: "warn",
+              text: "That's close to more than one answer. Be more specific.",
+            });
             break;
           case "invalid":
             setFeedback({
               tone: "warn",
-              text: body.outcome.reason === "empty" ? "Type an answer first." : "That answer is too long.",
+              text:
+                body.outcome.reason === "empty"
+                  ? "Type an answer first."
+                  : "That answer is too long.",
             });
             break;
           default:
@@ -187,8 +195,8 @@ export function DailyGame() {
           Prompt {currentIndex + 1} of {total} · {currentPrompt.category}
         </span>
         <p className="muted" style={{ margin: 0 }}>
-          You&apos;ll have {daily.roundSeconds} seconds. Wrong guesses only cost time. Your first correct
-          answer locks in.
+          You&apos;ll have {daily.roundSeconds} seconds. Wrong guesses only cost time. Your first
+          correct answer locks in.
         </p>
         <button
           className="btn block"
@@ -250,7 +258,11 @@ export function DailyGame() {
           autoFocus
           disabled={timeUp}
         />
-        <button className="btn block" type="submit" disabled={!input.trim() || submitting || timeUp}>
+        <button
+          className="btn block"
+          type="submit"
+          disabled={!input.trim() || submitting || timeUp}
+        >
           Submit
         </button>
       </form>
@@ -326,7 +338,15 @@ function Reveal({ reveal, answerCount }: { reveal: RevealTier[]; answerCount: nu
   );
 }
 
-function Summary({ day, prompts, progress }: { day: string; prompts: PublicPrompt[]; progress: Progress }) {
+function Summary({
+  day,
+  prompts,
+  progress,
+}: {
+  day: string;
+  prompts: PublicPrompt[];
+  progress: Progress;
+}) {
   const [copied, setCopied] = useState(false);
   const tiers: (TierId | null)[] = prompts.map((p) => {
     const outcome = progress[p.id]?.outcome;
@@ -374,7 +394,11 @@ function Summary({ day, prompts, progress }: { day: string; prompts: PublicPromp
                 </span>
                 {outcome?.kind === "correct" ? outcome.answer.display : "Time's up"}
               </span>
-              {outcome?.kind === "correct" ? <TierChip tier={outcome.answer.tier} /> : <span className="pill">0</span>}
+              {outcome?.kind === "correct" ? (
+                <TierChip tier={outcome.answer.tier} />
+              ) : (
+                <span className="pill">0</span>
+              )}
             </li>
           );
         })}

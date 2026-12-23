@@ -15,7 +15,12 @@ export interface GuessRequest {
 }
 
 export type GuessOutcome =
-  | { kind: "correct"; answer: { id: string; display: string; tier: TierId }; points: number; fuzzy: boolean }
+  | {
+      kind: "correct";
+      answer: { id: string; display: string; tier: TierId };
+      points: number;
+      fuzzy: boolean;
+    }
   | { kind: "timeout"; points: 0 }
   /** Not on the list. Keep guessing. */
   | { kind: "wrong"; points: 0 }

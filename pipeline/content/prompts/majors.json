@@ -5,7 +5,11 @@
   "rarity": "manual",
   "answers": [
     { "display": "Psychology", "aliases": ["Psych"], "tier": "herd" },
-    { "display": "Management and Organizational Studies", "aliases": ["MOS", "Management & Organizational Studies"], "tier": "herd" },
+    {
+      "display": "Management and Organizational Studies",
+      "aliases": ["MOS", "Management & Organizational Studies"],
+      "tier": "herd"
+    },
     { "display": "Biology", "aliases": ["Bio"], "tier": "herd" },
     { "display": "Medical Sciences", "aliases": ["Med Sci", "MedSci"], "tier": "trotter" },
     { "display": "Business", "aliases": ["Business Administration", "HBA"], "tier": "herd" },
@@ -14,7 +18,11 @@
     { "display": "Economics", "aliases": ["Econ"], "tier": "trotter" },
     { "display": "Computer Science", "aliases": ["CS", "Comp Sci", "CompSci"], "tier": "trotter" },
     { "display": "Health Sciences", "aliases": ["Health Sci"], "tier": "trotter" },
-    { "display": "Political Science", "aliases": ["Poli Sci", "PoliSci", "Politics"], "tier": "trotter" },
+    {
+      "display": "Political Science",
+      "aliases": ["Poli Sci", "PoliSci", "Politics"],
+      "tier": "trotter"
+    },
     { "display": "English", "aliases": ["English Language and Literature"], "tier": "trotter" },
     { "display": "History", "aliases": [], "tier": "trotter" },
     { "display": "Nursing", "aliases": [], "tier": "trotter" },
@@ -28,11 +36,19 @@
     { "display": "Neuroscience", "aliases": ["Neuro"], "tier": "canter" },
     { "display": "Statistics", "aliases": ["Stats"], "tier": "canter" },
     { "display": "Actuarial Science", "aliases": ["Actuarial", "Act Sci"], "tier": "canter" },
-    { "display": "Media, Information and Technoculture", "aliases": ["MIT", "Media Information and Technoculture"], "tier": "canter" },
+    {
+      "display": "Media, Information and Technoculture",
+      "aliases": ["MIT", "Media Information and Technoculture"],
+      "tier": "canter"
+    },
     { "display": "Criminology", "aliases": [], "tier": "canter" },
     { "display": "Anthropology", "aliases": ["Anthro"], "tier": "galloper" },
     { "display": "Geography", "aliases": [], "tier": "galloper" },
-    { "display": "Environmental Science", "aliases": ["Enviro Sci", "Environmental Sciences"], "tier": "galloper" },
+    {
+      "display": "Environmental Science",
+      "aliases": ["Enviro Sci", "Environmental Sciences"],
+      "tier": "galloper"
+    },
     { "display": "Earth Sciences", "aliases": ["Earth Science"], "tier": "galloper" },
     { "display": "Geology", "aliases": [], "tier": "galloper" },
     { "display": "French", "aliases": ["French Studies"], "tier": "galloper" },
@@ -44,14 +60,22 @@
     { "display": "Astronomy", "aliases": [], "tier": "galloper" },
     { "display": "Pharmacology", "aliases": [], "tier": "galloper" },
     { "display": "Physiology", "aliases": [], "tier": "galloper" },
-    { "display": "Microbiology and Immunology", "aliases": ["Microbiology", "Immunology"], "tier": "galloper" },
+    {
+      "display": "Microbiology and Immunology",
+      "aliases": ["Microbiology", "Immunology"],
+      "tier": "galloper"
+    },
     { "display": "Creative Writing", "aliases": [], "tier": "galloper" },
     { "display": "Social Work", "aliases": [], "tier": "galloper" },
     { "display": "Religious Studies", "aliases": [], "tier": "galloper" },
     { "display": "Foods and Nutrition", "aliases": ["Nutrition"], "tier": "galloper" },
     { "display": "Classical Studies", "aliases": ["Classics"], "tier": "darkhorse" },
     { "display": "Indigenous Studies", "aliases": [], "tier": "darkhorse" },
-    { "display": "Gender, Sexuality and Women's Studies", "aliases": ["Women's Studies", "Gender Studies"], "tier": "darkhorse" },
+    {
+      "display": "Gender, Sexuality and Women's Studies",
+      "aliases": ["Women's Studies", "Gender Studies"],
+      "tier": "darkhorse"
+    },
     { "display": "Theatre Studies", "aliases": ["Theatre"], "tier": "darkhorse" }
   ]
 }

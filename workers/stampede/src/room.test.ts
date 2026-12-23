@@ -1,6 +1,20 @@
-import { buildMatcher, ROUND_SECONDS, STAMPEDE_REVEAL_SECONDS, STAMPEDE_UNIQUE_BONUS, type AnswerSet } from "@darkhorse/core";
+import {
+  buildMatcher,
+  ROUND_SECONDS,
+  STAMPEDE_REVEAL_SECONDS,
+  STAMPEDE_UNIQUE_BONUS,
+  type AnswerSet,
+} from "@darkhorse/core";
 import { describe, expect, it } from "vitest";
-import { advance, createRoom, joinRoom, leaveRoom, roomView, startGame, submitAnswer } from "./room";
+import {
+  advance,
+  createRoom,
+  joinRoom,
+  leaveRoom,
+  roomView,
+  startGame,
+  submitAnswer,
+} from "./room";
 
 const set: AnswerSet = {
   id: "res",
@@ -93,7 +107,9 @@ describe("a game", () => {
     startGame(room, "a", ["res"], T0, 1);
     submitAnswer(room, "a", "Delaware Hall", matcher, T0 + 1);
     expect(submitAnswer(room, "a", "Alumni House", matcher, T0 + 2).result?.tier).toBe("herd");
-    expect(submitAnswer(room, "b", "Perth Hall", matcher, T0 + ROUND_SECONDS * 1000).feedback).toBe("too_late");
+    expect(submitAnswer(room, "b", "Perth Hall", matcher, T0 + ROUND_SECONDS * 1000).feedback).toBe(
+      "too_late",
+    );
   });
 
   it("advances on timers through reveal, next round, and finish", () => {
@@ -134,7 +150,9 @@ describe("roomView", () => {
 
     submitAnswer(room, "b", "Delaware Hall", matcher, T0 + 2);
     view = roomView(room, sets, T0 + 3);
-    expect(view.players.find((p) => p.id === "a")!.result).toMatchObject({ display: "Alumni House" });
+    expect(view.players.find((p) => p.id === "a")!.result).toMatchObject({
+      display: "Alumni House",
+    });
     expect(view.reveal).not.toBeNull();
   });
 });

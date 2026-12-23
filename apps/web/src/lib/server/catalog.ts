@@ -28,7 +28,15 @@ async function loadFromDatabase(): Promise<AnswerSet[] | null> {
   const sql = getSql();
   if (!sql) return null;
   const rows = await sql<
-    { prompt_id: string; prompt: string; category: string; id: string; display: string; aliases: string[]; tier: string }[]
+    {
+      prompt_id: string;
+      prompt: string;
+      category: string;
+      id: string;
+      display: string;
+      aliases: string[];
+      tier: string;
+    }[]
   >`
     SELECT p.id AS prompt_id, p.prompt, p.category, a.id, a.display, a.aliases, a.tier::text AS tier
     FROM prompts p

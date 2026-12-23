@@ -72,7 +72,8 @@ export class Room extends DurableObject<Env> {
   private state: RoomState | null | undefined;
 
   private async load(): Promise<RoomState | null> {
-    if (this.state === undefined) this.state = (await this.ctx.storage.get<RoomState>(STATE_KEY)) ?? null;
+    if (this.state === undefined)
+      this.state = (await this.ctx.storage.get<RoomState>(STATE_KEY)) ?? null;
     return this.state;
   }
 
@@ -83,7 +84,9 @@ export class Room extends DurableObject<Env> {
   }
 
   private liveSockets(except?: WebSocket): WebSocket[] {
-    return this.ctx.getWebSockets().filter((ws) => ws !== except && ws.readyState === WebSocket.OPEN);
+    return this.ctx
+      .getWebSockets()
+      .filter((ws) => ws !== except && ws.readyState === WebSocket.OPEN);
   }
 
   /** Next alarm: the end of the current phase, or the idle cleanup when nobody is connected. */
@@ -126,7 +129,10 @@ export class Room extends DurableObject<Env> {
     let state = await this.load();
     if (!state) {
       if (url.searchParams.get("create") !== "1") {
-        this.send(server, { type: "error", message: `Room ${code} doesn't exist. Check the code, or create a new room.` });
+        this.send(server, {
+          type: "error",
+          message: `Room ${code} doesn't exist. Check the code, or create a new room.`,
+        });
         server.close(4404, "Room not found");
         return new Response(null, { status: 101, webSocket: client });
       }

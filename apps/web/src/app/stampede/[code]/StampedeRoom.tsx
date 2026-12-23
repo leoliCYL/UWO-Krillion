@@ -75,7 +75,9 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
   const [room, setRoom] = useState<RoomView | null>(null);
   const [status, setStatus] = useState<Status>("connecting");
   const [error, setError] = useState<string | null>(null);
-  const [feedback, setFeedback] = useState<{ feedback: Feedback; result?: RoundResult } | null>(null);
+  const [feedback, setFeedback] = useState<{ feedback: Feedback; result?: RoundResult } | null>(
+    null,
+  );
   const [endsAt, setEndsAt] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [input, setInput] = useState("");
@@ -173,7 +175,9 @@ function Room({ code, create, name }: { code: string; create: boolean; name: str
   const me = room.players.find((p) => p.id === myId);
   const isHost = room.hostId === myId;
   const secondsLeft = endsAt === null ? null : Math.max(0, Math.ceil((endsAt - now) / 1000));
-  const ranked = [...room.players].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  const ranked = [...room.players].sort(
+    (a, b) => b.score - a.score || a.name.localeCompare(b.name),
+  );
 
   return (
     <div className="stack">
