@@ -37,6 +37,25 @@ interface Attachment {
   playerId: string | null;
 }
 
+/**
+ * Per-socket token bucket: a burst of 8 messages, refilled at 4 per second.
+ * Real players type far slower; this stops a script from flooding a room.
+ * Kept in memory, so it resets if the room hibernates, which is fine.
+ */
+const BUCKET_SIZE = 8;
+const REFILL_PER_MS = 4 / 1000;
+const buckets = new WeakMap<WebSocket, { tokens: number; at: number }>();
+
+function allowMessage(ws: WebSocket, now: number): boolean {
+  const b = buckets.get(ws) ?? { tokens: BUCKET_SIZE, at: now };
+  b.tokens = Math.min(BUCKET_SIZE, b.tokens + (now - b.at) * REFILL_PER_MS);
+  b.at = now;
+  buckets.set(ws, b);
+  if (b.tokens < 1) return false;
+  b.tokens -= 1;
+  return true;
+}
+
 function parseMessage(raw: string | ArrayBuffer): ClientMessage | null {
   if (typeof raw !== "string" || raw.length > 2000) return null;
   let data: unknown;
@@ -143,6 +162,10 @@ export class Room extends DurableObject<Env> {
   }
 
   override async webSocketMessage(ws: WebSocket, raw: string | ArrayBuffer) {
+    if (!allowMessage(ws, Date.now())) {
+      this.send(ws, { type: "error", message: "Slow down, goose." });
+      return;
+    }
     const state = await this.load();
     const message = parseMessage(raw);
     if (!state || !message) {
