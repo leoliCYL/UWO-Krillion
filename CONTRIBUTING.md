@@ -33,6 +33,14 @@ Prompts live in `pipeline/content/prompts/<id>.json`:
 - **Tiers** (`common`, `uncommon`, `rare`, `epic`, `legendary`) are your best guess at how
   many players would say it. Real play data adjusts them later (`db:recalibrate`). Set
   `"locked": true` only when an answer's tier must never change automatically.
+- **Exactly one Legendary per prompt:** the single least-known correct answer, the one in a
+  Westernillion. `content:compile` rejects a manual prompt with none or with two. Everything
+  else is Common to Epic, most popular first: the obvious picks (Tim Hortons, Starbucks,
+  The Spoke for campus food) are Common.
+- **Popularity numbers** can grade a prompt for you. Set `"rarity": "popularity"`, a
+  `"popularitySource"` (for example `"Residence beds, residence.uwo.ca 2024-25"`), and a
+  `"popularity"` number on every answer: beds, population, review counts. Tiers come from
+  each answer's share of the total, and the lowest number becomes the Legendary.
 - **People:** don't add private individuals. For prompts about professors or staff, use only
   names published on official Western pages, and expect to update them every year.
 - Renaming an answer changes its id and resets its stats. To keep them, add `"id": "old-id"`.
