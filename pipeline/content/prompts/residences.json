@@ -7,27 +7,27 @@
     {
       "display": "Saugeen-Maitland Hall",
       "aliases": ["Saugeen", "Sauga", "SMH"],
-      "tier": "gaggle"
+      "tier": "common"
     },
-    { "display": "Delaware Hall", "aliases": ["Delaware"], "tier": "gaggle" },
+    { "display": "Delaware Hall", "aliases": ["Delaware"], "tier": "common" },
     {
       "display": "Medway-Sydenham Hall",
       "aliases": ["Med-Syd", "Medsyd", "Medway", "Sydenham", "MSH"],
-      "tier": "waddle"
+      "tier": "uncommon"
     },
-    { "display": "Ontario Hall", "aliases": ["Ontario"], "tier": "waddle" },
-    { "display": "Essex Hall", "aliases": ["Essex"], "tier": "waddle" },
-    { "display": "Elgin Hall", "aliases": ["Elgin"], "tier": "honk" },
-    { "display": "Perth Hall", "aliases": ["Perth"], "tier": "honk" },
-    { "display": "London Hall", "aliases": ["London"], "tier": "honk" },
-    { "display": "Lambton Hall", "aliases": ["Lambton"], "tier": "honk" },
-    { "display": "Clare Hall", "aliases": ["Clare"], "tier": "honk" },
-    { "display": "Bayfield Hall", "aliases": ["Bayfield"], "tier": "wingspan" },
-    { "display": "Alumni House", "aliases": ["Alumni"], "tier": "wingspan" },
+    { "display": "Ontario Hall", "aliases": ["Ontario"], "tier": "uncommon" },
+    { "display": "Essex Hall", "aliases": ["Essex"], "tier": "uncommon" },
+    { "display": "Elgin Hall", "aliases": ["Elgin"], "tier": "rare" },
+    { "display": "Perth Hall", "aliases": ["Perth"], "tier": "rare" },
+    { "display": "London Hall", "aliases": ["London"], "tier": "rare" },
+    { "display": "Lambton Hall", "aliases": ["Lambton"], "tier": "rare" },
+    { "display": "Clare Hall", "aliases": ["Clare"], "tier": "rare" },
+    { "display": "Bayfield Hall", "aliases": ["Bayfield"], "tier": "epic" },
+    { "display": "Alumni House", "aliases": ["Alumni"], "tier": "epic" },
     {
       "display": "University Drive Residence",
       "aliases": ["University Drive", "UDR", "University Drive Res"],
-      "tier": "golden"
+      "tier": "legendary"
     }
   ]
 }

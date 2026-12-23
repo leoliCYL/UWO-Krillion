@@ -9,11 +9,11 @@ const prompt = (overrides: Partial<SourcePrompt> = {}): SourcePrompt =>
     prompt: "Name a building",
     category: "Campus",
     answers: [
-      { display: "Chemistry Building", tier: "honk" },
-      { display: "Physics and Astronomy Building", aliases: ["P&A"], tier: "honk" },
-      { display: "Western Student Recreation Centre", aliases: ["WSRC"], tier: "waddle" },
-      { display: "Middlesex College", aliases: ["MC"], tier: "gaggle" },
-      { display: "Thames Hall", tier: "wingspan" },
+      { display: "Chemistry Building", tier: "rare" },
+      { display: "Physics and Astronomy Building", aliases: ["P&A"], tier: "rare" },
+      { display: "Western Student Recreation Centre", aliases: ["WSRC"], tier: "uncommon" },
+      { display: "Middlesex College", aliases: ["MC"], tier: "common" },
+      { display: "Thames Hall", tier: "epic" },
     ],
     ...overrides,
   });
@@ -29,7 +29,7 @@ describe("compileContent", () => {
       "middlesex-college",
       "thames-hall",
     ]);
-    expect(answers[3]!.tier).toBe("gaggle");
+    expect(answers[3]!.tier).toBe("common");
   });
 
   it("adds safe generated aliases", () => {
@@ -44,11 +44,11 @@ describe("compileContent", () => {
   it("skips a generated alias that would collide with another answer", () => {
     const p = prompt({
       answers: [
-        { display: "Music Building", aliases: [], tier: "honk", locked: false },
-        { display: "Faculty of Music", aliases: ["Music"], tier: "honk", locked: false },
-        { display: "A1", aliases: [], tier: "gaggle", locked: false },
-        { display: "B2", aliases: [], tier: "gaggle", locked: false },
-        { display: "C3", aliases: [], tier: "gaggle", locked: false },
+        { display: "Music Building", aliases: [], tier: "rare", locked: false },
+        { display: "Faculty of Music", aliases: ["Music"], tier: "rare", locked: false },
+        { display: "A1", aliases: [], tier: "common", locked: false },
+        { display: "B2", aliases: [], tier: "common", locked: false },
+        { display: "C3", aliases: [], tier: "common", locked: false },
       ],
     });
     const { bundle } = compileContent({ prompts: [p] });
@@ -59,7 +59,7 @@ describe("compileContent", () => {
     const p = prompt({
       answers: [
         ...prompt().answers,
-        { display: "Middlesex Hall", aliases: ["MC"], tier: "gaggle", locked: false },
+        { display: "Middlesex Hall", aliases: ["MC"], tier: "common", locked: false },
       ],
     });
     expect(() => compileContent({ prompts: [p] })).toThrow(ContentError);
@@ -69,7 +69,7 @@ describe("compileContent", () => {
     const p = prompt({
       answers: [
         ...prompt().answers,
-        { display: "Thames Hall!", aliases: [], tier: "gaggle", locked: false },
+        { display: "Thames Hall!", aliases: [], tier: "common", locked: false },
       ],
     });
     expect(() => compileContent({ prompts: [p] })).toThrow(/duplicate answer id "thames-hall"/);
@@ -93,7 +93,7 @@ describe("compileContent", () => {
         ],
       ]),
     });
-    expect(prompts[0]!.answers[0]).toMatchObject({ tier: "golden", tierSource: "llm" });
+    expect(prompts[0]!.answers[0]).toMatchObject({ tier: "legendary", tierSource: "llm" });
   });
 
   it("uses word frequency for wordfreq prompts but respects locks", () => {
@@ -103,16 +103,16 @@ describe("compileContent", () => {
       category: "Academics",
       rarity: "wordfreq",
       answers: [
-        { display: "Psychology", tier: "honk" },
-        { display: "Biology", tier: "honk" },
-        { display: "History", tier: "honk" },
-        { display: "Linguistics", tier: "honk" },
-        { display: "Actuarial Science", tier: "gaggle", locked: true },
-        { display: "Pharmacology", tier: "honk" },
-        { display: "Geography", tier: "honk" },
-        { display: "Anthropology", tier: "honk" },
-        { display: "Physics", tier: "honk" },
-        { display: "Classics", tier: "honk" },
+        { display: "Psychology", tier: "rare" },
+        { display: "Biology", tier: "rare" },
+        { display: "History", tier: "rare" },
+        { display: "Linguistics", tier: "rare" },
+        { display: "Actuarial Science", tier: "common", locked: true },
+        { display: "Pharmacology", tier: "rare" },
+        { display: "Geography", tier: "rare" },
+        { display: "Anthropology", tier: "rare" },
+        { display: "Physics", tier: "rare" },
+        { display: "Classics", tier: "rare" },
       ],
     });
     const zipf = parseZipfTable(
@@ -133,9 +133,9 @@ describe("compileContent", () => {
     const tiers = Object.fromEntries(
       prompts[0]!.answers.map((a) => [a.id, [a.tier, a.tierSource]]),
     );
-    expect(tiers["history"]).toEqual(["gaggle", "wordfreq"]);
-    expect(tiers["pharmacology"]).toEqual(["golden", "wordfreq"]);
-    expect(tiers["actuarial-science"]).toEqual(["gaggle", "locked"]);
+    expect(tiers["history"]).toEqual(["common", "wordfreq"]);
+    expect(tiers["pharmacology"]).toEqual(["legendary", "wordfreq"]);
+    expect(tiers["actuarial-science"]).toEqual(["common", "locked"]);
   });
 
   it("falls back to author tiers when word frequency is incomplete", () => {

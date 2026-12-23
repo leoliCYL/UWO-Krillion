@@ -7,48 +7,48 @@
     {
       "display": "Queen's",
       "aliases": ["Queen's University", "Queen's Gaels", "Gaels", "Queens U"],
-      "tier": "gaggle"
+      "tier": "common"
     },
     {
       "display": "McMaster",
       "aliases": ["Mac", "McMaster Marauders", "Marauders", "McMaster University"],
-      "tier": "gaggle"
+      "tier": "common"
     },
     {
       "display": "Laurier",
       "aliases": ["Wilfrid Laurier", "WLU", "Laurier Golden Hawks", "Golden Hawks"],
-      "tier": "waddle"
+      "tier": "uncommon"
     },
     {
       "display": "Waterloo",
       "aliases": ["UWaterloo", "Waterloo Warriors", "Warriors", "University of Waterloo"],
-      "tier": "waddle"
+      "tier": "uncommon"
     },
     {
       "display": "Guelph",
       "aliases": ["Guelph Gryphons", "Gryphons", "University of Guelph"],
-      "tier": "waddle"
+      "tier": "uncommon"
     },
     {
       "display": "Toronto",
       "aliases": ["U of T", "UofT", "University of Toronto", "Varsity Blues"],
-      "tier": "honk"
+      "tier": "rare"
     },
     {
       "display": "Windsor",
       "aliases": ["Windsor Lancers", "Lancers", "University of Windsor"],
-      "tier": "honk"
+      "tier": "rare"
     },
     {
       "display": "Ottawa",
       "aliases": ["uOttawa", "Ottawa Gee-Gees", "Gee-Gees", "Gee Gees", "University of Ottawa"],
-      "tier": "wingspan"
+      "tier": "epic"
     },
-    { "display": "York", "aliases": ["York Lions", "York University"], "tier": "wingspan" },
+    { "display": "York", "aliases": ["York Lions", "York University"], "tier": "epic" },
     {
       "display": "Carleton",
       "aliases": ["Carleton Ravens", "Ravens", "Carleton University"],
-      "tier": "wingspan"
+      "tier": "epic"
     }
   ]
 }

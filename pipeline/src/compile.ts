@@ -90,7 +90,7 @@ export function compileContent({ prompts, zipf, estimates }: CompileInput): Comp
         id,
         display: a.display.trim(),
         aliases,
-        tier: a.tier ?? "honk",
+        tier: a.tier ?? "rare",
         locked: a.locked,
         tierSource: "author",
       });
@@ -165,7 +165,7 @@ export function compileContent({ prompts, zipf, estimates }: CompileInput): Comp
         );
         tierSource = "author";
       }
-      answer.tier = tier ?? "honk";
+      answer.tier = tier ?? "rare";
       answer.tierSource = tierSource;
     });
 

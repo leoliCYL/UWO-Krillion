@@ -30,11 +30,11 @@ export function parseZipfTable(tsv: string): ZipfTable {
 
 /** Cumulative share of answers (most familiar first) assigned to each tier. */
 const RANK_CUTOFFS: readonly [number, TierId][] = [
-  [0.1, "gaggle"],
-  [0.3, "waddle"],
-  [0.6, "honk"],
-  [0.85, "wingspan"],
-  [1, "golden"],
+  [0.1, "common"],
+  [0.3, "uncommon"],
+  [0.6, "rare"],
+  [0.85, "epic"],
+  [1, "legendary"],
 ];
 
 /**

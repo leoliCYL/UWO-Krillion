@@ -1,10 +1,9 @@
 /**
  * Rarity tiers. A tier is decided by the share of players expected to give
  * (or who actually gave) an answer: the smaller the share, the higher the
- * goose climbs. Points are metres climbed, and deliberately lopsided: the
- * obvious answer barely moves you, a Golden Goose launches you.
+ * goose climbs. Points are metres climbed.
  */
-export const TIER_IDS = ["gaggle", "waddle", "honk", "wingspan", "golden"] as const;
+export const TIER_IDS = ["common", "uncommon", "rare", "epic", "legendary"] as const;
 export type TierId = (typeof TIER_IDS)[number];
 
 export interface Tier {
@@ -17,61 +16,61 @@ export interface Tier {
   /** Midpoint share, used as the prior when recalibrating from play data. */
   typicalShare: number;
   emoji: string;
-  /** Accent colour for UI and pixel effects. */
+  /** Accent colour for UI and effects. */
   color: string;
   description: string;
 }
 
 export const TIERS: readonly Tier[] = [
   {
-    id: "gaggle",
-    label: "Gaggle",
-    points: 4,
+    id: "common",
+    label: "Common",
+    points: 10,
     minShare: 0.15,
     typicalShare: 0.25,
     emoji: "⬜",
-    color: "#b8b2c4",
-    description: "Half the flock said this. A tiny hop.",
+    color: "#c9c3d6",
+    description: "Half the flock said this.",
   },
   {
-    id: "waddle",
-    label: "Waddle",
-    points: 10,
+    id: "uncommon",
+    label: "Uncommon",
+    points: 25,
     minShare: 0.06,
     typicalShare: 0.1,
     emoji: "🟩",
-    color: "#4ccf6e",
-    description: "A common answer. Up a few steps.",
+    color: "#3ddc84",
+    description: "Not everyone thinks of that one.",
   },
   {
-    id: "honk",
-    label: "Honk",
-    points: 25,
+    id: "rare",
+    label: "Rare",
+    points: 50,
     minShare: 0.02,
     typicalShare: 0.035,
     emoji: "🟦",
-    color: "#46a6ff",
-    description: "You know your way around campus.",
+    color: "#3fa9ff",
+    description: "You know your way around Western.",
   },
   {
-    id: "wingspan",
-    label: "Wingspan",
-    points: 50,
+    id: "epic",
+    label: "Epic",
+    points: 75,
     minShare: 0.005,
     typicalShare: 0.01,
     emoji: "🟪",
-    color: "#c56bff",
-    description: "Few geese have flown this high.",
+    color: "#b65cff",
+    description: "Very few geese have flown this high.",
   },
   {
-    id: "golden",
-    label: "Golden Goose",
+    id: "legendary",
+    label: "Legendary",
     points: 100,
     minShare: 0,
     typicalShare: 0.002,
     emoji: "🟨",
-    color: "#ffd23f",
-    description: "Almost nobody says this. Legendary.",
+    color: "#ffc531",
+    description: "One in a Westernillion.",
   },
 ] as const;
 
@@ -100,5 +99,5 @@ export function tierFromShare(share: number): TierId {
     if (share >= tier.minShare) return tier.id;
   }
   // Unreachable: the last tier has minShare 0.
-  return "golden";
+  return "legendary";
 }

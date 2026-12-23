@@ -17,17 +17,19 @@ export const MAX_ANSWER_LENGTH = 80;
 /** Height of UC Tower's flagpole in game metres. Climbing past it means flying above campus. */
 export const TOWER_HEIGHT_M = 250;
 
-/** Named heights shown as the goose climbs. */
+/** Named heights shown as the goose climbs. Past the tower the view opens up over London, Ontario. */
 export const ALTITUDE_ZONES: readonly { from: number; name: string }[] = [
   { from: 0, name: "UC Hill" },
-  { from: 30, name: "Front windows" },
-  { from: 90, name: "Memorial tower" },
-  { from: 170, name: "The belfry" },
-  { from: 225, name: "Battlements" },
-  { from: TOWER_HEIGHT_M, name: "Top of UC!" },
-  { from: 320, name: "Above the geese" },
-  { from: 420, name: "Cloud nine" },
-  { from: 500, name: "Low orbit" },
+  { from: 25, name: "Front steps" },
+  { from: 75, name: "Memorial windows" },
+  { from: 150, name: "The belfry" },
+  { from: 215, name: "Battlements" },
+  { from: TOWER_HEIGHT_M, name: "Top of UC Tower" },
+  { from: 300, name: "Over Western's campus" },
+  { from: 360, name: "Above the Thames" },
+  { from: 420, name: "Over downtown London" },
+  { from: 480, name: "Forest City skies" },
+  { from: 540, name: "Westernillion heights" },
 ];
 
 export function altitudeZone(metres: number): string {
