@@ -3,13 +3,16 @@ import { NextResponse } from "next/server";
 import type { LeaderboardEntry, LeaderboardResponse } from "@/lib/api-types";
 import { getCatalog, getDailyPromptIds } from "@/lib/server/catalog";
 import { existingPlayerId } from "@/lib/server/request-player";
-import { allTimeBoard, dayTotals, rankTotals, type RankedTotal } from "@/lib/server/store";
+import { allTimeBoard, dayStanding, dayTop, type RankedTotal } from "@/lib/server/store";
 
 export const dynamic = "force-dynamic";
 
 const LIMIT = 25;
 
-/** Today's finished climbs, or all-time total metres. ?scope=today|all */
+/**
+ * Today's finished climbs, or all-time total metres. ?scope=today|all
+ * The top of the board is cached and shared; only your own row is per request.
+ */
 export async function GET(request: Request) {
   const scope = new URL(request.url).searchParams.get("scope") === "all" ? "all" : "today";
   const day = dailyKey();
@@ -33,17 +36,21 @@ export async function GET(request: Request) {
       you: board.you ? toEntry(board.you) : null,
     };
   } else {
-    const catalog = await getCatalog();
-    const promptCount = (await getDailyPromptIds(day, catalog)).length;
-    const ranked = rankTotals(await dayTotals(day, promptCount));
-    const you = ranked.find((r) => r.playerId === me);
+    const promptCount = (await getDailyPromptIds(day, await getCatalog())).length;
+    const board = await dayTop(day, promptCount, LIMIT);
+    let you = board.top.find((r) => r.playerId === me) ?? null;
+    if (!you && me) {
+      const standing = await dayStanding(day, promptCount, me);
+      if (standing)
+        you = { playerId: me, name: standing.name, score: standing.score, rank: standing.rank };
+    }
     body = {
       scope,
       day,
-      players: ranked.length,
-      entries: ranked.slice(0, LIMIT).map(toEntry),
+      players: board.players,
+      entries: board.top.map(toEntry),
       you: you ? toEntry(you) : null,
     };
   }
-  return NextResponse.json(body, { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json(body, { headers: { "Cache-Control": "private, no-store" } });
 }

@@ -36,6 +36,8 @@ export interface RevealTier {
 
 export interface GuessResponse {
   promptId: string;
+  /** Share of today's players who locked in the same answer (final correct answers only). */
+  share?: { percent: number; players: number };
   /** True once the round is over for this player (correct or timeout). */
   final: boolean;
   /** The round was already finished earlier (e.g. replay after refresh). */
@@ -81,4 +83,17 @@ export interface StatsResponse {
   bins: { from: number; to: number; count: number }[];
   /** Null until you finish the day's climb. */
   you: { score: number; rank: number; beatPercent: number; topPercent: number } | null;
+}
+
+export interface RoundResponse {
+  /** When you first opened this prompt (server clock, epoch ms). */
+  startedAt: number;
+  /** Time left, measured on the server, so client clock skew doesn't matter. */
+  remainingMs: number;
+  roundSeconds: number;
+}
+
+export interface GooseCodeResponse {
+  /** Enter this on another device to keep playing as the same goose. */
+  code: string;
 }

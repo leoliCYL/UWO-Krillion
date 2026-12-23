@@ -18,6 +18,7 @@ import type {
   GuessResponse,
   LeaderboardResponse,
   RevealTier,
+  RoundResponse,
   StatsResponse,
 } from "@/lib/api-types";
 import { LeaderboardList } from "@/components/Leaderboard";
@@ -37,6 +38,7 @@ interface RoundRecord {
   deadline?: number;
   outcome?: GuessOutcome;
   reveal?: RevealTier[];
+  share?: GuessResponse["share"];
 }
 type Progress = Record<string, RoundRecord>;
 
@@ -82,6 +84,19 @@ async function getJson<T>(url: string): Promise<T> {
   const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return (await res.json()) as T;
+}
+
+/** Open a round on the server; its clock decides when time is up. Returns ms left. */
+async function openRound(day: string, promptId: string): Promise<number> {
+  const res = await fetch("/api/round", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ day, promptId }),
+  });
+  const body = (await res.json()) as RoundResponse | { error: string };
+  if (!res.ok || !("remainingMs" in body))
+    throw new Error("error" in body ? body.error : "Couldn't start the round.");
+  return body.remainingMs;
 }
 
 type Feedback = { tone: "warn" | "bad"; text: string } | null;
@@ -212,7 +227,7 @@ export function DailyGame() {
       const record = () =>
         setProgress((prev) => ({
           ...prev,
-          [promptId]: { ...prev[promptId], outcome, reveal: body.reveal },
+          [promptId]: { ...prev[promptId], outcome, reveal: body.reveal, share: body.share },
         }));
       if (body.alreadyAnswered) {
         // Replay after a refresh: no fanfare, the goose is already up there.
@@ -244,11 +259,18 @@ export function DailyGame() {
       if (!daily || finalized.current.has(promptId)) return;
       setSubmitting(true);
       try {
-        const res = await fetch("/api/guess", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ day: daily.day, promptId, input: text, timeout }),
-        });
+        const send = () =>
+          fetch("/api/guess", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ day: daily.day, promptId, input: text, timeout }),
+          });
+        let res = await send();
+        if (res.status === 409 && !timeout) {
+          // The server has no start time for this round (e.g. a run begun on an older version).
+          await openRound(daily.day, promptId).catch(() => 0);
+          res = await send();
+        }
         const data: unknown = await res.json();
         if (!res.ok) {
           const message = (data as { error?: string }).error ?? "Something went wrong.";
@@ -318,19 +340,26 @@ export function DailyGame() {
     return () => clearInterval(timer);
   }, [deadline, currentPrompt, submit]);
 
-  const startRound = useCallback(() => {
-    if (!daily || !currentPrompt) return;
-    sfx.start();
-    const startedAt = Date.now();
-    lastBeep.current = null;
-    setNow(startedAt);
+  const [starting, setStarting] = useState(false);
+  const startRound = useCallback(async () => {
+    if (!daily || !currentPrompt || starting) return;
+    const promptId = currentPrompt.id;
+    setStarting(true);
     setFeedback(null);
-    setInput("");
-    setProgress((prev) => ({
-      ...prev,
-      [currentPrompt.id]: { deadline: startedAt + daily.roundSeconds * 1000 },
-    }));
-  }, [daily, currentPrompt]);
+    try {
+      const remainingMs = await openRound(daily.day, promptId);
+      sfx.start();
+      const now = Date.now();
+      lastBeep.current = null;
+      setNow(now);
+      setInput("");
+      setProgress((prev) => ({ ...prev, [promptId]: { deadline: now + remainingMs } }));
+    } catch (err) {
+      setFeedback({ tone: "bad", text: (err as Error).message || "Couldn't start the round." });
+    } finally {
+      setStarting(false);
+    }
+  }, [daily, currentPrompt, starting]);
 
   const done = daily !== null && prompts.length > 0 && !currentPrompt && !showing;
 
@@ -393,10 +422,13 @@ export function DailyGame() {
             prompt={prompt}
             outcome={record.outcome}
             reveal={record.reveal ?? []}
+            share={record.share}
             nextLabel={currentIndex === -1 ? "See how you did 📊" : "Next prompt ▶"}
             onNext={() => {
               sfx.click();
               setShowing(null);
+              // Straight into the next prompt: the rules were on the first one.
+              if (currentIndex !== -1) void startRound();
             }}
           />
         </div>
@@ -417,12 +449,22 @@ export function DailyGame() {
             </span>
             <span className="chip plain">{currentPrompt.category}</span>
           </div>
-          <p style={{ margin: 0, fontWeight: 700, lineHeight: 1.45 }}>
-            {currentIndex === 0 ? `Hey ${name}! ` : ""}You get {daily.roundSeconds} seconds. Wrong
-            guesses only cost time; your first correct answer locks in. Common answers climb 10 m, a
-            one-in-a-Westernillion answer climbs 100 m.
+          {currentIndex === 0 ? (
+            <p style={{ margin: 0, fontWeight: 700, lineHeight: 1.45 }}>
+              Hey {name}! {prompts.length} prompts, {daily.roundSeconds} seconds each. Wrong guesses
+              only cost time; your first correct answer locks in. Common answers climb 10 m, the one
+              Legendary answer climbs 100 m.
+            </p>
+          ) : null}
+          <p className={`feedback ${feedback?.tone ?? ""}`} role="status">
+            {feedback?.text ?? ""}
           </p>
-          <button className="btn big block" onClick={startRound} autoFocus>
+          <button
+            className="btn big block"
+            onClick={() => void startRound()}
+            disabled={starting}
+            autoFocus
+          >
             <span className="press-start">▶</span> {currentIndex === 0 ? "Start climbing" : "Go!"}
           </button>
         </div>
@@ -601,14 +643,23 @@ function TierBanner({ tier, gain }: { tier: TierId | null; gain: number }) {
   );
 }
 
+function shareLine(share: GuessResponse["share"]): string | null {
+  if (!share) return null;
+  if (share.players <= 1) return "You're the first goose to answer this today.";
+  if (share.percent <= 1) return `Under 1% of ${share.players} geese said this. 🦢`;
+  return `${share.percent}% of ${share.players} geese said this.`;
+}
+
 function RoundResult(props: {
   prompt: PublicPrompt;
   outcome: GuessOutcome;
   reveal: RevealTier[];
+  share?: GuessResponse["share"];
   nextLabel: string;
   onNext: () => void;
 }) {
-  const { prompt, outcome, reveal, nextLabel, onNext } = props;
+  const { prompt, outcome, reveal, share, nextLabel, onNext } = props;
+  const said = outcome.kind === "correct" ? shareLine(share) : null;
   return (
     <div className="panel stack slide-up">
       <span className="eyebrow">{prompt.prompt}</span>
@@ -622,6 +673,11 @@ function RoundResult(props: {
             {getTier(outcome.answer.tier).description}
             {outcome.fuzzy ? " (We fixed your spelling.)" : ""}
           </p>
+          {said ? (
+            <p className="share-line" style={{ margin: 0 }}>
+              {said}
+            </p>
+          ) : null}
         </div>
       ) : (
         <p className="result-answer" style={{ margin: 0 }}>

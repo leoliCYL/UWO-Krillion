@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { DAILY_PROMPT_COUNT, ROUND_SECONDS, TIERS, dailyKey, gameDayNumber } from "@goose/core";
+import { GooseCode } from "@/components/GooseCode";
 import { LeaderboardList } from "@/components/Leaderboard";
 import { MuteButton } from "@/components/MuteButton";
 import { NameForm } from "@/components/NameForm";
@@ -89,6 +90,9 @@ export function TitleScreen() {
                   Change
                 </button>
               </p>
+            ) : null}
+            {checked ? (
+              <GooseCode hasName={Boolean(localName)} onClaimed={() => setEditing(false)} />
             ) : null}
 
             <Link

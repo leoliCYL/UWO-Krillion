@@ -7,6 +7,7 @@ import {
   type Matcher,
 } from "@goose/core";
 import { bundle } from "@goose/core/bundle";
+import { cached } from "./cache";
 import { getSql } from "./db";
 
 export interface Catalog {
@@ -15,7 +16,6 @@ export interface Catalog {
 }
 
 const CACHE_MS = 5 * 60 * 1000;
-let cached: { catalog: Catalog; expires: number } | undefined;
 
 function fromSets(sets: AnswerSet[]): Catalog {
   return {
@@ -62,24 +62,24 @@ async function loadFromDatabase(): Promise<AnswerSet[] | null> {
  * memory for a few minutes per server instance.
  */
 export async function getCatalog(): Promise<Catalog> {
-  if (cached && cached.expires > Date.now()) return cached.catalog;
-  let sets = await loadFromDatabase();
-  if (!sets || sets.length === 0) sets = bundle.prompts;
-  const catalog = fromSets(sets);
-  cached = { catalog, expires: Date.now() + CACHE_MS };
-  return catalog;
+  return cached("catalog", CACHE_MS, async () => {
+    const sets = await loadFromDatabase();
+    return fromSets(sets && sets.length > 0 ? sets : bundle.prompts);
+  });
 }
 
 /** Prompt ids for a day: a curated row in daily_sets if present, else the rotation. */
 export async function getDailyPromptIds(day: string, catalog: Catalog): Promise<string[]> {
-  const sql = getSql();
-  if (sql) {
-    const rows = await sql<{ prompt_ids: string[] }[]>`
-      SELECT prompt_ids FROM daily_sets WHERE day = ${day}::date`;
-    const curated = rows[0]?.prompt_ids.filter((id) => catalog.sets.has(id));
-    if (curated && curated.length > 0) return curated;
-  }
-  return pickDailyPromptIds([...catalog.sets.keys()], day);
+  return cached(`daily:${day}`, 60_000, async () => {
+    const sql = getSql();
+    if (sql) {
+      const rows = await sql<{ prompt_ids: string[] }[]>`
+        SELECT prompt_ids FROM daily_sets WHERE day = ${day}::date`;
+      const curated = rows[0]?.prompt_ids.filter((id) => catalog.sets.has(id));
+      if (curated && curated.length > 0) return curated;
+    }
+    return pickDailyPromptIds([...catalog.sets.keys()], day);
+  });
 }
 
 /** Days a guess may be submitted for: today, and yesterday for runs started before midnight. */

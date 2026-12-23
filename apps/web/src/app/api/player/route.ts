@@ -5,7 +5,9 @@ import { z } from "zod";
 import type { ApiError, PlayerResponse } from "@/lib/api-types";
 import { PLAYER_COOKIE, playerCookieOptions, resolvePlayerId } from "@/lib/server/player";
 import { existingPlayerId } from "@/lib/server/request-player";
-import { getPlayerName, setPlayerName } from "@/lib/server/store";
+import { LIMITS } from "@/lib/server/rate-limit";
+import { clientIp, limited } from "@/lib/server/request";
+import { NameTakenError, getPlayerName, setPlayerName } from "@/lib/server/store";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +30,17 @@ export async function POST(request: Request) {
 
   const cookieStore = await cookies();
   const player = resolvePlayerId(cookieStore.get(PLAYER_COOKIE)?.value);
-  await setPlayerName(player.id, checked.name);
+  const blocked = player.isNew
+    ? await limited(`new:${clientIp(request)}`, LIMITS.newPlayer)
+    : await limited(`name:${player.id}`, LIMITS.name);
+  if (blocked) return blocked;
+  try {
+    await setPlayerName(player.id, checked.name);
+  } catch (err) {
+    if (err instanceof NameTakenError)
+      return NextResponse.json<ApiError>({ error: err.message }, { status: 409 });
+    throw err;
+  }
   const response = NextResponse.json<PlayerResponse>(
     { name: checked.name },
     { headers: { "Cache-Control": "no-store" } },

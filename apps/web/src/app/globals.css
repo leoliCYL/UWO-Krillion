@@ -1136,3 +1136,28 @@ details > summary::-webkit-details-marker {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* "12% of geese said this" under a correct answer. */
+.share-line {
+  font-weight: 800;
+  color: var(--purple-600);
+  background: rgba(91, 42, 154, 0.09);
+  border-radius: 10px;
+  padding: 6px 10px;
+  justify-self: start;
+}
+
+/* Goose code: carry your goose to another laptop. */
+.goose-code {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+.goose-code .code-value {
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-align: center;
+  user-select: all;
+}
