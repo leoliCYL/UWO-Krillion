@@ -1,0 +1,35 @@
+{
+  "name": "dark-horse",
+  "private": true,
+  "description": "A rarity trivia game about Western University. Name the answer nobody else thinks of.",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "pipeline",
+    "apps/*",
+    "workers/*"
+  ],
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @darkhorse/web",
+    "dev:stampede": "npm run dev -w @darkhorse/stampede",
+    "build": "npm run build -w @darkhorse/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "content:compile": "npm run compile -w @darkhorse/pipeline",
+    "content:check": "npm run compile -w @darkhorse/pipeline -- --check",
+    "db:migrate": "npm run db:migrate -w @darkhorse/pipeline",
+    "db:seed": "npm run db:seed -w @darkhorse/pipeline"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "prettier": "^3.6.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

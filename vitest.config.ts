@@ -1,0 +1,7 @@
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    include: ["packages/*/src/**/*.test.ts", "pipeline/src/**/*.test.ts", "workers/*/src/**/*.test.ts"],
+  },
+});

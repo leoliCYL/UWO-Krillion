@@ -155,3 +155,13 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# --- Dark Horse project additions ---
+.wrangler/
+.dev.vars
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.venv/
+__pycache__/
+.DS_Store
