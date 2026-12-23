@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { dailyKey, dayNumber, isDailyKey, pickDailyPromptIds, seededShuffle } from "./daily";
+import {
+  dailyKey,
+  dayNumber,
+  gameDayNumber,
+  GAME_EPOCH,
+  isDailyKey,
+  pickDailyPromptIds,
+  seededShuffle,
+} from "./daily";
 
 describe("dailyKey", () => {
   it("uses Toronto time, so 11pm Eastern is still the same day", () => {
@@ -27,6 +35,8 @@ describe("isDailyKey / dayNumber", () => {
     expect(dayNumber("1970-01-01")).toBe(0);
     expect(dayNumber("2026-03-01") - dayNumber("2026-02-28")).toBe(1);
     expect(dayNumber("2028-03-01") - dayNumber("2028-02-28")).toBe(2); // leap year
+    expect(gameDayNumber(GAME_EPOCH)).toBe(1);
+    expect(gameDayNumber("2027-01-01")).toBe(gameDayNumber("2026-12-31") + 1);
   });
 });
 

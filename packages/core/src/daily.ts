@@ -23,6 +23,14 @@ export function dayNumber(key: string): number {
   return Math.round(Date.parse(`${key}T00:00:00Z`) / 86_400_000);
 }
 
+/** The first daily puzzle. Day numbers in the UI count from here (Day 1). */
+export const GAME_EPOCH = "2026-12-22";
+
+/** "Day N" of the game for a daily key: 1 on GAME_EPOCH. */
+export function gameDayNumber(key: string): number {
+  return dayNumber(key) - dayNumber(GAME_EPOCH) + 1;
+}
+
 /** Small seeded PRNG (mulberry32). Deterministic across platforms. */
 export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
