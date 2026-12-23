@@ -1,3 +1,4 @@
+import "./env";
 import postgres from "postgres";
 
 export function connect(): postgres.Sql {

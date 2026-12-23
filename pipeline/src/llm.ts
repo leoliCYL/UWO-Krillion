@@ -4,6 +4,7 @@
  *
  * Credentials: `ant auth login`, or set ANTHROPIC_API_KEY.
  */
+import "./env";
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import type { CompiledPrompt } from "./compile";
