@@ -1,6 +1,6 @@
 # Architecture
 
-Dark Horse is three small deployables around one shared package:
+Goose Climb is three small deployables around one shared package:
 
 ```mermaid
 flowchart LR
@@ -71,7 +71,7 @@ Prompts have tens of answers, so the typo pass is a few hundred cheap comparison
 index or search engine is needed. If a prompt ever reaches thousands of answers, add a
 BK-tree or a first-letter bucket before reaching for anything heavier.
 
-## 2. Chase: live rooms on Durable Objects
+## 2. Goose Chase: live rooms on Durable Objects
 
 `workers/chase/src/index.ts` is the Worker. It validates the room code (5 characters, no
 look-alikes), checks the `Origin` header against `ALLOWED_ORIGINS`, and forwards the WebSocket
@@ -107,20 +107,23 @@ skew doesn't matter. Other players' answers are only included during `reveal`.
 
 Tiers come from the share of players expected to give an answer:
 
-| Tier       | Points | Share of players |
-| ---------- | -----: | ---------------- |
-| Herd       |     10 | ≥ 15%            |
-| Trotter    |     25 | 6–15%            |
-| Canter     |     50 | 2–6%             |
-| Galloper   |     75 | 0.5–2%           |
-| Dark Horse |    100 | < 0.5%           |
+| Tier         | Climb (points) | Share of players |
+| ------------ | -------------: | ---------------- |
+| Gaggle       |            4 m | ≥ 15%            |
+| Waddle       |           10 m | 6–15%            |
+| Honk         |           25 m | 2–6%             |
+| Wingspan     |           50 m | 0.5–2%           |
+| Golden Goose |          100 m | < 0.5%           |
+
+The steep curve is deliberate: common answers barely lift the goose, and reaching the top of
+UC Tower (250 m) in five prompts takes at least a couple of Wingspan or Golden Goose answers.
 
 `content:compile` picks each answer's tier from the strongest available signal:
 
 1. **`locked`**: an author-pinned tier. Never changes.
 2. **Word frequency** (`"rarity": "wordfreq"`): answers ranked by Zipf frequency from the open
    [`wordfreq`](https://github.com/rspeer/wordfreq) dataset, then bucketed by rank (top 10%
-   Herd, next 20% Trotter, 30% Canter, 25% Galloper, last 15% Dark Horse). This is good for
+   Gaggle, next 20% Waddle, 30% Honk, 25% Wingspan, last 15% Golden Goose). This is good for
    everyday-vocabulary prompts and bad for campus-specific ones, so the seed prompts don't use it.
 3. **Author tier**: the curator's estimate in the prompt file.
 4. **LLM estimate**: `llm:estimate` asks Claude (`claude-opus-5-5`, structured JSON output,
@@ -155,3 +158,22 @@ are only a starting point.
   Cloudflare Turnstile) before launching leaderboards.
 - Chase has no per-socket rate limit yet; a 12-player cap and an 80-character answer limit
   bound the cost.
+
+## Game client
+
+The UI is a game screen, not a web page: a full-viewport pixel-art scene with HUD and panels
+layered on top (`apps/web/src/game`).
+
+- **`scene.ts`** (`GooseScene`) draws at a fixed internal height of 240 px and scales the canvas
+  up with `image-rendering: pixelated`. The camera follows your goose up UC Tower; the sky shifts
+  from day to sunset to night with altitude. Above 250 m geese fly over the tower.
+- **`sprites.ts` / `tower.ts`** hold the art as character grids and bake them to off-screen
+  canvases once: the goose frames (12 shirt colours for multiplayer), the Collegiate Gothic
+  tower with its belfry and battlements, the wings, trees, lamps and clouds.
+- **Text stays crisp:** name tags, speech bubbles and height markers are DOM elements on an
+  overlay, positioned from scene coordinates each frame.
+- **`GameScene.tsx`** wraps the scene for React. Effects go through a ref (`climb`, `confused`,
+  `sad`, `cheer`, `say`). Call `climb()` _before_ the new height reaches the `climbers` prop;
+  otherwise the scene snaps the goose into place instead of animating.
+- **`audio.ts`** synthesizes honks, flaps, ticks and tier jingles with WebAudio (no audio
+  files). Mute is stored in `localStorage`.

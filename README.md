@@ -1,13 +1,24 @@
-# Dark Horse: Western trivia
+# Goose Climb: Western trivia
 
-A rarity trivia game about Western University. Each prompt, like _"Name a building on Western's
-main campus"_, has many correct answers. The fewer players who would think of yours, the more
-points you score: from **Herd** (10) to **Dark Horse** (100).
+A pixel-art rarity trivia game about Western University. Your goose, in a Western-purple
+t-shirt, climbs University College tower. Each prompt, like _"Name a building on Western's
+main campus"_, has many correct answers. The fewer players who would think of yours, the
+higher you climb: **Gaggle** answers move you 4 m, a **Golden Goose** flies you 100 m.
 
-- **Daily run:** 5 prompts a day, 25 seconds each. Wrong guesses only cost time; your first
-  correct answer locks in.
-- **Chase:** live rooms for up to 12 friends, same prompts and clock, with a bonus for an
-  answer nobody else in the room gave.
+| Tier         | Climb | Share of players |
+| ------------ | ----: | ---------------- |
+| Gaggle       |   4 m | ≥ 15%            |
+| Waddle       |  10 m | 6–15%            |
+| Honk         |  25 m | 2–6%             |
+| Wingspan     |  50 m | 0.5–2%           |
+| Golden Goose | 100 m | < 0.5%           |
+
+- **Daily climb:** 5 prompts a day, the same for everyone, 25 seconds each. Wrong guesses
+  only cost time; your first correct answer locks in. UC Tower is 250 m in game metres, so
+  topping it takes mostly rare answers. Share your climb as an emoji grid.
+- **Goose Chase:** live rooms for up to 12 friends. Every player is a goose on the tower;
+  the whole room climbs at once when a round is revealed, with +10 m for an answer nobody
+  else in the room gave.
 
 > A student-made fan project. Not affiliated with or endorsed by Western University.
 
