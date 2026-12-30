@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@fontsource/press-start-2p": "^5.3.1",
-    "@fontsource/vt323": "^5.3.1",
+    "@fontsource/vt323": "^6.0.0",
     "@goose/core": "*",
     "next": "16.5.3",
     "postgres": "^4.3.0",
